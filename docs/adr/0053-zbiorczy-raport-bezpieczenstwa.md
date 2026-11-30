@@ -1,6 +1,6 @@
 # 0053. Zbiorczy raport bezpieczeństwa: `findings.json` ze statusem bramki i podsumowanie w Job Summary
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-11-30
 - **Decydujący:** autor pracy, po rekomendacjach agenta
 - **Powiązane:** [0042](0042-projekt-potoku-wariantu-b.md) (D5, D6, D8), [0043](0043-utwardzenie-workflowow.md) (H8: `workflow-lint`), [0044](0044-skanowanie-sekretow.md), [0045](0045-sast-semgrep-i-bandit.md) (T5, T8), [0046](0046-sca-pip-audit-i-dependabot.md), [0047](0047-skanowanie-iac-checkov-trivy-hadolint.md), [0048](0048-skanowanie-obrazu-trivy.md), [0051](0051-dast-zap-baseline.md), [0052](0052-polityka-wyjatkow-bramek.md), [`docs/projekt-potoku.md`](../projekt-potoku.md), [`experiment/PROTOCOL.md`](../../experiment/PROTOCOL.md) (p. 3.3–3.4), [`experiment/README.md`](../../experiment/README.md) (reguła trafienia), zadanie E07-12, [dziennik 2026-11-30](../log/2026-11-30.md)
