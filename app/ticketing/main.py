@@ -26,7 +26,7 @@ app = FastAPI(title="Ticketing", version="0.1.0")
 # matches this form only. Bearer tokens, no cookies, so no credentials.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
@@ -46,8 +46,7 @@ DOCS_PATHS = {"/docs", "/redoc"}
 async def security_headers(request: Request, call_next: RequestResponseEndpoint) -> Response:
     response = await call_next(request)
     csp = DOCS_CSP if request.url.path in DOCS_PATHS else APP_CSP
-    response.headers["Content-Security-Policy"] = f"{csp}; frame-ancestors 'none'"
-    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Content-Security-Policy"] = csp
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
