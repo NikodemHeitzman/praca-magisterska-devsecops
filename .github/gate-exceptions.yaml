@@ -45,7 +45,7 @@ exceptions:
       in its container, so /tmp is not shared with other users or processes.
     added: 2026-11-24 E07-04
     owner: author
-    expires: 2027-05-31
+    expires: 2026-11-29
 
   - tool: semgrep
     rule: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown
