@@ -17,9 +17,9 @@ data_zamrozenia: null
 workflow:
   - plik: .github/workflows/devsecops-ci.yml
     nazwa: devsecops-ci
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, attest, verify]  # lint i test jak w A (K2); build = build A + skan Trivy przed pushem (D1); sbom na archiwum z build; attest i verify tylko na pushu (ADR-0050)
+    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, attest, verify]  # lint i test jak w A (K2); build = build A + skan Trivy przed pushem (D1); sbom i dast na archiwum z build; attest i verify tylko na pushu (ADR-0050)
     mierzony: true
-    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050]
+    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050, ADR-0051]
   - plik: .github/workflows/attest.yml
     nazwa: attest  # reusable workflow (workflow_call) wywoływany przez job attest; tożsamość podpisującego atestacje (A3)
     joby: [attest]
@@ -36,18 +36,18 @@ akcje:
     wersja: v7.0.1
     sha: 3d3c42e5aac5ba805825da76410c181273ba90b1
     przypiete: true
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, verify, workflow-lint]
+    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, verify, workflow-lint]
   - nazwa: actions/upload-artifact
     wersja: v7.0.2
     sha: cf430e030ddbb5b0abf93d22962f4752f3646cd9
     przypiete: true
-    joby: [secrets, sast, sca, iac, build, sbom, workflow-lint]
-    uwaga: w build także archiwum obrazu (image-archive, retencja 1 dzień) dla sbom (ADR-0049, S5; ADR-0050)
+    joby: [secrets, sast, sca, iac, build, sbom, dast, workflow-lint]
+    uwaga: w build także archiwum obrazu (image-archive, retencja 1 dzień) dla sbom i dast (ADR-0049, S5; ADR-0050; ADR-0051)
   - nazwa: actions/download-artifact
     wersja: v8.0.2
     sha: 9000827ccba6bdab643e8b6fd33ac0654aef8333
     przypiete: true
-    joby: [sbom, attest]  # w attest pobiera SBOM do atestacji
+    joby: [sbom, dast, attest]  # w attest pobiera SBOM do atestacji
   - nazwa: github/codeql-action/upload-sarif
     wersja: v4.39.3
     sha: 33d7b85da1a04171e211befe2c739303b9a4c066
@@ -160,6 +160,21 @@ narzedzia:
     formaty: {spdx: SPDX-2.3, cyclonedx: "1.7"}  # sprawdzane przez .github/scripts/sbom_check.py (S3)
     katalogery: domyślne dla obrazu (image, file)
     prog: brak; fail closed (błąd Syft, brak pliku, inna wersja schematu, brak pakietów deb albo pypi, inny commit)
+  zap:
+    wersja: 2.17.0
+    obraz: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af  # tag 2.17.0 (stable), zbudowany 2026-11-03
+    przypiete: true
+    job: dast
+    dodatki: z obrazu; -silent wyłącza aktualizację i doinstalowanie dodatków (bez pscanrulesBeta), ADR-0051 DA9  # TODO: zweryfikować wersje dodatków (zap.sh -suppinfo) przy zamrożeniu
+    tryb: zap-baseline.py (skan pasywny), bez logowania (DA2)
+    opcje: [-t http://app:8000, -m 1, -D 5, -I, -J zap.json, -r zap.html, -z "-silent + reguła Replacer nagłówka Origin"]  # Replacer: PROTOCOL.md P2; -D 5: DA10
+    cel: archiwum docker save z build, uruchomione przez app/compose.yaml w runnerze (D2), sekrety z scripts/ci-env.sh
+    prog: alerty ryzyka Medium i High (D8), wyjątek po alertRef i ścieżce URL (DA6); bramka .github/scripts/dast_gate.py
+  pyyaml_dast_gate:
+    wersja: 6.0.3
+    zrodlo: PyPI, .github/tools/dast.txt (z hashami)
+    przypiete: true
+    job: dast
   hadolint:
     wersja: 2.15.1
     obraz: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
@@ -247,6 +262,12 @@ wyjatki:
       - {regula: CVE-2026-124851, pakiet: debian/libzstd, waznosc: HIGH}
       - {regula: CVE-2026-27171, pakiet: debian/zlib, waznosc: MEDIUM}
       - {regula: CVE-2026-85091, pakiet: debian/zlib, waznosc: HIGH}
+  dast:  # czysta wersja, ZAP 2.17.0 z -silent, 2026-11-30 (ADR-0051, DA1); 10055-13 nie we wszystkich przebiegach
+    zap:
+      - {regula: 10055-5, sciezka: /docs, ryzyko: Medium}
+      - {regula: 10055-13, sciezka: /docs, ryzyko: Medium}
+      - {regula: 90003, sciezka: /docs, ryzyko: Medium}
+      - {regula: 10202, sciezka: /login, ryzyko: Medium}
   sast:  # czysta wersja, 2026-11-24 (ADR-0045)
     - {narzedzie: bandit, regula: B108, plik: app/ticketing/config.py}
     - {narzedzie: semgrep, regula: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown, plik: app/pyproject.toml}
