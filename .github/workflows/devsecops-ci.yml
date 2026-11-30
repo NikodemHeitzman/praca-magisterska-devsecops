@@ -10,6 +10,7 @@
 #   push (ADR-0042, D1; ADR-0048); the gate blocks the push,
 # - sbom: Syft on the archive of the same image (ADR-0049),
 # - dast: ZAP baseline on the same image, started with compose in the runner (ADR-0051),
+# - report: findings.json and a summary table from the reports of all gates (ADR-0053), not a gate,
 # - attest (push only): provenance and SBOM attestations from the reusable attest.yml, after
 #   all gates of the run (D3); verify (push only): the check the instance runs (B3).
 # workflow-lint.yml stays a separate workflow until variant B is frozen (ADR-0043, H8).
@@ -824,6 +825,57 @@ jobs:
         if: always()
         working-directory: app
         run: docker compose down --volumes || true
+
+  # Aggregated security report (E07-12, ADR-0053): reads the report artifacts of all gates of
+  # this run and writes findings.json (one record per finding, with the gate decision) and a
+  # table in the job summary. The status of a finding comes from the gate scripts themselves
+  # (R1). Not a gate and not a required check (R4): a missing report is listed as missing, with a
+  # warning, and the job passes; the gates block on their own. Counted in M4 like any job (R2).
+  # workflow-lint is a separate workflow until H8, so its reports are added in local mode (R3).
+  report:
+    needs: [secrets, sast, sca, iac, build, dast]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # One directory per artifact (no merging), as gh run download lays them out.
+      - name: Download reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*-reports"
+          path: ${{ runner.temp }}/reports
+
+      - name: Pull tool image
+        run: docker pull --quiet "$PYTHON_IMAGE"
+
+      - name: Aggregate findings
+        run: |
+          mkdir -p "$RUNNER_TEMP/findings"
+          docker run --rm -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/reports:/reports:ro" \
+            -v "$RUNNER_TEMP/findings:/findings" -v "$RUNNER_TEMP/report-tools:/tools" -w /repo \
+            -v "$GITHUB_STEP_SUMMARY:/step-summary" -e GITHUB_STEP_SUMMARY=/step-summary \
+            -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA -e GITHUB_EVENT_NAME -e GITHUB_REF \
+            "$PYTHON_IMAGE" sh -euc '
+            python -m venv /tools/venv
+            /tools/venv/bin/pip install --quiet --disable-pip-version-check --no-deps \
+              --require-hashes -r .github/tools/report.txt
+            /tools/venv/bin/python experiment/scripts/aggregate_findings.py \
+              --reports /reports --out /findings/findings.json \
+              --exceptions .github/gate-exceptions.yaml'
+
+      - name: Upload findings.json
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: findings-report
+          path: ${{ runner.temp }}/findings/findings.json
+          if-no-files-found: error
+          retention-days: 90
 
   # B23: attestations (ADR-0050). Push only: on a pull request no image reaches the registry.
   # Runs after every job of this run (D3); the reusable workflow is the signer identity that the

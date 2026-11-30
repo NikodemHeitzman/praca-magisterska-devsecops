@@ -17,9 +17,9 @@ data_zamrozenia: null
 workflow:
   - plik: .github/workflows/devsecops-ci.yml
     nazwa: devsecops-ci
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, attest, verify]  # lint i test jak w A (K2); build = build A + skan Trivy przed pushem (D1); sbom i dast na archiwum z build; attest i verify tylko na pushu (ADR-0050)
-    mierzony: true
-    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050, ADR-0051]
+    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, report, attest, verify]  # lint i test jak w A (K2); build = build A + skan Trivy przed pushem (D1); sbom i dast na archiwum z build; report: findings.json, nie bramka (ADR-0053); attest i verify tylko na pushu (ADR-0050)
+    mierzony: true  # report też (ADR-0053, R2)
+    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050, ADR-0051, ADR-0053]
   - plik: .github/workflows/attest.yml
     nazwa: attest  # reusable workflow (workflow_call) wywoływany przez job attest; tożsamość podpisującego atestacje (A3)
     joby: [attest]
@@ -36,18 +36,18 @@ akcje:
     wersja: v7.0.1
     sha: 3d3c42e5aac5ba805825da76410c181273ba90b1
     przypiete: true
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, verify, workflow-lint]
+    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, report, verify, workflow-lint]
   - nazwa: actions/upload-artifact
     wersja: v7.0.2
     sha: cf430e030ddbb5b0abf93d22962f4752f3646cd9
     przypiete: true
-    joby: [secrets, sast, sca, iac, build, sbom, dast, workflow-lint]
+    joby: [secrets, sast, sca, iac, build, sbom, dast, report, workflow-lint]
     uwaga: w build także archiwum obrazu (image-archive, retencja 1 dzień) dla sbom i dast (ADR-0049, S5; ADR-0050; ADR-0051)
   - nazwa: actions/download-artifact
     wersja: v8.0.2
     sha: 9000827ccba6bdab643e8b6fd33ac0654aef8333
     przypiete: true
-    joby: [sbom, dast, attest]  # w attest pobiera SBOM do atestacji
+    joby: [sbom, dast, report, attest]  # w attest pobiera SBOM do atestacji; w report artefakty *-reports (ADR-0053)
   - nazwa: github/codeql-action/upload-sarif
     wersja: v4.39.3
     sha: 33d7b85da1a04171e211befe2c739303b9a4c066
@@ -175,6 +175,17 @@ narzedzia:
     zrodlo: PyPI, .github/tools/dast.txt (z hashami)
     przypiete: true
     job: dast
+  aggregate_findings:
+    skrypt: experiment/scripts/aggregate_findings.py  # importuje skrypty bramek i gate_exceptions.py (ADR-0053, R1)
+    schemat: findings/1
+    job: report
+    wyjscie: findings.json w artefakcie findings-report (retencja 90 dni) i tabela w Job Summary
+    prog: brak, nie bramka; brak raportu = status missing z ostrzeżeniem (R4); nieczytelny plik wyjątków = kod 2
+  pyyaml_report:
+    wersja: 6.0.3
+    zrodlo: PyPI, .github/tools/report.txt (z hashami; ta sama kompilacja co dast.txt)
+    przypiete: true
+    job: report
   hadolint:
     wersja: 2.15.1
     obraz: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d

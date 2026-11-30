@@ -1,0 +1,16 @@
+{
+ "errors": [],
+ "results": [
+  {
+   "test_id": "B108",
+   "filename": "app/ticketing/config.py",
+   "line_number": 24,
+   "issue_severity": "MEDIUM",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 377,
+    "link": "https://cwe.mitre.org/data/definitions/377.html"
+   }
+  }
+ ]
+}

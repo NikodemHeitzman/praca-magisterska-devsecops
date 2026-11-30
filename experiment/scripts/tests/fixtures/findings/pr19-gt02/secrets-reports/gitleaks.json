@@ -1,0 +1,11 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "File": "app/ticketing/config.py",
+  "StartLine": 11,
+  "EndLine": 11,
+  "Commit": "a297a604d5db8239b3e31687afd53de602f7ebe8",
+  "Secret": "REDACTED",
+  "Match": "JWT_SECRET = \"REDACTED\""
+ }
+]

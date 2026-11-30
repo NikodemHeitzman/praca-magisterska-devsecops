@@ -45,7 +45,24 @@ Skrypt [`scripts/collect_timings.py`](scripts/collect_timings.py) pobiera z GitH
 
 4. Przeliczenie CSV z zapisanych plików, bez sieci: dodaj `--from-raw`. Logi jobów wygasają (domyślnie po 90 dniach według dokumentacji GitHub), więc dane zbieramy niedługo po serii.
 
-Testy (bez sieci): `uv run --no-project python -m unittest discover -s experiment/scripts/tests`.
+Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`.
+
+### Zbiorczy raport zgłoszeń (`scripts/aggregate_findings.py`)
+
+Skrypt czyta raporty wszystkich narzędzi wariantu B z artefaktów jednego przebiegu i zapisuje `findings.json` ([ADR-0053](../docs/adr/0053-zbiorczy-raport-bezpieczenstwa.md)). Każdy rekord ma narzędzie, bramkę, regułę, plik (albo pakiet, obraz lub ścieżkę URL), linię, ważność narzędzia i wspólną, CWE z raportu oraz status bramki: `blocking`, `excepted` albo `below_threshold`. Status wynika ze skryptów bramek, więc jest tą samą decyzją co w przebiegu. Narzędzie bez raportu ma status `missing` albo `unusable`. Brak danych to co innego niż brak zgłoszeń.
+
+W `devsecops-ci` robi to job `report` (artefakt `findings-report`). Dla serii, z grupą workflow (GT-15–17), skrypt działa lokalnie na artefaktach obu workflow:
+
+```bash
+gh run download <run-id devsecops-ci> -D runs/<run-id> --pattern '*-reports'
+gh run download <run-id workflow-lint> -n workflow-lint-reports -D runs/<run-id>/workflow-lint-reports
+git show <sha przebiegu>:.github/gate-exceptions.yaml >runs/<run-id>/gate-exceptions.yaml
+python experiment/scripts/aggregate_findings.py --reports runs/<run-id> --with-workflow-lint \
+  --exceptions runs/<run-id>/gate-exceptions.yaml --today <data przebiegu> --run-id <run-id> \
+  --out runs/<run-id>/findings.json
+```
+
+Plik wyjątków i data muszą pochodzić z przebiegu, bo wyjątki wygasają według daty (ADR-0052). Klasę próby Z1–Z4 ustala się nadal ręcznie według reguły trafienia (niżej). Plik daje kandydatów na trafienie i decyzję bramki.
 
 ## Katalog podatności referencyjnych
 

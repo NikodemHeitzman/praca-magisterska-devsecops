@@ -1,0 +1,180 @@
+[
+ {
+  "check_type": "dockerfile",
+  "results": {
+   "failed_checks": [
+    {
+     "check_id": "CKV_DOCKER_3",
+     "repo_file_path": "/app/Dockerfile",
+     "file_line_range": [
+      1,
+      59
+     ]
+    }
+   ],
+   "skipped_checks": [],
+   "parsing_errors": []
+  },
+  "summary": {
+   "passed": 51,
+   "failed": 1,
+   "skipped": 0,
+   "parsing_errors": 0,
+   "resource_count": 1,
+   "checkov_version": "3.4.5"
+  }
+ },
+ {
+  "check_type": "terraform",
+  "results": {
+   "failed_checks": [
+    {
+     "check_id": "CKV_AWS_297",
+     "repo_file_path": "/infra/terraform/work/cleanup.tf",
+     "file_line_range": [
+      85,
+      121
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_126",
+     "repo_file_path": "/infra/terraform/work/ec2.tf",
+     "file_line_range": [
+      30,
+      74
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_8",
+     "repo_file_path": "/infra/terraform/work/ec2.tf",
+     "file_line_range": [
+      30,
+      74
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_88",
+     "repo_file_path": "/infra/terraform/work/ec2.tf",
+     "file_line_range": [
+      30,
+      74
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_260",
+     "repo_file_path": "/infra/terraform/work/security.tf",
+     "file_line_range": [
+      12,
+      19
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_24",
+     "repo_file_path": "/infra/terraform/work/security.tf",
+     "file_line_range": [
+      42,
+      49
+     ]
+    },
+    {
+     "check_id": "CKV2_AWS_11",
+     "repo_file_path": "/infra/terraform/work/network.tf",
+     "file_line_range": [
+      2,
+      10
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_21",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    },
+    {
+     "check_id": "CKV2_AWS_62",
+     "repo_file_path": "/infra/terraform/shared/state.tf",
+     "file_line_range": [
+      2,
+      9
+     ]
+    },
+    {
+     "check_id": "CKV2_AWS_62",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    },
+    {
+     "check_id": "CKV2_AWS_61",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_145",
+     "repo_file_path": "/infra/terraform/shared/state.tf",
+     "file_line_range": [
+      2,
+      9
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_145",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_18",
+     "repo_file_path": "/infra/terraform/shared/state.tf",
+     "file_line_range": [
+      2,
+      9
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_18",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_144",
+     "repo_file_path": "/infra/terraform/shared/state.tf",
+     "file_line_range": [
+      2,
+      9
+     ]
+    },
+    {
+     "check_id": "CKV_AWS_144",
+     "repo_file_path": "/infra/terraform/work/storage.tf",
+     "file_line_range": [
+      3,
+      6
+     ]
+    }
+   ],
+   "skipped_checks": [],
+   "parsing_errors": []
+  },
+  "summary": {
+   "passed": 137,
+   "failed": 17,
+   "skipped": 0,
+   "parsing_errors": 0,
+   "resource_count": 31,
+   "checkov_version": "3.4.5"
+  }
+ }
+]

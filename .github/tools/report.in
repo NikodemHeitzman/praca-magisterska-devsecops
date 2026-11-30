@@ -1,0 +1,6 @@
+# Tools of the report job (E07-12, ADR-0053), installed in python:3.14-slim (PYTHON_IMAGE).
+# experiment/scripts/aggregate_findings.py imports the gate scripts, which need PyYAML (they read
+# .github/gate-exceptions.yaml).
+# Compiled into report.txt with hashes:
+#   uv pip compile report.in -o report.txt --generate-hashes --python-version 3.14 --python-platform linux --exclude-newer <7 days ago>
+pyyaml
