@@ -69,3 +69,4 @@ ADR (*Architecture Decision Record*) to krótki zapis jednej decyzji technicznej
 | [0049](0049-sbom-syft.md) | SBOM obrazu: Syft na archiwum z `image-scan`, SPDX 2.3 i CycloneDX 1.7, kontrola treści, na PR i pushu | przyjęty | 2026-11-25 |
 | [0050](0050-atestacje-i-weryfikacja-przed-wdrozeniem.md) | Atestacje provenance i SBOM w workflow B (`devsecops-ci.yml`), weryfikacja na instancji przez `gh attestation verify` | przyjęty | 2026-11-27 |
 | [0051](0051-dast-zap-baseline.md) | DAST: ZAP 2.17.0 baseline na obrazie z artefaktu `build`, bez logowania, `-silent`, próg Medium+ w bramce, wyjątki czystej wersji | przyjęty | 2026-11-30 |
+| [0052](0052-polityka-wyjatkow-bramek.md) | Polityka wyjątków bramek: właściciel i data wygaśnięcia (2027-05-31), wygasły wpis nie działa, wspólny moduł walidacji | przyjęty | 2026-11-30 |

@@ -14,7 +14,8 @@ Beyond the reports (ADR-0047):
   trivy.yaml, .trivyignore and their variants): scanner options live only in the workflow.
 Both are never excepted.
 
-Exceptions come only from .github/gate-exceptions.yaml (D6, T8): tool + rule + path. A missing or
+Exceptions come only from .github/gate-exceptions.yaml (D6, T8): tool + rule + path, read and
+checked by gate_exceptions.py (ADR-0052: expired entries are not applied). A missing or
 unreadable report, a report without one of the expected scan types (Terraform and Dockerfile), or
 a file that Checkov could not parse fails the gate (fail closed).
 
@@ -30,12 +31,11 @@ import os
 import re
 import sys
 
-import yaml
+import gate_exceptions
 
 TRIVY_PASS_SEVERITIES = {"UNKNOWN"}
 HADOLINT_BLOCK_LEVELS = {"error"}
 EXPECTED_SCAN_TYPES = {"terraform", "dockerfile"}
-EXCEPTION_FIELDS = ("tool", "rule", "path", "reason", "added")
 TOOLS = ("checkov", "trivy-config", "hadolint")
 CONFIG_FILES = {
     ".checkov.yaml",
@@ -64,17 +64,12 @@ def load_json(path):
 
 
 def load_exceptions(path):
+    """Active exceptions keyed by tool + rule + path, and the expired ones (ADR-0052)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError) as e:
-        raise InputError(f"{path}: {e}") from e
-    entries = (data or {}).get("exceptions") or []
-    for i, entry in enumerate(entries):
-        missing = [k for k in EXCEPTION_FIELDS if not str(entry.get(k) or "").strip()]
-        if missing:
-            raise InputError(f"{path}: entry {i} lacks {', '.join(missing)}")
-    return {(e["tool"], e["rule"], e["path"]): e for e in entries}
+        active, expired = gate_exceptions.load(path, TOOLS)
+    except gate_exceptions.ExceptionsError as e:
+        raise InputError(str(e)) from e
+    return {(e["tool"], e["rule"], e["path"]): e for e in active}, expired
 
 
 def checkov_findings(path):
@@ -212,7 +207,7 @@ def main():
             + trivy_findings(args.trivy)
             + hadolint_findings(args.hadolint)
         )
-        exceptions = load_exceptions(args.exceptions)
+        exceptions, expired = load_exceptions(args.exceptions)
         ignores = list(trivy_ignore_comments(args.repo_root, args.scan_paths))
         configs = sorted(scanner_config_files(args.repo_root))
     except InputError as e:
@@ -232,8 +227,9 @@ def main():
             blocking.append(f)
 
     for key in exceptions:
-        if key[0] in TOOLS and key not in used:
+        if key not in used:
             print(f"::warning::unused exception {key[0]} {key[1]} {key[2]}")
+    expired_lines = gate_exceptions.report_expired(expired)
     for f in blocking:
         print(f"::error file={f['path']},line={f['line']}::{f['tool']} {f['rule']} ({f['level']})")
     for i in ignores:
@@ -261,6 +257,7 @@ def main():
             "",
             f"`trivy:ignore` comments (blocking, I3): {len(ignores)}  ",
             f"Scanner configuration files (blocking, I4): {len(configs)}",
+            *expired_lines,
             "",
             f"Result: **{'FAIL' if failed else 'PASS'}**",
         ]

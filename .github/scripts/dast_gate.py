@@ -9,6 +9,7 @@ Exceptions come only from .github/gate-exceptions.yaml (D6): tool `zap`, rule = 
 the alert as in the report (e.g. `10055-5`; rules with one alert type use the plugin id), path =
 the URL path of the instance, without scheme, host and query (e.g. `/docs`; the root is `/`).
 One finding is one (alertRef, path); an exception hides that alert on that path only (DA6).
+The file is read and checked by gate_exceptions.py (ADR-0052: expired entries are not applied).
 
 Fail closed: a missing or unreadable report, a report of another ZAP version, or a report
 without the scanned site fail the gate (exit 2), as does an incomplete exception entry.
@@ -24,10 +25,9 @@ import os
 import sys
 from urllib.parse import urlsplit
 
-import yaml
+import gate_exceptions
 
 TOOL = "zap"
-EXCEPTION_FIELDS = ("tool", "rule", "path", "reason", "added")
 RISKS = {"0": "Informational", "1": "Low", "2": "Medium", "3": "High"}
 BLOCKING_RISKS = ("2", "3")
 
@@ -54,17 +54,11 @@ def load_report(path, target, version):
 
 
 def load_exceptions(path):
+    """Active and expired exceptions of ZAP (ADR-0052); rules are strings (10202, not int)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError) as e:
-        raise InputError(f"{path}: {e}") from e
-    entries = (data or {}).get("exceptions") or []
-    for i, entry in enumerate(entries):
-        missing = [k for k in EXCEPTION_FIELDS if not str(entry.get(k) or "").strip()]
-        if missing:
-            raise InputError(f"{path}: entry {i} lacks {', '.join(missing)}")
-    return [e for e in entries if e["tool"] == TOOL]
+        return gate_exceptions.load(path, TOOL)
+    except gate_exceptions.ExceptionsError as e:
+        raise InputError(str(e)) from e
 
 
 def url_path(uri):
@@ -118,7 +112,7 @@ def main():
 
     try:
         report, sites = load_report(args.report, args.target, args.zap_version)
-        exceptions = load_exceptions(args.exceptions)
+        exceptions, expired = load_exceptions(args.exceptions)
         found, counts = findings(sites)
     except InputError as e:
         print(f"::error::dast gate input unusable: {e}")
@@ -131,7 +125,7 @@ def main():
             (
                 i
                 for i, e in enumerate(exceptions)
-                if str(e["rule"]) == f["rule"] and e["path"] == f["path"]
+                if e["rule"] == f["rule"] and e["path"] == f["path"]
             ),
             None,
         )
@@ -144,6 +138,7 @@ def main():
     for i, e in enumerate(exceptions):
         if i not in used:
             print(f"::warning::unused exception {TOOL} {e['rule']} {e['path']}")
+    expired_lines = gate_exceptions.report_expired(expired)
     for f in sorted(blocking, key=lambda x: (x["path"], x["rule"])):
         methods = ",".join(sorted(f["methods"]))
         print(f"::error::{f['risk']} {f['rule']} {f['name']} at {methods} {f['path']}")
@@ -161,6 +156,7 @@ def main():
             f"| gate findings Medium+ (unique alertRef, path) | {len(found)} |",
             f"| blocking | {len(blocking)} |",
             f"| excepted (gate-exceptions.yaml) | {len(excepted)} |",
+            *expired_lines,
             "",
             f"Result: **{'FAIL' if blocking else 'PASS'}**",
         ]

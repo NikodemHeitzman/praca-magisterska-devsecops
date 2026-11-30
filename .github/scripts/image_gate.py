@@ -6,7 +6,8 @@ Thresholds (ADR-0042, D5a; ADR-0048):
 - secrets (in image layers or in the image configuration): every finding blocks, as in the
   secrets job (Gitleaks has no levels).
 
-Exceptions come only from .github/gate-exceptions.yaml (D6): tool `trivy-image`,
+Exceptions come only from .github/gate-exceptions.yaml (D6), read and checked by
+gate_exceptions.py (ADR-0052: expired entries are not applied): tool `trivy-image`,
 - vulnerability: rule = the vulnerability id, path = `<package type>/<source package>`, e.g.
   `debian/glibc` (one entry per CVE and source package, not per binary package: libc6 and
   libc-bin share the glibc fixes);
@@ -28,10 +29,9 @@ import json
 import os
 import sys
 
-import yaml
+import gate_exceptions
 
 TOOL = "trivy-image"
-EXCEPTION_FIELDS = ("tool", "rule", "path", "reason", "added")
 BLOCKING_SEVERITIES = ("MEDIUM", "HIGH", "CRITICAL")
 IMAGE_CONFIG = "image-config"
 
@@ -68,17 +68,11 @@ def load_db_metadata(path):
 
 
 def load_exceptions(path):
+    """Active and expired exceptions of Trivy image (ADR-0052)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError) as e:
-        raise InputError(f"{path}: {e}") from e
-    entries = (data or {}).get("exceptions") or []
-    for i, entry in enumerate(entries):
-        missing = [k for k in EXCEPTION_FIELDS if not str(entry.get(k) or "").strip()]
-        if missing:
-            raise InputError(f"{path}: entry {i} lacks {', '.join(missing)}")
-    return [e for e in entries if e["tool"] == TOOL]
+        return gate_exceptions.load(path, TOOL)
+    except gate_exceptions.ExceptionsError as e:
+        raise InputError(str(e)) from e
 
 
 def is_fixed(vuln):
@@ -155,7 +149,7 @@ def main():
     try:
         report = load_report(args.trivy)
         db = load_db_metadata(args.db_metadata)
-        exceptions = load_exceptions(args.exceptions)
+        exceptions, expired = load_exceptions(args.exceptions)
     except InputError as e:
         print(f"::error::image gate input unusable: {e}")
         return 2
@@ -181,6 +175,7 @@ def main():
     for i, e in enumerate(exceptions):
         if i not in used:
             print(f"::warning::unused exception {TOOL} {e['rule']} {e['path']}")
+    expired_lines = gate_exceptions.report_expired(expired)
     for f in sorted(blocking, key=lambda x: (x["kind"], x["path"], x["rule"])):
         detail = "; ".join(f["packages"]) or "secret"
         print(f"::error::{f['kind']} {f['rule']} ({f['severity']}) in {f['path']}: {detail}")
@@ -201,6 +196,7 @@ def main():
             f"| gate findings (unique rule, path) | {len(found)} |",
             f"| blocking | {len(blocking)} |",
             f"| excepted (gate-exceptions.yaml) | {len(excepted)} |",
+            *expired_lines,
             "",
             f"Result: **{'FAIL' if blocking else 'PASS'}**",
         ]
