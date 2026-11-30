@@ -1,6 +1,6 @@
 # 0051. DAST: ZAP baseline na obrazie z artefaktu `build`
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-11-30
 - **Decydujący:** autor pracy, po rekomendacjach agenta
 - **Powiązane:** [0023](0023-uruchamianie-stosu-docker-compose.md) (compose, losowe sekrety w CI), [0042](0042-projekt-potoku-wariantu-b.md) (krok B20; D2, D6, D8, D9, D13), [0047](0047-skanowanie-iac-checkov-trivy-hadolint.md) (`--skip-check-update` jako wzór DA9), [0048](0048-skanowanie-obrazu-trivy.md) (M2: wyjątki czystej wersji), [0049](0049-sbom-syft.md) (artefakt `image-archive`), [0050](0050-atestacje-i-weryfikacja-przed-wdrozeniem.md) (workflow B, `attest` z `needs` na bramki), [`docs/projekt-potoku.md`](../projekt-potoku.md), [`experiment/PROTOCOL.md`](../../experiment/PROTOCOL.md) (zasada 4, P2), zadanie E07-10, `experiment/ground-truth.yaml` (GT-01, GT-05, GT-12–14), [dziennik 2026-11-30](../log/2026-11-30.md)
