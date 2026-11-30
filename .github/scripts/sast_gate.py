@@ -5,7 +5,8 @@ Thresholds (ADR-0042, D5; ADR-0045, T7):
 - Bandit: every severity (LOW and up) fails when confidence is MEDIUM or HIGH; confidence LOW
   passes; any unknown confidence fails (fail closed).
 
-Exceptions come only from .github/gate-exceptions.yaml (D6, T8); `# nosec` and `# nosemgrep`
+Exceptions come only from .github/gate-exceptions.yaml (D6, T8), read and checked by
+gate_exceptions.py (ADR-0052: expired entries are not applied); `# nosec` and `# nosemgrep`
 are already disabled in the scan (D13). Partial parse errors listed in a report do not fail the
 gate but are counted (T5); a missing or unreadable report fails it.
 
@@ -19,11 +20,11 @@ import json
 import os
 import sys
 
-import yaml
+import gate_exceptions
 
 SEMGREP_PASS_SEVERITIES = {"INFO"}
 BANDIT_PASS_CONFIDENCES = {"LOW"}
-EXCEPTION_FIELDS = ("tool", "rule", "path", "reason", "added")
+TOOLS = ("semgrep", "bandit")
 
 
 class InputError(Exception):
@@ -42,17 +43,12 @@ def load_json(path):
 
 
 def load_exceptions(path):
+    """Active exceptions keyed by tool + rule + path, and the expired ones (ADR-0052)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError) as e:
-        raise InputError(f"{path}: {e}") from e
-    entries = (data or {}).get("exceptions") or []
-    for i, entry in enumerate(entries):
-        missing = [k for k in EXCEPTION_FIELDS if not str(entry.get(k) or "").strip()]
-        if missing:
-            raise InputError(f"{path}: entry {i} lacks {', '.join(missing)}")
-    return {(e["tool"], e["rule"], e["path"]): e for e in entries}
+        active, expired = gate_exceptions.load(path, TOOLS)
+    except gate_exceptions.ExceptionsError as e:
+        raise InputError(str(e)) from e
+    return {(e["tool"], e["rule"], e["path"]): e for e in active}, expired
 
 
 def semgrep_findings(report):
@@ -100,7 +96,7 @@ def main():
     try:
         semgrep = load_json(args.semgrep)
         bandit = load_json(args.bandit)
-        exceptions = load_exceptions(args.exceptions)
+        exceptions, expired = load_exceptions(args.exceptions)
     except InputError as e:
         print(f"::error::sast gate input unusable: {e}")
         return 2
@@ -126,8 +122,9 @@ def main():
         if n:
             print(f"::warning::{tool} reported {n} partial error(s); see the report artifact")
     for key in exceptions:
-        if key[0] in ("semgrep", "bandit") and key not in used:
+        if key not in used:
             print(f"::warning::unused exception {key[0]} {key[1]} {key[2]}")
+    expired_lines = gate_exceptions.report_expired(expired)
     for f in blocking:
         print(f"::error file={f['path']},line={f['line']}::{f['tool']} {f['rule']} ({f['level']})")
 
@@ -147,6 +144,7 @@ def main():
             row("excepted (gate-exceptions.yaml)", excepted),
             row("below threshold", below),
             f"| partial errors | {parse_errors['semgrep']} | {parse_errors['bandit']} |",
+            *expired_lines,
             "",
             f"Result: **{'FAIL' if blocking else 'PASS'}**",
         ]

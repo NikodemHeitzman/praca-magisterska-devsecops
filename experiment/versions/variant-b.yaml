@@ -216,6 +216,10 @@ poza_pomiarem:
 # Wyjątki czystej wersji (D6): lista zamarza z progami (K5).
 wyjatki:
   plik: .github/gate-exceptions.yaml  # wspólny dla bramek (ADR-0045, T8)
+  modul: .github/scripts/gate_exceptions.py  # wczytanie, walidacja, wygaśnięcie (ADR-0052, W8)
+  polityka: docs/polityka-wyjatkow.md
+  wlasciciel: author  # pole owner każdego wpisu (W4)
+  wygasa: 2027-05-31  # wspólna data wpisów czystej wersji, po serii (W3, W5); wpis stosowany do tego dnia włącznie (UTC)
   gitleaks: []  # brak, mechanizm .gitleaks.toml (2026-11-24, ADR-0044)
   sca: []  # czysta wersja bez zgłoszeń pip-audit (2026-11-24, ADR-0046)
   iac:  # czysta wersja, 2026-11-24 (ADR-0047, I2): 22 wpisy, 23 trafienia (AWS-0104 dwa razy w jednym pliku)

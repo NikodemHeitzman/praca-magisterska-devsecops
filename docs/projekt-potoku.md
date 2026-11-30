@@ -213,7 +213,7 @@ Skutki reguły dla pozycji katalogu sprawdzamy po jej przyjęciu i zapisujemy w 
 ### 4.3. Stan bazowy i wyjątki
 
 - **Czysta wersja musi przejść wszystkie bramki** (`experiment/PROTOCOL.md`, p. 2.3 i 3.3). Inaczej każda próba kończy się blokadą bez związku z pozycją (Z3).
-- **Wyjątki tylko przed serią** (D6): we wspólnym pliku `.github/gate-exceptions.yaml` (ADR-0045, T8), każdy z narzędziem, identyfikatorem reguły, zakresem (plik), uzasadnieniem i datą. Stosuje go krok bramki, więc pełne raporty narzędzi zostają w danych. Gitleaks ma własny mechanizm `.gitleaks.toml` (ADR-0044, S2), na razie bez wpisów. Lista wyjątków jest częścią K5 i zamarza z progami. W czasie serii nowych wyjątków nie ma (TW2, `docs/notes/owasp-devsecops.md`, p. 1.5).
+- **Wyjątki tylko przed serią** (D6): we wspólnym pliku `.github/gate-exceptions.yaml` (ADR-0045, T8), każdy z narzędziem, identyfikatorem reguły, zakresem (plik), uzasadnieniem, datą dodania, właścicielem i datą wygaśnięcia (ADR-0052; wpisy czystej wersji wygasają 2027-05-31, po serii). Proces opisuje [`polityka-wyjatkow.md`](polityka-wyjatkow.md), a plik czyta i sprawdza wspólny moduł `gate_exceptions.py`. Wygasły wpis nie działa, więc zgłoszenie znowu blokuje. Stosuje go krok bramki, więc pełne raporty narzędzi zostają w danych. Gitleaks ma własny mechanizm `.gitleaks.toml` (ADR-0044, S2), na razie bez wpisów. Lista wyjątków jest częścią K5 i zamarza z progami. W czasie serii nowych wyjątków nie ma (TW2, `docs/notes/owasp-devsecops.md`, p. 1.5).
 - **Wyciszenia w kodzie są ignorowane** (D13): komentarze `# nosec` i `# nosemgrep` dodane w PR nie wyłączają bramki, bo PR mógłby sam wyciszyć zgłoszenie (I-PPE, CICD-SEC-4). Opcje `--ignore-nosec` (Bandit 1.9.4) i `--disable-nosem` (Semgrep 1.185.0) istnieją i działają: łatka próbna z `# nosec` i `# nosemgrep` została zablokowana (2026-11-24, ADR-0045).
 
 ### 4.4. Co tylko ostrzega
@@ -303,7 +303,7 @@ Konsekwencja: zdanie „Trivy HIGH” w uzasadnieniu GT-09 w katalogu (E03-07) p
 
 ### D6. Zgłoszenia czystej wersji: lista wyjątków przed serią (Q6)
 
-Zgłoszenia czystej wersji wynikające ze świadomych decyzji obsługuje lista wyjątków w repozytorium. Każdy wyjątek ma identyfikator reguły, zakres (plik), uzasadnienie i datę. Lista zamarza razem z progami (K5), a w czasie serii nowych wyjątków nie ma. Odrzucone: poprawienie czystej wersji, bramka blokująca tylko nowe zgłoszenia względem raportu czystej wersji. Powody autora:
+Zgłoszenia czystej wersji wynikające ze świadomych decyzji obsługuje lista wyjątków w repozytorium. Każdy wyjątek ma identyfikator reguły, zakres (plik), uzasadnienie i datę. Od E07-11 także właściciela i datę wygaśnięcia ([ADR-0052](adr/0052-polityka-wyjatkow-bramek.md), proces w [`polityka-wyjatkow.md`](polityka-wyjatkow.md)). Lista zamarza razem z progami (K5), a w czasie serii nowych wyjątków nie ma. Odrzucone: poprawienie czystej wersji, bramka blokująca tylko nowe zgłoszenia względem raportu czystej wersji. Powody autora:
 
 - **zgodne z Guideline:** wyjątek z uzasadnieniem, właścicielem i datą (`2-3-5 Security Gates`, `docs/notes/owasp-devsecops.md`, p. 1.5),
 - **jawnie widoczne:** każdy wyjątek jest w repozytorium z uzasadnieniem, więc recenzent widzi, co i dlaczego jest pominięte.

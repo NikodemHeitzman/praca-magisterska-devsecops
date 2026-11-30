@@ -3,6 +3,7 @@
 pip-audit has no severity levels, so every known vulnerability fails (ADR-0042, D5; ADR-0046).
 Exceptions come only from .github/gate-exceptions.yaml (D6, T8): tool `pip-audit`, rule = the
 vulnerability id or any of its aliases (PYSEC, GHSA, CVE), path = the audited requirements file.
+The file is read and checked by gate_exceptions.py (ADR-0052: expired entries are not applied).
 
 pip-audit exits 1 both on findings and on tool errors, and writes no report on an error, so the
 gate trusts the report, not the exit code (fail closed): a missing or unreadable report, an empty
@@ -21,10 +22,9 @@ import json
 import os
 import sys
 
-import yaml
+import gate_exceptions
 
 TOOL = "pip-audit"
-EXCEPTION_FIELDS = ("tool", "rule", "path", "reason", "added")
 
 
 class InputError(Exception):
@@ -48,17 +48,11 @@ def load_report(path):
 
 
 def load_exceptions(path):
+    """Active and expired exceptions of pip-audit (ADR-0052)."""
     try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError) as e:
-        raise InputError(f"{path}: {e}") from e
-    entries = (data or {}).get("exceptions") or []
-    for i, entry in enumerate(entries):
-        missing = [k for k in EXCEPTION_FIELDS if not str(entry.get(k) or "").strip()]
-        if missing:
-            raise InputError(f"{path}: entry {i} lacks {', '.join(missing)}")
-    return [e for e in entries if e["tool"] == TOOL]
+        return gate_exceptions.load(path, TOOL)
+    except gate_exceptions.ExceptionsError as e:
+        raise InputError(str(e)) from e
 
 
 def findings(report):
@@ -98,7 +92,7 @@ def main():
 
     try:
         report = load_report(args.report)
-        exceptions = load_exceptions(args.exceptions)
+        exceptions, expired = load_exceptions(args.exceptions)
     except InputError as e:
         print(f"::error::sca gate input unusable: {e}")
         return 2
@@ -121,6 +115,7 @@ def main():
     for i, e in enumerate(exceptions):
         if i not in used:
             print(f"::warning::unused exception {TOOL} {e['rule']} {e['path']}")
+    expired_lines = gate_exceptions.report_expired(expired)
     for f in blocking:
         fix = ", ".join(f["fix_versions"]) or "none"
         aliases = ", ".join(f["aliases"]) or "-"
@@ -140,6 +135,7 @@ def main():
             f"| vulnerability entries in the report (raw) | {raw} |",
             f"| blocking | {len(blocking)} |",
             f"| excepted (gate-exceptions.yaml) | {len(excepted)} |",
+            *expired_lines,
             "",
             f"Result: **{'FAIL' if blocking else 'PASS'}**",
         ]
