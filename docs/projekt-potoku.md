@@ -253,7 +253,7 @@ Job `build` zapisuje zeskanowany obraz (`docker save`) jako artefakt przebiegu, 
 Konsekwencje:
 
 - `build` dostaje w wariancie B dwa kroki więcej (skan, zapis artefaktu); transfer artefaktu wydłuża ścieżkę do DAST (H2a, M5),
-- na pushu obraz z artefaktu jest tym samym obrazem, który `build` wypycha, więc DAST skanuje digest wdrażany na produkcję (zgodnie z `experiment/PROTOCOL.md`, zasada 4); na PR obraz nie trafia do rejestru, więc zasada 4 dotyczy przebiegu push. Lokalnie (2026-11-30, magazyn containerd) `docker save`/`docker load` zachowuje identyfikator obrazu, a job `dast` zapisuje go w podsumowaniu przebiegu (ADR-0051). TODO: zweryfikować w przebiegu push zgodność z digestem wypchniętym przez `build`.
+- na pushu obraz z artefaktu jest tym samym obrazem, który `build` wypycha, więc DAST skanuje digest wdrażany na produkcję (zgodnie z `experiment/PROTOCOL.md`, zasada 4); na PR obraz nie trafia do rejestru, więc zasada 4 dotyczy przebiegu push. Sprawdzone 2026-11-30 w przebiegu push 46484263760: archiwum ładowane przez `dast` i obraz w GHCR mają ten sam digest konfiguracji (identyfikator obrazu), a różne digesty manifestu, bo push kompresuje warstwy (ADR-0051). Zasada 4 dotyczy więc tego samego obrazu, a nie tego samego digestu manifestu.
 
 ### D3. Wdrożenie tylko z ważną atestacją, `attest` czeka na wszystkie bramki (Q3)
 
