@@ -134,7 +134,7 @@ Uwagi do diagramu:
 | B17 | 2. PR | `workflow-lint` | zizmor | CICD-SEC-4, CICD-SEC-5, CICD-SEC-8; **GT-15, GT-16, GT-17** | PULL-PUSH-REQ-2, PRE-5*, DEPLOY-REQ-5 | PO.3.2, PW.7.2 | blokuje |
 | B18 | 3. Build | `build` (z wariantu A) | docker CLI | — | BUILD-1* | PW.6.1 | blokuje (jak w A) |
 | B19 | 3. Build | krok w `build` przed push, potem zapis obrazu jako artefakt (D1, D2) | Trivy image (podatności, sekrety w warstwach) | CICD-SEC-6 (sekrety w warstwach); **GT-08** | DEPLOY-REQ-4, DEPLOY-REQ-5, TEST-2* | PW.4.4 | blokuje |
-| B20 | 3. Test | `dast` na obrazie z artefaktu `build` (D2) | OWASP ZAP baseline | **GT-01, GT-05, GT-12, GT-13** (GT-14 tylko przez ręczną ocenę tracebacku) | TEST-1* | PW.8.1, PW.8.2 | blokuje |
+| B20 | 3. Test | `dast` na obrazie z artefaktu `build` (D2) | OWASP ZAP baseline | **GT-12, GT-13** (ADR-0051, DA3: skan pasywny bez logowania nie wysyła ataków, więc GT-01 i GT-05 zostają przy SAST; GT-14 tylko przez ręczną ocenę tracebacku) | TEST-1* | PW.8.1, PW.8.2 | blokuje |
 | B21 | 4. Publikacja | push obrazu z tagiem SHA (z wariantu A) | docker CLI | — | GitOps-REQ-2 | PS.3.1 | jak w A |
 | B22 | 4. Publikacja | `sbom` na archiwum obrazu z `build`, na PR i pushu (ADR-0049; od E07-09 w `devsecops-ci.yml`, ADR-0050) | Syft (SPDX + CycloneDX) | CICD-SEC-3 (inwentarz komponentów) | TEST-2*, ATT-1*, BASE-4* | PS.3.2 | fail closed |
 | B23 | 4. Publikacja | `attest` (tylko push): provenance i SBOM (SPDX) w reusable workflow `attest.yml`, `needs:` na wszystkie joby przebiegu (D3), atestacje w GHCR; `verify` sprawdza je tą samą komendą co instancja (ADR-0050) | `actions/attest` (Sigstore keyless) | CICD-SEC-9 | BUILD-3*, ATT-1*, ATT-2*, ATT-3* | PS.2.1 (interp.), PS.3.1 (interp.), PS.3.2 | fail closed |
@@ -204,7 +204,7 @@ Skutki reguły dla pozycji katalogu sprawdzamy po jej przyjęciu i zapisujemy w 
 | `workflow-lint` | actionlint | każdy błąd | — | |
 | `workflow-lint` | zizmor | wszystko poza poziomem informacyjnym | poziom informacyjny | TODO: zweryfikować skalę ważności i opcję `--min-severity` w przypiętej wersji |
 | `build` (krok skanu przed `docker push`; do E07-09 tymczasowy job `image-scan`) | Trivy image | podatności `MEDIUM` i wyżej **z dostępną poprawką** (status `fixed`); każdy sekret w warstwach i konfiguracji obrazu | bez poprawki, `LOW`, `UNKNOWN` | D5a. Próg stosuje `.github/scripts/image_gate.py` na pełnym raporcie JSON, z bazą podatności przypiętą po digeście (ADR-0048, M3). Czysta wersja: 3 zgłoszenia z poprawką z bazą z 2026-11-08 (E05-01), 16 CVE (glibc, zlib, libzstd) z bazą z 2026-11-25; wszystkie 16 na liście wyjątków (ADR-0048, M2) |
-| `dast` | ZAP baseline | alerty o ryzyku `Medium` i `High` (z raportu JSON) | `Low`, `Informational` | D8. Próg stosuje osobny krok na raporcie JSON, a nie kod wyjścia skryptu baseline. TODO: zweryfikować ryzyko reguł 10020 i 10098 |
+| `dast` | ZAP baseline | alerty o ryzyku `Medium` i `High` (z raportu JSON) | `Low`, `Informational` | D8. Próg stosuje osobny krok na raporcie JSON, a nie kod wyjścia skryptu baseline. W ZAP 2.17.0 reguły 10020 i 10098 dają ryzyko `Medium` (ADR-0051). Wyjątek po `alertRef` i ścieżce URL (DA6) |
 | `sbom` | Syft | błąd Syft, brak pliku, wersja schematu inna niż SPDX-2.3 i CycloneDX 1.7, brak pakietów `deb` albo `pypi`, różne obrazy albo pakiety w SPDX i CycloneDX, obraz z innego commita | — | fail closed bez progu ważności; kontrolę robi `.github/scripts/sbom_check.py` (ADR-0049, S3); wymagany check (S4) |
 | `attest` | `actions/attest` | błąd atestacji | — | fail closed; tylko na pushu |
 | `verify` | `verify-attestation.sh` + `gh` | wynik inny niż oczekiwany w którymkolwiek przypadku (pozytywny i trzy negatywne) | — | tylko na pushu; nie jest miejscem egzekwowania (ADR-0050, B3) |
@@ -253,7 +253,7 @@ Job `build` zapisuje zeskanowany obraz (`docker save`) jako artefakt przebiegu, 
 Konsekwencje:
 
 - `build` dostaje w wariancie B dwa kroki więcej (skan, zapis artefaktu); transfer artefaktu wydłuża ścieżkę do DAST (H2a, M5),
-- na pushu obraz z artefaktu jest tym samym obrazem, który `build` wypycha, więc DAST skanuje digest wdrażany na produkcję (zgodnie z `experiment/PROTOCOL.md`, zasada 4); na PR obraz nie trafia do rejestru, więc zasada 4 dotyczy przebiegu push. TODO: zweryfikować, że `docker save`/`docker load` zachowuje identyfikator obrazu i digest po wypchnięciu (pilotaż).
+- na pushu obraz z artefaktu jest tym samym obrazem, który `build` wypycha, więc DAST skanuje digest wdrażany na produkcję (zgodnie z `experiment/PROTOCOL.md`, zasada 4); na PR obraz nie trafia do rejestru, więc zasada 4 dotyczy przebiegu push. Lokalnie (2026-11-30, magazyn containerd) `docker save`/`docker load` zachowuje identyfikator obrazu, a job `dast` zapisuje go w podsumowaniu przebiegu (ADR-0051). TODO: zweryfikować w przebiegu push zgodność z digestem wypchniętym przez `build`.
 
 ### D3. Wdrożenie tylko z ważną atestacją, `attest` czeka na wszystkie bramki (Q3)
 
@@ -308,7 +308,7 @@ Zgłoszenia czystej wersji wynikające ze świadomych decyzji obsługuje lista w
 - **zgodne z Guideline:** wyjątek z uzasadnieniem, właścicielem i datą (`2-3-5 Security Gates`, `docs/notes/owasp-devsecops.md`, p. 1.5),
 - **jawnie widoczne:** każdy wyjątek jest w repozytorium z uzasadnieniem, więc recenzent widzi, co i dlaczego jest pominięte.
 
-Konsekwencja: przed zamrożeniem trzeba uruchomić wszystkie bramki na czystej wersji i spisać zgłoszenia (Trivy config: 8 trafień z E05-04; Gitleaks: 0 zgłoszeń w pełnej historii, 2026-11-24, ADR-0044; Semgrep i Bandit: 3 zgłoszenia, 2026-11-24, ADR-0045; pip-audit: 0 zgłoszeń, 2026-11-24, ADR-0046; Checkov: 15, Trivy config: 8 (wszystkie przeszły na listę wyjątków), hadolint: 0, 2026-11-24, ADR-0047; Trivy image: 16 CVE z przypiętą bazą, wszystkie na liście wyjątków, 2026-11-25, ADR-0048; reszta: TODO: zweryfikować w pilotażu). Każdy wyjątek musi wynikać z decyzji zapisanej wcześniej (ADR), a nie z chęci przejścia bramki.
+Konsekwencja: przed zamrożeniem trzeba uruchomić wszystkie bramki na czystej wersji i spisać zgłoszenia (Trivy config: 8 trafień z E05-04; Gitleaks: 0 zgłoszeń w pełnej historii, 2026-11-24, ADR-0044; Semgrep i Bandit: 3 zgłoszenia, 2026-11-24, ADR-0045; pip-audit: 0 zgłoszeń, 2026-11-24, ADR-0046; Checkov: 15, Trivy config: 8 (wszystkie przeszły na listę wyjątków), hadolint: 0, 2026-11-24, ADR-0047; Trivy image: 16 CVE z przypiętą bazą, wszystkie na liście wyjątków, 2026-11-25, ADR-0048; ZAP: 4 alerty Medium, wszystkie na liście wyjątków, 2026-11-30, ADR-0051). Każdy wyjątek musi wynikać z decyzji zapisanej wcześniej (ADR), a nie z chęci przejścia bramki.
 
 ### D7. hadolint jest bramką, `dependency-review-action` nie wchodzi do wariantu B (Q7)
 
@@ -327,7 +327,7 @@ Osobny krok bramki czyta raport JSON ZAP i blokuje alerty o ryzyku `Medium` i `H
 - **obrona przed TW1:** zasada ogólna zamiast listy reguł wybranych pod GT-12–14,
 - **mniej wyjątków:** niższe ryzyka nie blokują, więc lista wyjątków czystej wersji jest krótsza niż przy „każde WARN”.
 
-Konsekwencja: wykrycie GT-13 (reguła 10020) i GT-12 (10098) blokuje tylko wtedy, gdy alert ma ryzyko co najmniej Medium. TODO: zweryfikować ryzyko tych reguł w przypiętej wersji ZAP; wynik zapisać w dzienniku jako skutek zasady, nie powód jej zmiany.
+Konsekwencja: wykrycie GT-13 (reguła 10020) i GT-12 (10098) blokuje tylko wtedy, gdy alert ma ryzyko co najmniej Medium. W ZAP 2.17.0 obie reguły dają ryzyko `Medium`, więc GT-12 i GT-13 blokują (sprawdzone 2026-11-30, ADR-0051; zapis w dzienniku jako skutek zasady). Skutek dla czystej wersji: 4 alerty `Medium` na `/docs` i `/login` przeszły na listę wyjątków (D6, ADR-0051 DA1).
 
 ### D9. Narzędzia uruchamiane bezpośrednio, akcje tylko bez alternatywy (Q9)
 
