@@ -1,6 +1,6 @@
 # 0052. Polityka wyjątków bramek: właściciel i data wygaśnięcia, wspólny moduł walidacji
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-11-30
 - **Decydujący:** autor pracy, po rekomendacjach agenta
 - **Powiązane:** [0042](0042-projekt-potoku-wariantu-b.md) (D6, D13), [0043](0043-utwardzenie-workflowow.md) (zizmor, `CODEOWNERS`), [0044](0044-skanowanie-sekretow.md) (`.gitleaks.toml`), [0045](0045-sast-semgrep-i-bandit.md) (T8: wspólny plik wyjątków), [0046](0046-sca-pip-audit-i-dependabot.md) (Z7), [0047](0047-skanowanie-iac-checkov-trivy-hadolint.md), [0048](0048-skanowanie-obrazu-trivy.md), [0050](0050-atestacje-i-weryfikacja-przed-wdrozeniem.md) (B6: wyjątek zizmora), [0051](0051-dast-zap-baseline.md), [`docs/polityka-wyjatkow.md`](../polityka-wyjatkow.md), [`docs/projekt-potoku.md`](../projekt-potoku.md), zadanie E07-11, [dziennik 2026-11-30](../log/2026-11-30.md)
@@ -71,6 +71,9 @@ Opcje i rekomendacje przygotował agent. Autor wybrał opcje i wskazał powody z
   - `sast_gate.py` ze zgłoszeniem B108: obecny plik PASS (0); B108 wygasły 2026-11-29 FAIL (1) z ostrzeżeniem i wierszem w podsumowaniu; brak `owner` w jednym wpisie: kod 2; wygasłe wpisy innych narzędzi nie zmieniają wyniku SAST,
   - `dast_gate.py` z alertem 10202 na `/login`: obecny plik PASS, wszystkie wpisy wygasłe FAIL; `sca_gate.py` PASS; `iac_gate.py` i `image_gate.py` importują moduł.
 - (+) Test znalazł błąd modułu przed CI: PyYAML zgłasza niemożliwą datę bez cudzysłowu (`2027-13-01`) jako `ValueError`, a nie `yaml.YAMLError`, więc bramka kończyła się tracebackiem z kodem 1 zamiast kodu 2. Moduł łapie teraz także `ValueError`.
+- (+) Test w CI (2026-11-30):
+  - PR #44 (`devsecops-ci` 46507992186, `df10cb1`): wszystkie checki zielone, w tym `sast`, `sca`, `iac`, `build` (skan obrazu) i `dast` na pliku z 45 wpisami z `owner` i `expires`, bez wygasłych wpisów,
+  - szkic PR #45 (46508028983), wpis `bandit B108` z `expires: 2026-11-29`: `sast` FAIL z ostrzeżeniem `expired exception bandit B108 app/ticketing/config.py (expires 2026-11-29, owner author): not applied`, błędem `bandit B108 (MEDIUM/MEDIUM)` i wierszem „Expired exceptions, not applied (ADR-0052): 1” w Job Summary; pozostałe bramki zielone.
 - (+) Wygasły wpis nie może po cichu przepuścić zgłoszenia, a literówka w nazwie narzędzia nie robi z wpisu martwej linii.
 - (−) **Datę porównuje zegar runnera.** Ten sam commit może przejść 2027-05-31 i nie przejść 2027-06-01. Dla serii to bez znaczenia (W5), ale ponowne uruchomienie starego przebiegu po terminie da inny wynik bramki. Materiał do 5.3 (odtwarzalność).
 - (−) Wygaśnięcie nie ostrzega z wyprzedzeniem, bramka mówi o wpisie dopiero po terminie.
