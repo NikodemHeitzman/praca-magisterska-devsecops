@@ -89,10 +89,15 @@ Opcje i rekomendacje przygotował agent. Autor wybrał opcje i wskazał powody z
   - **GT-12/13:** ZAP 8 kluczy blokujących i Semgrep `wildcard-cors`.
   - **Wygasły wpis B108:** status `blocking` z `exception.state` = `expired`.
   - **GT-15–17** (tryb lokalny): zizmor `unpinned-uses` w `.github/workflows/neg-unpinned.yml`, linia 12.
+- (+) **Test w CI** (2026-11-30):
+  - **PR #47** (`devsecops-ci` 46515255281, `376d1e8`): wszystkie checki zielone. Job `report` przechodzi z 285 rekordami i 0 blokującymi; wszystkie 9 narzędzi `ok`. Plik wyjątków ma 45 aktywnych wpisów i 0 wygasłych. ZAP dał tym razem 5 rekordów (3 z wyjątkami, 2 poniżej progu): `10202` na `/login` nie wystąpił, jak w PR #41 (zmienność ZAP, ADR-0051).
+  - **Szkic PR #48** (46515293349, łatki GT-12 i GT-13 z PR #42): `sast` i `dast` blokują. `report` przechodzi i podaje 11 kluczy blokujących: Semgrep `wildcard-cors` oraz ZAP `10098` (5 ścieżek), `10020-1` (3) i `10055-13` (2). To dokładnie 1 błąd bramki `sast` i 10 błędów bramki `dast` w logach tego przebiegu. `10098` wystąpił tu na 5 ścieżkach, a w PR #42 na 3 (zmienność ZAP).
+  - **Czas joba `report`:** 19 s w PR #47 i 14 s w PR #48. Job startuje po `dast`, więc w obu przebiegach PR przesunął koniec przebiegu o 21 s i 16 s (pojedyncze przebiegi, nie pomiar).
+  - Artefakt `findings-report` (`findings.json`) jest w obu przebiegach.
 - (+) **Zgodność z bramkami jest sprawdzana testem.** Zmiana progu w bramce zmienia status w raporcie, a rozjazd w regule dopasowania wyjątków wychodzi w teście.
 - (+) **Tabela GT-12/13 w Job Summary uzupełnia notatkę E07-10.** Bramka `dast` w PR #42 blokuje 8 par (alert, ścieżka), a nie 6. Obok `10098` i `10020-1` blokuje też `10055-13` na `/` i `/login`, bo wyjątek tego alertu dotyczy tylko `/docs`. Potwierdza to uruchomienie `dast_gate.py` na raporcie z PR #42 w teście zgodności.
 - (+) Brak raportu jest widoczny w danych i w Job Summary jako brak danych, a nie jako zero zgłoszeń.
-- (−) Job `report` wydłuża czas wariantu B na PR o czas własnego wykonania (R2). Na pushu biegnie równolegle z `attest` i `verify`. Czas zmierzy seria. W pojedynczym teście CI: TODO, uzupełnić po PR.
+- (−) **Job `report` wydłuża czas wariantu B na PR** o czas własnego wykonania (R2), bo startuje dopiero po `dast`. W pojedynczych przebiegach PR #47 i #48 było to 21 s i 16 s. Na pushu biegnie równolegle z `attest` i `verify`. Rzeczywisty narzut zmierzy seria (M4, M5).
 - (−) Reguły dopasowania wyjątków są w agregatorze drugi raz, bo bramki stosują je w `main()`, a nie w funkcji do importu. Zgodność pilnuje test, nie kod.
 - (−) Dla Trivy config bez numeru linii (np. `DS-0002` w Dockerfile) i dla hadolint bramka wpisuje linię 1, a agregator przejmuje tę wartość (R1). Linia 1 może więc znaczyć „brak linii”.
 - (−) W CI `findings.json` nie obejmuje grupy workflow (GT-15–17) do czasu przeniesienia `workflow-lint` (R3). Do serii trzeba pobrać artefakty obu workflow i uruchomić tryb lokalny.
