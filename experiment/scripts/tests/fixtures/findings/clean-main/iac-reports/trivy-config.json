@@ -1,0 +1,115 @@
+{
+ "SchemaVersion": 2,
+ "Results": [
+  {
+   "Target": "app/Dockerfile",
+   "Class": "config",
+   "Type": "dockerfile",
+   "Misconfigurations": []
+  },
+  {
+   "Target": "infra/terraform/shared",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": []
+  },
+  {
+   "Target": "infra/terraform/shared/state.tf",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": [
+    {
+     "ID": "AWS-0089",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 2
+     }
+    },
+    {
+     "ID": "AWS-0132",
+     "Severity": "HIGH",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 37
+     }
+    }
+   ]
+  },
+  {
+   "Target": "infra/terraform/work",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": []
+  },
+  {
+   "Target": "infra/terraform/work/network.tf",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": [
+    {
+     "ID": "AWS-0178",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 2
+     }
+    }
+   ]
+  },
+  {
+   "Target": "infra/terraform/work/security.tf",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": [
+    {
+     "ID": "AWS-0104",
+     "Severity": "CRITICAL",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 30
+     }
+    },
+    {
+     "ID": "AWS-0104",
+     "Severity": "CRITICAL",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 39
+     }
+    }
+   ]
+  },
+  {
+   "Target": "infra/terraform/work/storage.tf",
+   "Class": "config",
+   "Type": "terraform",
+   "Misconfigurations": [
+    {
+     "ID": "AWS-0089",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 3
+     }
+    },
+    {
+     "ID": "AWS-0090",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 3
+     }
+    },
+    {
+     "ID": "AWS-0132",
+     "Severity": "HIGH",
+     "Status": "FAIL",
+     "CauseMetadata": {
+      "StartLine": 27
+     }
+    }
+   ]
+  }
+ ]
+}

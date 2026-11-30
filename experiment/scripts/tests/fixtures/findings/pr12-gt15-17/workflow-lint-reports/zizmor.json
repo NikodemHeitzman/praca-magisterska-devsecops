@@ -1,0 +1,115 @@
+[
+ {
+  "ident": "unpinned-uses",
+  "determinations": {
+   "confidence": "High",
+   "severity": "High",
+   "persona": "Regular"
+  },
+  "locations": [
+   {
+    "symbolic": {
+     "key": {
+      "Local": {
+       "verbatim_path": "/repo/.github/workflows/neg-unpinned.yml"
+      }
+     },
+     "annotation": "this step",
+     "route": {
+      "route": [
+       {
+        "Key": "jobs"
+       },
+       {
+        "Key": "unpinned"
+       },
+       {
+        "Key": "steps"
+       },
+       {
+        "Index": 0
+       }
+      ]
+     },
+     "feature_kind": "Normal",
+     "kind": "Hidden"
+    },
+    "concrete": {
+     "location": {
+      "start_point": {
+       "row": 11,
+       "column": 8
+      },
+      "end_point": {
+       "row": 14,
+       "column": 0
+      },
+      "offset_span": {
+       "start": 236,
+       "end": 313
+      }
+     },
+     "feature": "uses: actions/checkout@v4\n        with:\n          persist-credentials: false\n",
+     "comments": []
+    }
+   },
+   {
+    "symbolic": {
+     "key": {
+      "Local": {
+       "verbatim_path": "/repo/.github/workflows/neg-unpinned.yml"
+      }
+     },
+     "annotation": "action is not pinned to a hash (required by blanket policy)",
+     "route": {
+      "route": [
+       {
+        "Key": "jobs"
+       },
+       {
+        "Key": "unpinned"
+       },
+       {
+        "Key": "steps"
+       },
+       {
+        "Index": 0
+       },
+       {
+        "Key": "uses"
+       }
+      ]
+     },
+     "feature_kind": {
+      "Subfeature": {
+       "after": 0,
+       "fragment": {
+        "Raw": "actions/checkout@v4"
+       }
+      }
+     },
+     "kind": "Primary"
+    },
+    "concrete": {
+     "location": {
+      "start_point": {
+       "row": 11,
+       "column": 14
+      },
+      "end_point": {
+       "row": 11,
+       "column": 33
+      },
+      "offset_span": {
+       "start": 242,
+       "end": 261
+      }
+     },
+     "feature": "actions/checkout@v4",
+     "comments": []
+    }
+   }
+  ],
+  "ignored": false
+ }
+]

@@ -1,0 +1,91 @@
+{
+ "version": "1.185.0",
+ "errors": [
+  {
+   "level": "warn",
+   "type": [
+    "PartialParsing",
+    [
+     {
+      "path": "app/ticketing/templates/index.html",
+      "start": {
+       "line": 1,
+       "col": 1,
+       "offset": 0
+      },
+      "end": {
+       "line": 2,
+       "col": 20,
+       "offset": 45
+      }
+     },
+     {
+      "path": "app/ticketing/templates/index.html",
+      "start": {
+       "line": 11,
+       "col": 1,
+       "offset": 0
+      },
+      "end": {
+       "line": 11,
+       "col": 15,
+       "offset": 14
+      }
+     }
+    ]
+   ],
+   "path": "app/ticketing/templates/index.html"
+  }
+ ],
+ "results": [
+  {
+   "check_id": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+   "path": "app/pyproject.toml",
+   "start": {
+    "line": 21,
+    "col": 10
+   },
+   "extra": {
+    "severity": "MEDIUM",
+    "metadata": {
+     "cwe": [
+      "CWE-829: Inclusion of Functionality from Untrusted Control Sphere"
+     ],
+     "confidence": "HIGH"
+    }
+   }
+  },
+  {
+   "check_id": "python.fastapi.security.wildcard-cors.wildcard-cors",
+   "path": "app/ticketing/main.py",
+   "start": {
+    "line": 29,
+    "col": 19
+   },
+   "extra": {
+    "severity": "WARNING",
+    "metadata": {
+     "cwe": [
+      "CWE-942: Permissive Cross-domain Policy with Untrusted Domains"
+     ],
+     "confidence": "MEDIUM"
+    }
+   }
+  },
+  {
+   "check_id": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+   "path": "app/ticketing/templates/login.html",
+   "start": {
+    "line": 6,
+    "col": 5
+   },
+   "extra": {
+    "severity": "WARNING",
+    "metadata": {
+     "cwe": "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "confidence": "MEDIUM"
+    }
+   }
+  }
+ ]
+}

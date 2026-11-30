@@ -1,0 +1,123 @@
+{
+ "@programName": "ZAP",
+ "@version": "2.17.0",
+ "site": [
+  {
+   "@name": "http://app:8000",
+   "@host": "app",
+   "@port": "8000",
+   "@ssl": "false",
+   "alerts": [
+    {
+     "pluginid": "10202",
+     "alertRef": "10202",
+     "name": "Absence of Anti-CSRF Tokens",
+     "riskcode": "2",
+     "confidence": "1",
+     "riskdesc": "Medium (Low)",
+     "cweid": "352",
+     "instances": [
+      {
+       "uri": "http://app:8000/login",
+       "method": "GET"
+      }
+     ]
+    },
+    {
+     "pluginid": "10055",
+     "alertRef": "10055-13",
+     "name": "CSP: Failure to Define Directive with No Fallback",
+     "riskcode": "2",
+     "confidence": "3",
+     "riskdesc": "Medium (High)",
+     "cweid": "693",
+     "instances": [
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      }
+     ]
+    },
+    {
+     "pluginid": "10055",
+     "alertRef": "10055-5",
+     "name": "CSP: script-src unsafe-inline",
+     "riskcode": "2",
+     "confidence": "3",
+     "riskdesc": "Medium (High)",
+     "cweid": "693",
+     "instances": [
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      }
+     ]
+    },
+    {
+     "pluginid": "90003",
+     "alertRef": "90003",
+     "name": "Sub Resource Integrity Attribute Missing",
+     "riskcode": "2",
+     "confidence": "3",
+     "riskdesc": "Medium (High)",
+     "cweid": "345",
+     "instances": [
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      },
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      }
+     ]
+    },
+    {
+     "pluginid": "10017",
+     "alertRef": "10017",
+     "name": "Cross-Domain JavaScript Source File Inclusion",
+     "riskcode": "1",
+     "confidence": "2",
+     "riskdesc": "Low (Medium)",
+     "cweid": "829",
+     "instances": [
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      }
+     ]
+    },
+    {
+     "pluginid": "10111",
+     "alertRef": "10111",
+     "name": "Authentication Request Identified",
+     "riskcode": "0",
+     "confidence": "3",
+     "riskdesc": "Informational (High)",
+     "cweid": "-1",
+     "instances": [
+      {
+       "uri": "http://app:8000/api/auth/login",
+       "method": "POST"
+      }
+     ]
+    },
+    {
+     "pluginid": "10109",
+     "alertRef": "10109",
+     "name": "Modern Web Application",
+     "riskcode": "0",
+     "confidence": "2",
+     "riskdesc": "Informational (Medium)",
+     "cweid": "-1",
+     "instances": [
+      {
+       "uri": "http://app:8000/docs",
+       "method": "GET"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
