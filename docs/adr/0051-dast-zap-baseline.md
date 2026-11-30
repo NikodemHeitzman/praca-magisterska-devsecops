@@ -102,10 +102,19 @@ Decyzje agenta (techniczne, w ramach decyzji autora i ADR-0042):
   | niedostępny cel | — | ZAP kończy się kodem 3 |
 
   Powtarzalność z `-silent` i `-D 5`: GT-12 i GT-13 wykryte w 3 z 3 powtórzeń. actionlint i zizmor (`regular`, od `low`) bez uwag.
+- (+) Test w CI (2026-11-30):
+  - **PR #41** (czysta wersja, `568c7c7`, przebieg `devsecops-ci` 46481868205): wszystkie checki zielone, `attest` i `verify` pominięte (PR).
+    - `dast` przechodzi: 3 alerty `Medium`, wszystkie na liście wyjątków, ostrzeżenie o nieużytym wyjątku `10202 /login`.
+    - Job trwa około 86 s: pobranie obrazów narzędzi około 21 s, start stosu z archiwum około 30 s, ZAP około 18 s, bramka około 3 s. Pojedynczy przebieg.
+  - **PR #42** (szkic, łatki GT-12 i GT-13; zamknięty bez scalania, przebieg 46481931682):
+    - `dast` blokuje 8 zgłoszeń: `10098` (GT-12) na `/`, `/login` i `/static/style.css`, `10020-1` (GT-13) na `/`, `/docs` i `/login`, `10055-13` na `/` i `/login`. 4 zgłoszenia mają wyjątki,
+    - `sast` blokuje GT-12 (Semgrep `python.fastapi.security.wildcard-cors.wildcard-cors`), zgodnie z katalogiem,
+    - pozostałe joby zielone.
+  - Artefakt `dast-reports` (`zap.json`, `zap.html`, `zap.yaml`, `app.log`) jest w obu przebiegach.
 - (+) Bez logowania ZAP nie dostaje haseł kont startowych. Sekrety środowiska testowego są losowe i istnieją tylko w jobie (ADR-0023).
 - (−) **`-silent` zmienia zestaw reguł względem rozpoznania.** Bez reguł beta nie działają m.in. 10063 (Permissions Policy), 90004 (nagłówki Cross-Origin-*) i 10049 (cache). Żadna z nich nie jest oczekiwanym detektorem pozycji katalogu. Wersje dodatków w obrazie: TODO: zweryfikować (`zap.sh -suppinfo`) i zapisać w manifeście przy zamrożeniu.
 - (−) **Wynik skanu nie jest w pełni powtarzalny (TN5).**
-  - Bez opóźnienia alerty ze strony `/login` (10202, 10111) wystąpiły w 3 z 4 przebiegów czystej wersji, z `-D 5` w 5 z 5.
+  - Bez opóźnienia alerty ze strony `/login` (10202, 10111) wystąpiły lokalnie w 3 z 4 przebiegów czystej wersji, z `-D 5` w 5 z 5. W CI (PR #41) `10202` nie wystąpił mimo `-D 5`, więc opóźnienie zmniejsza zmienność, ale jej nie usuwa.
   - `10055-13` na `/docs` wystąpił w 3 z 5 przebiegów z `-D 5`.
   - Zestaw ścieżek z alertem 10098 albo 10020 różni się między powtórzeniami, choć pozycja jest wykryta w każdym.
 
