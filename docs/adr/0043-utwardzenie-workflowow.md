@@ -83,7 +83,7 @@ Decyzje agenta (techniczne, w ramach decyzji autora):
 - (−) Ekosystem `docker` proponuje też nowy obraz uv (PR #14, 0.13.9), a wersja uv musi być ta sama w `app/Dockerfile` i w `UV_VERSION` workflowów, przy zamrożonym wariancie A. Decyzja autora z 2026-11-24: reguła `ignore` dla obrazu uv w `.github/dependabot.yml`; uv aktualizujemy ręcznie we wszystkich miejscach naraz, w A tylko przez nowy tag zamrożenia (ADR-0041).
 - Kolejne zadania:
   - **E07-03…E07-10:** każde zadanie dopisuje swój job do `required_status_checks` w `infra/github/rulesets/main.json` i `variant-b.json` i uruchamia `infra/github/settings.sh apply`,
-  - **E07-14:** przenieść job `workflow-lint` do workflow wariantu B i usunąć `workflow-lint.yml`,
+  - **E07-14** (w katalogu zadań E07-13): przenieść job `workflow-lint` do workflow wariantu B i usunąć `workflow-lint.yml` (wykonane 2026-12-01),
   - **E09:** sprawdzić przy tworzeniu `exp/variant-b`, że obejście (H13) działa dla pushy skryptu serii.
 - Sprawdzone po pierwszym `apply` (2026-11-23):
   - `actor_id: 5` to rola admina: API zwraca `current_user_can_bypass` = `always` dla `exp-variant-b` i `never` dla `main` i `tags`,

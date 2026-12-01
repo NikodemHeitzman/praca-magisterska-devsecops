@@ -100,7 +100,7 @@ Opcje i rekomendacje przygotował agent. Autor wybrał opcje i wskazał powody z
 - (−) **Job `report` wydłuża czas wariantu B na PR** o czas własnego wykonania (R2), bo startuje dopiero po `dast`. W pojedynczych przebiegach PR #47 i #48 było to 21 s i 16 s. Na pushu biegnie równolegle z `attest` i `verify`. Rzeczywisty narzut zmierzy seria (M4, M5).
 - (−) Reguły dopasowania wyjątków są w agregatorze drugi raz, bo bramki stosują je w `main()`, a nie w funkcji do importu. Zgodność pilnuje test, nie kod.
 - (−) Dla Trivy config bez numeru linii (np. `DS-0002` w Dockerfile) i dla hadolint bramka wpisuje linię 1, a agregator przejmuje tę wartość (R1). Linia 1 może więc znaczyć „brak linii”.
-- (−) W CI `findings.json` nie obejmuje grupy workflow (GT-15–17) do czasu przeniesienia `workflow-lint` (R3). Do serii trzeba pobrać artefakty obu workflow i uruchomić tryb lokalny.
+- (−) W CI `findings.json` nie obejmuje grupy workflow (GT-15–17) do czasu przeniesienia `workflow-lint` (R3). Do serii trzeba pobrać artefakty obu workflow i uruchomić tryb lokalny. Rozwiązane w E07-13 (2026-12-01): `workflow-lint` jest jobem `devsecops-ci`, a `report` uruchamia skrypt z `--with-workflow-lint`.
 - (−) Trafienie pozycji katalogu nadal ocenia się ręcznie (reguła z `experiment/README.md`). Plik daje kandydatów i status bramki, ale nie klasę Z1–Z4.
 - Dalej:
   - E07-13: przeniesienie `workflow-lint` do `devsecops-ci` (H8) i usunięcie trybu lokalnego z instrukcji serii, skrypt i schemat `findings/1` w manifeście wersji,

@@ -8,7 +8,8 @@ merging) and `gh run download` lay them out:
   sca-reports/pip-audit.json           iac-reports/checkov.json, trivy-config.json, hadolint.json
   image-scan-reports/trivy-image.json, trivy-db.json
   dast-reports/zap.json
-  workflow-lint-reports/zizmor.json, actionlint.json   (only with --with-workflow-lint, R3)
+  workflow-lint-reports/zizmor.json, actionlint.json   (only with --with-workflow-lint, R3; set
+                                                        in devsecops-ci since E07-13, H8)
 
 Output: findings.json (one record per finding, schema below) and a table in the job summary.
 

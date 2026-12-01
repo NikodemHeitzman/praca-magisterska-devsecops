@@ -51,10 +51,11 @@ Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py`): `uv run 
 
 Skrypt czyta raporty wszystkich narzędzi wariantu B z artefaktów jednego przebiegu i zapisuje `findings.json` ([ADR-0053](../docs/adr/0053-zbiorczy-raport-bezpieczenstwa.md)). Każdy rekord ma narzędzie, bramkę, regułę, plik (albo pakiet, obraz lub ścieżkę URL), linię, ważność narzędzia i wspólną, CWE z raportu oraz status bramki: `blocking`, `excepted` albo `below_threshold`. Status wynika ze skryptów bramek, więc jest tą samą decyzją co w przebiegu. Narzędzie bez raportu ma status `missing` albo `unusable`. Brak danych to co innego niż brak zgłoszeń.
 
-W `devsecops-ci` robi to job `report` (artefakt `findings-report`). Dla serii, z grupą workflow (GT-15–17), skrypt działa lokalnie na artefaktach obu workflow:
+W `devsecops-ci` robi to job `report` (artefakt `findings-report`). Od zamrożenia wariantu B (E07-13) job `workflow-lint` jest częścią `devsecops-ci`, więc `findings.json` z CI obejmuje też grupę workflow (GT-15–17); do serii wystarczy pobrać artefakt `findings-report`. Tryb lokalny służy do analizy po czasie, np. przebiegów sprzed E07-13, w których `workflow-lint` był osobnym workflow:
 
 ```bash
 gh run download <run-id devsecops-ci> -D runs/<run-id> --pattern '*-reports'
+# tylko przebiegi sprzed E07-13: raporty z osobnego workflow
 gh run download <run-id workflow-lint> -n workflow-lint-reports -D runs/<run-id>/workflow-lint-reports
 git show <sha przebiegu>:.github/gate-exceptions.yaml >runs/<run-id>/gate-exceptions.yaml
 python experiment/scripts/aggregate_findings.py --reports runs/<run-id> --with-workflow-lint \

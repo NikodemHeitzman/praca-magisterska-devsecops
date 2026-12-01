@@ -32,7 +32,7 @@ Zmiana ustawienia: najpierw zmiana pliku w `infra/github/` w PR, po scaleniu `ap
 | Dozwolone akcje | akcje GitHuba i lista `allowed_patterns` (`astral-sh/setup-uv@*`) | wszystkie | `settings.sh` | B05 | H7 |
 | Wymuszenie przypinania do SHA | włączone | wyłączone | `settings.sh` | B05 | H7 |
 | Właściciele kodu | autor dla całego repozytorium; przegląd niewymagany | brak | `.github/CODEOWNERS` | B02 | H5 |
-| Lint workflowów | actionlint i zizmor (`regular`, od `low`) na PR i pushu | tylko lokalnie | `.github/workflows/workflow-lint.yml` | B16, B17 | H8, H10, D5 |
+| Lint workflowów | actionlint i zizmor (`regular`, od `low`) na PR i pushu | tylko lokalnie | job `workflow-lint` w `.github/workflows/devsecops-ci.yml` (do E07-13 osobny `workflow-lint.yml`) | B16, B17 | H8, H10, D5 |
 
 Zawartość wymaganych checków rośnie z zadaniami E07-03…E07-10 (H3). Każde z nich dopisuje nazwę swojego joba w obu plikach rulesetów gałęzi.
 
