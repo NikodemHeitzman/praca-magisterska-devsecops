@@ -72,3 +72,4 @@ ADR (*Architecture Decision Record*) to krótki zapis jednej decyzji technicznej
 | [0052](0052-polityka-wyjatkow-bramek.md) | Polityka wyjątków bramek: właściciel i data wygaśnięcia (2027-05-31), wygasły wpis nie działa, wspólny moduł walidacji | przyjęty | 2026-11-30 |
 | [0053](0053-zbiorczy-raport-bezpieczenstwa.md) | Zbiorczy raport bezpieczeństwa: `findings.json` ze statusem bramki z importu skryptów bramek, job `report` w `devsecops-ci`, tryb lokalny dla `workflow-lint` | przyjęty | 2026-11-30 |
 | [0054](0054-zamrozenie-wariantu-b.md) | Zamrożenie wariantu B: tag z adnotacją `pipeline-b-v1`, zakres obejmujący wszystko, co czyta potok, `workflow-lint` w `devsecops-ci`, tabela wersji generowana z YAML | przyjęty | 2026-12-01 |
+| [0055](0055-format-latek-katalogu.md) | Łatki katalogu: gałęzie `seed/GT-xx` i pliki `.patch` w `experiment/seed/`, bez plików łatek na gałęziach bazowych wariantów | przyjęty | 2026-12-01 |
