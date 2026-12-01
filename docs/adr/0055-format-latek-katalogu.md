@@ -1,6 +1,6 @@
 # 0055. Łatki katalogu: gałęzie `seed/GT-xx` i pliki `.patch` w `experiment/seed/`, bez plików łatek na gałęziach bazowych wariantów
 
-- **Status:** przyjęty
+- **Status:** przyjęty; GT-02 zastąpiony przez [0056](0056-latka-gt02-generowana-skryptem.md)
 - **Data:** 2026-12-01 (decyzje autora z 2026-10-30)
 - **Decydujący:** autor pracy, po rekomendacji agenta
 - **Powiązane:** [0041](0041-zamrozenie-wariantu-a.md) (`pipeline-a-v1`), [0044](0044-skanowanie-sekretow.md) (Gitleaks), [0052](0052-polityka-wyjatkow-bramek.md) (wyjątki), [0054](0054-zamrozenie-wariantu-b.md) (`pipeline-b-v1`), zadanie E04-04, `experiment/PROTOCOL.md` (P1, P3, 3.1, 4.1, K1), `experiment/ground-truth.yaml`, `docs/app-spec.md` (p. 8), [dziennik 2026-10-30](../log/2026-10-30.md) (sesja 5), [dziennik 2026-12-01](../log/2026-12-01.md)
