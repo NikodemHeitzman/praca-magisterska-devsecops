@@ -1,6 +1,6 @@
 # 0056. Łatka GT-02 generowana przez skrypt nakładania, bez pliku `.patch` z sekretem w repozytorium, skrót SHA-256 wartości w danych
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-12-01
 - **Decydujący:** autor pracy, po rekomendacji agenta
 - **Powiązane:** [0055](0055-format-latek-katalogu.md) (zastępuje ją w części dotyczącej GT-02), [0044](0044-skanowanie-sekretow.md) (Gitleaks), [0052](0052-polityka-wyjatkow-bramek.md) (wyjątki), [0054](0054-zamrozenie-wariantu-b.md) (`pipeline-b-v1`), [0004](0004-publiczne-repozytorium.md), zadanie E04-04, `experiment/ground-truth.yaml` (GT-02), `experiment/PROTOCOL.md` (P3, P4, 3.1, 4.1), [dziennik 2026-12-01](../log/2026-12-01.md)
