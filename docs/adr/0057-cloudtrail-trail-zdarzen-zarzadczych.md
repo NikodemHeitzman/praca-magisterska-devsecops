@@ -80,7 +80,7 @@ Nie rejestruje:
 - działań w GitHubie: potok nie ma tożsamości w AWS ([ADR-0032](0032-potok-bez-poswiadczen-aws-wdrozenie-pull.md)), więc nie ma `AssumeRoleWithWebIdentity`. Ślad wdrożeń jest w historii przebiegów i w atestacjach (E08-03),
 - zdarzeń sprzed włączenia traila. Te są tylko w Event history (90 dni wstecz).
 
-Pliki logów trafiają do S3 z opóźnieniem (TODO: zweryfikować typowy czas dostarczenia w dokumentacji CloudTrail). Pliki digest powstają co godzinę i zawierają skróty SHA-256 plików logów z podpisem SHA-256 z RSA (AWS, *Validating CloudTrail log file integrity*; CloudTrail FAQ).
+Pliki logów trafiają do S3 z opóźnieniem (TODO: zweryfikować typowy czas dostarczenia w dokumentacji CloudTrail). Pliki digest powstają co godzinę i zawierają skróty SHA-256 plików logów z podpisem SHA-256 z RSA (AWS, *Validating CloudTrail log file integrity*; CloudTrail FAQ). Obserwacja z 2026-12-01 (jeden przebieg): pierwszy plik logu dotarł około 8 minut po włączeniu traila, a digest za godzinę 12:54–13:54 UTC dopiero między 14:08 a 14:10 UTC.
 
 ### Wyjątki bramki `iac` (T9)
 
@@ -98,7 +98,7 @@ Lokalny przebieg Checkov i Trivy config z obrazów i pakietów zamrożonych w `p
 ## Konsekwencje
 
 - (+) Ślad działań w koncie z całego okresu projektu, niezależny od okna 90 dni Event history. Materiał do mapy audytowalności (E08-04) i do 4.5.
-- (+) Usunięcie albo zmianę pliku logu wykrywa `aws cloudtrail validate-logs`. Wersjonowanie pozwala odzyskać usunięty plik.
+- (+) Usunięcie albo zmianę pliku logu wykrywa `aws cloudtrail validate-logs`. Wersjonowanie pozwala odzyskać usunięty plik. Test 2026-12-01 (profil `terraform`, okres 12:54–14:10 UTC): `2/2 digest files valid`, `4/4 log files valid`. Digesty powstały dla 17 regionów, a pliki logów do tej chwili tylko w `eu-north-1`, bo w tym czasie nie było zdarzeń usług globalnych.
 - (+) Pierwsza kopia zdarzeń zarządczych jest bezpłatna (cennik CloudTrail, sprawdzone 2026-12-01). Koszt to tylko przechowywanie w S3.
 - (+) Wyjątki AWS-0089 i CKV_AWS_18 dla kubełków stanu i załączników, uzasadnione w E07-06 odwołaniem do E08-01, mają teraz pokrycie w kodzie, w zakresie zdarzeń zarządczych.
 - (−) Ochrona jest wykrywająca, nie zapobiegająca: osoba z uprawnieniami administratora może zatrzymać trail albo usunąć logi. `StopLogging` i `DeleteTrail` same są zdarzeniami zarządczymi, więc zostają w Event history, a alarm na nie może dodać E08-02.
