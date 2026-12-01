@@ -16,6 +16,18 @@ variable "state_bucket_name" {
   default     = "devsecops-thesis-tfstate-7602609f"
 }
 
+variable "trail_name" {
+  description = "Name of the CloudTrail trail (docs/adr/0057-cloudtrail-trail-zdarzen-zarzadczych.md)."
+  type        = string
+  default     = "devsecops-thesis-trail"
+}
+
+variable "trail_bucket_name" {
+  description = "Globally unique name of the CloudTrail log bucket (same random suffix as the state bucket)."
+  type        = string
+  default     = "devsecops-thesis-cloudtrail-7602609f"
+}
+
 variable "state_noncurrent_days" {
   description = "Days after which noncurrent versions of state objects are deleted."
   type        = number

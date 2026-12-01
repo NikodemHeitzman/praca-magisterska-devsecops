@@ -4,7 +4,7 @@ Infrastruktura z [ADR-0024](../../docs/adr/0024-architektura-aws-ec2-docker-comp
 
 | Katalog | Warstwa | Zasoby | Cykl życia |
 |---|---|---|---|
-| [`shared/`](shared/) | stała | kubełek stanu Terraformu (później: CloudTrail z E08-01; OIDC z E05-06 zablokowane przez SCP konta, ADR-0032) | zostaje do E15-08 |
+| [`shared/`](shared/) | stała | kubełek stanu Terraformu; trail CloudTrail z kubełkiem logów ([ADR-0057](../../docs/adr/0057-cloudtrail-trail-zdarzen-zarzadczych.md)); bez OIDC (E05-06 zablokowane przez SCP konta, ADR-0032) | zostaje do E15-08 |
 | [`work/`](work/) | robocza | VPC, podsieć publiczna, brama internetowa, grupa bezpieczeństwa (wejście tylko 80), EC2 `t3.small` z IMDSv2 i szyfrowanym EBS, rola i profil instancji (SSM, kubełek załączników), kubełek załączników, harmonogram sprzątania z rolą ([ADR-0034](../../docs/adr/0034-automatyczne-sprzatanie-eventbridge-scheduler.md)) | `apply` na początku sesji, `destroy` na końcu ([ADR-0019](../../docs/adr/0019-srodowisko-efemeryczne-aws.md)); instancja usuwana automatycznie po 8 h |
 
 Wersje: Terraform `1.17.1`, provider `hashicorp/aws` `6.72.0`, przypięte dokładnie, sumy kontrolne w `.terraform.lock.hcl` ([ADR-0025](../../docs/adr/0025-narzedzie-iac-terraform.md)). System instancji: przypięte AMI Ubuntu 24.04 LTS ([ADR-0028](../../docs/adr/0028-system-instancji-ubuntu-przypiete-ami.md)).
@@ -180,6 +180,35 @@ Test 2026-11-13 (pojedynczy przebieg, szczegóły w ADR-0033, sekcja „Weryfika
 | user-data | 13 zmian w 30,0 s, drugie przebiegnięcie 0 zmian |
 | `work/` `destroy` | 20 zasobów, instancja 20 s, `state list` pusty |
 
+## CloudTrail (warstwa stała)
+
+Trail `devsecops-thesis-trail` zapisuje zdarzenia zarządcze ze wszystkich regionów, w tym zdarzenia usług globalnych (IAM, STS, logowanie do konsoli), do kubełka `devsecops-thesis-cloudtrail-7602609f`. Ma walidację integralności (pliki digest co godzinę). Kubełek jest wersjonowany, szyfrowany SSE-S3, bez wygasania plików i z `prevent_destroy`. Zdarzeń danych nie rejestruje. Co trail rejestruje, a czego nie, opisuje [ADR-0057](../../docs/adr/0057-cloudtrail-trail-zdarzen-zarzadczych.md).
+
+Włączenie (jednorazowo, autor):
+
+1. **Konsola AWS, IAM:** nowa wersja polityki `devsecops-thesis-terraform` z treścią [`infra/iam/terraform-user-policy.json`](../iam/terraform-user-policy.json), ustawiona jako domyślna. Instrukcje `CloudTrailProjectTrail` i `CloudTrailReadInRegion` są nowe. Polityka może mieć najwyżej 5 wersji, więc czasem trzeba najpierw usunąć najstarszą.
+2. **Lokalny PowerShell**, w katalogu `infra/terraform/shared`:
+
+   ```powershell
+   $env:AWS_PROFILE = "devsecops-terraform"
+   terraform init
+   terraform plan "-out=shared.tfplan"
+   terraform apply shared.tfplan
+   ```
+
+   Plan ma dodać 8 zasobów i niczego nie zmieniać ani nie usuwać w kubełku stanu.
+
+Weryfikacja (lokalny PowerShell, ten sam profil):
+
+```powershell
+aws cloudtrail get-trail-status --name devsecops-thesis-trail --region eu-north-1
+aws s3 ls s3://devsecops-thesis-cloudtrail-7602609f/AWSLogs/ --recursive --region eu-north-1
+# po co najmniej godzinie od włączenia (pierwszy digest):
+aws cloudtrail validate-logs --trail-arn "<trail_arn z terraform output>" --start-time "<czas włączenia, UTC, ISO 8601>" --region eu-north-1
+```
+
+Trail i kubełek nie podlegają `teardown.ps1` ani `destroy` warstwy roboczej. Usuwa je dopiero E15-08 (zdjęcie `prevent_destroy`, opróżnienie kubełka ze wszystkimi wersjami).
+
 ## Kontrola przed commitem
 
 ```bash
@@ -199,3 +228,5 @@ Lokalny skan Trivy 0.76.0 (`trivy config infra/`, 2026-11-11) czystej wersji daj
 | AWS-0089 (×2) | brak logów dostępu S3 | audyt wywołań API daje CloudTrail (E08-01) |
 | AWS-0090 | brak wersjonowania kubełka załączników | dane efemeryczne, kubełek usuwany przy `destroy` |
 | AWS-0178 | brak VPC Flow Logs | koszt CloudWatch; do rozważenia w E08 |
+
+Od E08-01 `shared/cloudtrail.tf` dodaje 5 trafień Trivy i 7 trafień Checkova. Wszystkie wynikają z decyzji w [ADR-0057](../../docs/adr/0057-cloudtrail-trail-zdarzen-zarzadczych.md) i mają wpisy w [`.github/gate-exceptions.yaml`](../../.github/gate-exceptions.yaml).
