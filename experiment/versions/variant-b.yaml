@@ -1,18 +1,41 @@
 # Wersje wariantu B (potok DevSecOps)
 #
-# WERSJA ROBOCZA: plik rośnie z zadaniami E07-02…E07-13 i zamarza w E07-14 (tag pipeline-b-v1),
-# tak jak variant-a.yaml w ADR-0041. Układ pól jak w variant-a.yaml, żeby różnice A/B było widać
-# w diffie (K2). Części wspólne z A (runner, uv, zależności, obrazy aplikacji, publikacja) zostaną
-# przeniesione przy zamrożeniu; od E07-09 workflow B (devsecops-ci.yml) obejmuje joby lint, test i build (ADR-0050).
+# Zadanie E07-13 (w ADR-ach „E07-14”), decyzje: docs/adr/0054-zamrozenie-wariantu-b.md.
+# Stan zamrożony tagiem git pipeline-b-v1 (tag z adnotacją na commicie main), jak wariant A
+# (variant-a.yaml, ADR-0041). Ten sam układ pól, więc różnice A/B widać w diffie (K2).
+# Plik służy skryptom eksperymentu (E09), jest częścią manifestu wersji z experiment/PROTOCOL.md (P4)
+# i jedynym źródłem tabeli docs/wersje.md (experiment/scripts/versions_table.py, P1).
+#
+# Zmiana po zamrożeniu (ADR-0054, P8; jak ADR-0041): tylko przed serią właściwą, przez PR, z nowym
+# tagiem pipeline-b-v<N>, wpisem w dzienniku badawczym i aktualizacją tego pliku. Po starcie serii
+# obowiązuje P1.
 #
 # Pola:
 #   przypiete: true  – wersja wymuszona przez repozytorium (SHA, digest, suma kontrolna, lockfile)
 #   przypiete: false – wersja zależna od środowiska; podana wartość to obserwacja z przebiegu kontrolnego
 
 wariant: B
-wersja: robocza  # pipeline-b-v1 w E07-14
-tag: null
-data_zamrozenia: null
+wersja: pipeline-b-v1
+tag: pipeline-b-v1
+data_zamrozenia: 2026-12-01  # tag na commicie merge'a PR 2 zamrożenia, więc plik w tagu nie zawiera SHA tego commita
+commit_bazowy: 87af2ff65f64ffe3a3ce8976050e17ace075bebc  # main po PR 1 (#49); przebieg kontrolny na tym commicie, PR 2 zmienia tylko dokumenty
+
+# Zakres zamrożenia (P5): wszystko, co czyta potok, a nie tylko workflow jak w A.
+zakres_zamrozenia:
+  - .github/workflows/  # devsecops-ci.yml, attest.yml, rollback.yml
+  - .github/scripts/  # bramki i gate_exceptions.py (progi, K5)
+  - .github/tools/  # wersje narzędzi z PyPI z hashami
+  - .github/gate-exceptions.yaml  # wyjątki czystej wersji (D6, K5)
+  - .github/zizmor.yml
+  - .github/dependabot.yml
+  - .github/CODEOWNERS
+  - semgrep-rules/  # reguły własne (GT-06, GT-14)
+  - experiment/scripts/aggregate_findings.py  # job report (ADR-0053)
+  - infra/terraform/work/verify-attestation.sh  # wspólny dla joba verify i agenta wdrożenia (ADR-0050)
+poza_zakresem_zamrozenia:  # zamraża je tag czystej wersji (P1) albo dotyczą platformy
+  - app/  # aplikacja, Dockerfile, compose.yaml, uv.lock, scripts/ci-env.sh
+  - infra/github/  # rulesety i ustawienia platformy (stan w docs/ustawienia-github.md)
+  - infra/terraform/  # poza verify-attestation.sh; test idempotencji user-data.sh w pilotażu (P4)
 
 workflow:
   - plik: .github/workflows/devsecops-ci.yml
@@ -25,13 +48,33 @@ workflow:
     joby: [attest]
     mierzony: true  # jako część przebiegu devsecops-ci
     adr: [ADR-0050]
+  - plik: .github/workflows/rollback.yml
+    nazwa: rollback
+    joby: [retag]
+    mierzony: false  # uruchamiany ręcznie (workflow_dispatch); narzędzie wspólne obu wariantów, bez zmian od pipeline-a-v1
+    adr: [ADR-0033]
+
+runner:
+  etykieta: ubuntu-24.04
+  przypiete: false  # etykieta wskazuje rodzinę obrazów; GitHub wymienia obraz bez udziału repozytorium
+  obserwacja:  # przebieg kontrolny 46600121078, wszystkie joby
+    obraz: ubuntu24/20261122.23  # „Image Release” w logu każdego z 13 jobów przebiegu 46600121078; „Version” 20261122.23.1
+    wersja_runnera: 2.338.2
+  uwaga: chmurę, region i wersję obrazu każdego joba zapisuje experiment/scripts/collect_timings.py (TN2, ADR-0039)
 
 akcje:
   - nazwa: actions/checkout
     wersja: v7.0.1
     sha: 3d3c42e5aac5ba805825da76410c181273ba90b1
     przypiete: true
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, report, verify, workflow-lint]
+    joby: [lint, test, workflow-lint, secrets, sast, sca, iac, build, sbom, dast, report, verify, attest]  # w attest: reusable attest.yml
+  - nazwa: astral-sh/setup-uv
+    wersja: v10.3.3
+    sha: 68559e99cc807c1eb7e9238fd43a15bba460eec2
+    przypiete: true
+    joby: [lint, test]  # jak w A (K2)
+    ustawienia:
+      enable-cache: "false"  # ADR-0035, ADR-0038
   - nazwa: actions/upload-artifact
     wersja: v7.0.2
     sha: cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -56,6 +99,26 @@ akcje:
     joby: [attest]  # .github/workflows/attest.yml; dwa wywołania: provenance i SBOM (SPDX), push-to-registry, bez storage record (ADR-0050)
 
 narzedzia:
+  # Wspólne z A (K2): te same wartości co w variant-a.yaml.
+  uv:
+    wersja: 0.13.6
+    przypiete: true
+    sha256_archiwum: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645  # uv-x86_64-unknown-linux-gnu.tar.gz
+    job: [lint, test]
+    zrodla:
+      - .github/workflows/devsecops-ci.yml  # env UV_VERSION i UV_CHECKSUM
+      - app/pyproject.toml  # tool.uv.required-version
+      - app/Dockerfile  # obraz ghcr.io/astral-sh/uv
+  python_ci:
+    zadanie: "3.14"  # app/.python-version
+    przypiete: false  # wersję łatkową wybiera uv przy pobraniu
+    obserwacja: CPython 3.14.10  # pobrany przez uv w jobach lint i test, przebieg 46600121078
+    job: [lint, test]
+  docker:
+    przypiete: false  # Docker z obrazu runnera, bez akcji docker/*
+    obserwacja: "TODO: zweryfikować w spisie oprogramowania obrazu runnera ubuntu24/20261122.23"  # wersja nie pojawia się w logu przebiegu (jak w A)
+    job: [test, build, dast]
+  # Kontrole bezpieczeństwa wariantu B.
   gitleaks:
     wersja: 8.30.1
     obraz: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
@@ -259,6 +322,58 @@ narzedzia:
     przypiete: true
     job: workflow-lint
     opcje: [--persona regular, --min-severity low]  # tryb online z tokenem joba (ADR-0043)
+
+# Zależności i obrazy aplikacji: należą do aplikacji, którą zamraża tag czystej wersji (P1), a nie
+# tag potoku. Wartości z commit_bazowy, żeby porównanie z A było jawne (w A: uv.lock z pipeline-a-v1).
+zaleznosci:
+  lockfile: app/uv.lock
+  sha256: a7eb20eb1b90a92a0a98e0d0f166adaa4876515a7a17660cced7c7390e095e6b  # zmiana względem A: dnspython 2.9.2 (commit 97db331, przed E07-05; E07-02)
+  liczba_pakietow: 63
+  instalacja: uv sync --locked  # jak w A
+  narzedzia_jobow:  # z uv.lock, grupa dev; bez zmian względem A
+    ruff: 0.17.3
+    pytest: 9.2.0
+    pytest-cov: 7.1.0
+    coverage: 7.17.0
+    httpx2: 2.16.0
+    moto: 5.2.5
+
+obrazy:
+  - nazwa: ghcr.io/astral-sh/uv:0.13.6
+    digest: sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0
+    plik: app/Dockerfile
+    etap: uv
+  - nazwa: python:3.14-slim
+    digest: sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+    plik: app/Dockerfile
+    etap: base  # GT-08 podmienia ten digest; inny digest niż PYTHON_IMAGE narzędzi (python_sca)
+  - nazwa: postgres:18-alpine
+    digest: sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    plik: app/compose.yaml
+    usluga: db  # baza testów w jobie test i aplikacji w jobie dast
+  - nazwa: motoserver/moto:5.2.5
+    digest: sha256:59a1965d845249b04def37a0e2565f9cc6c44543cb89b68e90f28f344b3b0d1a
+    plik: app/compose.yaml
+    usluga: s3  # zastępstwo S3 dla aplikacji w jobie dast (ADR-0009)
+
+publikacja:
+  rejestr: ghcr.io/nikodemheitzman/praca-magisterska-devsecops
+  tagi: ["<gałąź>", "<gałąź>-sha-<commit>"]  # jak w A (ADR-0036, ADR-0040)
+  etykiety_oci: [org.opencontainers.image.source, org.opencontainers.image.revision]
+  skan_przed_push: true  # Trivy image w build, bramka blokuje push (D1, ADR-0048)
+  atestacje: [provenance (SLSA), SBOM (SPDX)]  # actions/attest w reusable attest.yml, w GHCR pod tagiem sha256-<hex> (ADR-0050)
+  weryfikacja_przed_wdrozeniem: true  # agent na instancji i job verify, verify-attestation.sh + gh (ADR-0050)
+  cache_warstw: false  # jak w A (ADR-0036, ADR-0038)
+
+przebieg_kontrolny:
+  run_id: 46600121078
+  zdarzenie: push
+  galaz: main
+  commit: 87af2ff65f64ffe3a3ce8976050e17ace075bebc
+  wynik: success  # 13 jobów, w tym attest i verify (4/4 przypadki); 2026-12-01 07:39–07:43 UTC
+  url: https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/46600121078
+  obraz_digest: sha256:5dfc9d6d1b475170a6fd9051d7949819f2d867c673cf142d31d02dd48c66394b  # wyjście build, atestowany
+  findings: {rekordy: 287, blokujace: 0, narzedzia_ok: 11, narzedzia: 11}  # artefakt findings-report
 
 # Kontrole poza potokiem i poza pomiarem (ADR-0042, sekcja 4.4).
 poza_pomiarem:
