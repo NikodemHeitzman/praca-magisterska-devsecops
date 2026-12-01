@@ -136,7 +136,9 @@ class CleanVersion(unittest.TestCase):
         )
         self.assertEqual(self.doc["metadata"]["semgrep_ruleset"]["rule_count"], 1074)
         self.assertEqual(self.doc["exceptions"]["date"], "2026-11-30")
-        self.assertEqual(self.doc["exceptions"]["active"], 45)
+        # Every entry of the clean version is active until 2027-05-31; the count follows the file.
+        entries = EXCEPTIONS.read_text(encoding="utf-8").count("\n  - tool: ")
+        self.assertEqual(self.doc["exceptions"]["active"], entries)
         self.assertEqual(self.doc["tools"]["zap"]["version"], "2.17.0")
 
     def test_job_summary(self):

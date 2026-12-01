@@ -134,6 +134,52 @@ exceptions:
     owner: author
     expires: 2027-05-31
 
+  # CloudTrail trail and its log bucket (E08-01, ADR-0057); Trivy config.
+  - tool: trivy-config
+    rule: AWS-0015
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. SSE-S3 instead of a customer managed KMS key for the trail logs: cost, simplicity, one person administers the account, consistency with the state bucket (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0132
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. SSE-S3 instead of a customer managed KMS key for the trail log bucket: cost, simplicity, one person administers the account, consistency with the state bucket (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0162
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No CloudWatch Logs delivery yet: E08-02 adds it together with the metric filter and the alarm (ADR-0057); remove this entry then.
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0089
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No S3 server access logs for the trail log bucket: the trail records the management API calls on the bucket, object access would need paid data events, and a bucket for access logs would need logging of its own (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0163
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No S3 server access logs for the trail log bucket: the trail records the management API calls on the bucket, object access would need paid data events, and a bucket for access logs would need logging of its own (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
   # Checkov
   - tool: checkov
     rule: CKV_AWS_145
@@ -267,6 +313,70 @@ exceptions:
     reason: >-
       Approved by the author 2026-11-24. Cleanup schedule without a customer managed KMS key: it holds only an instance id and a role ARN (no sensitive data), and a customer key adds cost and a key policy (ADR-0034).
     added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  # CloudTrail trail and its log bucket (E08-01, ADR-0057); Checkov.
+  - tool: checkov
+    rule: CKV_AWS_35
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. SSE-S3 instead of a customer managed KMS key for the trail logs: cost, simplicity, one person administers the account, consistency with the state bucket (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_145
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. SSE-S3 instead of a customer managed KMS key for the trail log bucket: cost, simplicity, one person administers the account, consistency with the state bucket (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_10
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No CloudWatch Logs delivery yet: E08-02 adds it together with the metric filter and the alarm (ADR-0057); remove this entry then.
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_18
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No S3 server access logs for the trail log bucket: the trail records the management API calls on the bucket, object access would need paid data events, and a bucket for access logs would need logging of its own (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_144
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No cross-region replication of the trail log bucket: the account SCP allows only eu-north-1 in the EU (ADR-0030), and a second bucket costs; versioning and digest files protect the logs (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_62
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No S3 event notifications on the trail log bucket: a notification target costs, and the digest files show changes to the logs (ADR-0057).
+    added: 2026-12-01 E08-01
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_252
+    path: infra/terraform/shared/cloudtrail.tf
+    reason: >-
+      Approved by the author 2026-12-01. No SNS topic for log file delivery: nothing consumes a notice per log file; alerts come from the CloudWatch alarm of E08-02 (ADR-0057).
+    added: 2026-12-01 E08-01
     owner: author
     expires: 2027-05-31
 
