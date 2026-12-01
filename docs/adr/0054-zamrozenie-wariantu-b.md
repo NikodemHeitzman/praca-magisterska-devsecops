@@ -1,6 +1,6 @@
 # 0054. Zamrożenie wariantu B: tag z adnotacją `pipeline-b-v1`, zakres obejmujący wszystko, co czyta potok, tabela wersji generowana z YAML
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-12-01
 - **Decydujący:** autor pracy, po rekomendacji agenta
 - **Powiązane:** [0041](0041-zamrozenie-wariantu-a.md) (zamrożenie A), [0042](0042-projekt-potoku-wariantu-b.md) (D3, D6; lista „TODO: zweryfikować przed zamrożeniem”), [0043](0043-utwardzenie-workflowow.md) (H8), [0046](0046-sca-pip-audit-i-dependabot.md) (Z7), [0050](0050-atestacje-i-weryfikacja-przed-wdrozeniem.md), [0052](0052-polityka-wyjatkow-bramek.md), [0053](0053-zbiorczy-raport-bezpieczenstwa.md) (R3), zadanie E07-13 (kamień milowy M3; w ADR-ach „E07-14”), `experiment/PROTOCOL.md` (P1, P4, K2, K5), [`experiment/versions/variant-b.yaml`](../../experiment/versions/variant-b.yaml), [`docs/wersje.md`](../wersje.md), [dziennik 2026-12-01](../log/2026-12-01.md), PR #49
