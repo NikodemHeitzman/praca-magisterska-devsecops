@@ -79,7 +79,7 @@ Opcje i rekomendacje przygotował agent. Autor wybrał opcje i wskazał powody z
 - (−) Wygaśnięcie nie ostrzega z wyprzedzeniem, bramka mówi o wpisie dopiero po terminie.
 - (−) Daty w `zizmor.yml` i w przyszłym `.gitleaks.toml` są tylko w komentarzu i nie są sprawdzane automatycznie.
 - (−) Jeden właściciel i jeden zatwierdzający (projekt jednoosobowy). Wartość `owner` jest wszędzie ta sama, więc pole nie różnicuje wpisów, tylko spełnia format.
-- (−) Data wygaśnięcia wpisu dodanego w serii według Z7 nie jest ustalona (TODO: decyzja autora; propozycja agenta: 2027-05-31).
+- (−) Data wygaśnięcia wpisu dodanego w serii według Z7 nie była ustalona. Rozstrzygnięcie z 2026-12-01 (E07-13, P9): 2027-05-31, jak dla wpisów czystej wersji (`docs/polityka-wyjatkow.md`, pkt 4).
 - Dalej:
   - E07-12 (zbiorczy raport) może raportować wyjątki z `owner` i `expires`,
   - przy zamrożeniu wariantu B moduł `gate_exceptions.py` wchodzi do manifestu wersji razem z bramkami,

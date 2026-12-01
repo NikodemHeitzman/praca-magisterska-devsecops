@@ -90,7 +90,16 @@ Przegląd ocen (D12) zmienił jedną ocenę: GitOps-REQ-4 ma stosowalność N (�
   - **E07-02:** jeśli doda harden-runner albo wymóg podpisanych commitów, to zmiana D11 i nowy ADR,
   - **przed zamrożeniem B:** uruchomić bramki na czystej wersji, spisać wyjątki (D6), zapisać wersje w `experiment/versions/variant-b.yaml`, sprawdzić skutki reguły progów dla katalogu i zapisać je w dzienniku,
   - **pilotaż:** czy `docker save`/`docker load` zachowuje obraz tak, że DAST na pushu skanuje digest z produkcji.
-- TODO: zweryfikować przed zamrożeniem: nazwy poziomów ważności w Semgrep 1.181.0, zizmorze i hadolint 2.15.1; pewność B105 w Bandit 1.9.4; ryzyko reguł ZAP 10020 i 10098; opcje `--ignore-nosec` i `--disable-nosem`; kody wyjścia wszystkich narzędzi; obrazy z digestami dla narzędzi z D9; filtr ważności w pip-audit.
+- Weryfikacja przed zamrożeniem (dawne TODO; 2026-12-01, E07-13, P6; wyniki w `experiment/versions/variant-b.yaml`, sekcja `kontrola_zamrozenia`):
+  - poziomy ważności Semgrepa (w potoku 1.185.0, nie 1.181.0), zizmora 1.32.0 i hadolint 2.15.1: zgodne z progami bramek,
+  - pewność B105 w Bandit 1.9.4: `MEDIUM` przy ważności `LOW`, więc blokuje (jak w ADR-0045),
+  - ryzyko reguł ZAP 10020 i 10098 w 2.17.0: `Medium` (ADR-0051),
+  - `--ignore-nosec` i `--disable-nosem` działają: komentarz nie ukrywa zgłoszenia,
+  - kody wyjścia wszystkich narzędzi oprócz pip-audit, którego bramka nie używa kodu,
+  - wersje za digestami obrazów: zgodne z komentarzami w workflow,
+  - filtra ważności w pip-audit nie ma (ADR-0046).
+
+  Uwaga do 5.3: Bandit na nieistniejącym celu kończy się kodem 0. Job `sast` i tak kończy się błędem, bo wcześniejszy krok Semgrepa zwraca kod 2.
 
 ## Źródła
 
