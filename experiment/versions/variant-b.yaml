@@ -17,19 +17,14 @@ data_zamrozenia: null
 workflow:
   - plik: .github/workflows/devsecops-ci.yml
     nazwa: devsecops-ci
-    joby: [lint, test, secrets, sast, sca, iac, build, sbom, dast, report, attest, verify]  # lint i test jak w A (K2); build = build A + skan Trivy przed pushem (D1); sbom i dast na archiwum z build; report: findings.json, nie bramka (ADR-0053); attest i verify tylko na pushu (ADR-0050)
+    joby: [lint, test, workflow-lint, secrets, sast, sca, iac, build, sbom, dast, report, attest, verify]  # lint i test jak w A (K2); workflow-lint przeniesiony z osobnego workflow w E07-13 (H8); build = build A + skan Trivy przed pushem (D1); sbom i dast na archiwum z build; report: findings.json, nie bramka (ADR-0053); attest i verify tylko na pushu (ADR-0050)
     mierzony: true  # report też (ADR-0053, R2)
-    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050, ADR-0051, ADR-0053]
+    adr: [ADR-0035, ADR-0036, ADR-0042, ADR-0043, ADR-0044, ADR-0045, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0050, ADR-0051, ADR-0053]
   - plik: .github/workflows/attest.yml
     nazwa: attest  # reusable workflow (workflow_call) wywoływany przez job attest; tożsamość podpisującego atestacje (A3)
     joby: [attest]
     mierzony: true  # jako część przebiegu devsecops-ci
     adr: [ADR-0050]
-  - plik: .github/workflows/workflow-lint.yml
-    nazwa: workflow-lint
-    joby: [workflow-lint]
-    mierzony: true
-    adr: [ADR-0042, ADR-0043]  # do przeniesienia do workflow B w E07-14 (H8)
 
 akcje:
   - nazwa: actions/checkout
@@ -165,7 +160,59 @@ narzedzia:
     obraz: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af  # tag 2.17.0 (stable), zbudowany 2026-11-03
     przypiete: true
     job: dast
-    dodatki: z obrazu; -silent wyłącza aktualizację i doinstalowanie dodatków (bez pscanrulesBeta), ADR-0051 DA9  # TODO: zweryfikować wersje dodatków (zap.sh -suppinfo) przy zamrożeniu
+    dodatki: z obrazu; -silent wyłącza aktualizację i doinstalowanie dodatków (bez pscanrulesBeta), ADR-0051 DA9
+    # Dodatki załadowane z obrazu (zap.sh -cmd -silent -suppinfo, 2026-12-01, E07-13). Katalog /zap/plugin ma po
+    # dwie wersje części dodatków; ZAP ładuje nowszą. Dla skanu pasywnego liczą się pscan i pscanrules.
+    dodatki_zaladowane:
+      alertFilters: 29.0.0
+      ascanrules: 84.0.0
+      authhelper: 0.44.0
+      automation: 0.62.0
+      bruteforce: 21.0.0
+      callhome: 0.23.0
+      client: 0.34.0
+      commonlib: 1.44.0
+      database: 0.9.0
+      diff: 18.0.0
+      directorylistv1: 9.0.0
+      domxss: 24.0.0
+      encoder: 1.9.0
+      exim: 0.22.0
+      formhandler: 6.9.0
+      fuzz: 13.17.0
+      gettingStarted: 20.0.0
+      graaljs: 0.14.0
+      graphql: 0.35.0
+      help: 22.0.0
+      hud: 0.19.0
+      insights: 0.7.0
+      invoke: 17.0.0
+      network: 0.33.0
+      oast: 0.26.0
+      onlineMenu: 15.0.0
+      openapi: 58.0.0
+      params: 0.1.0
+      postman: 0.10.0
+      pscan: 0.6.0
+      pscanrules: 77.0.0
+      quickstart: 60.0.0
+      replacer: 22.0.0
+      reports: 0.46.0
+      requester: 7.10.0
+      retest: 0.11.0
+      retire: 0.68.0
+      reveal: 10.0.0
+      scanpolicies: 0.8.0
+      scripts: 45.20.0
+      selenium: 15.60.0
+      sequence: 10.0.0
+      soap: 32.0.0
+      spider: 0.20.0
+      spiderAjax: 23.33.0
+      tips: 16.0.0
+      webdriverlinux: 231.0.0
+      websocket: 38.0.0
+      zest: 48.14.0
     tryb: zap-baseline.py (skan pasywny), bez logowania (DA2)
     opcje: [-t http://app:8000, -m 1, -D 5, -I, -J zap.json, -r zap.html, -z "-silent + reguła Replacer nagłówka Origin"]  # Replacer: PROTOCOL.md P2; -D 5: DA10
     cel: archiwum docker save z build, uruchomione przez app/compose.yaml w runnerze (D2), sekrety z scripts/ci-env.sh
@@ -199,7 +246,7 @@ narzedzia:
     zrodlo: tarball gh_2.105.0_linux_amd64.tar.gz z wydania cli/cli, SHA-256 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
     przypiete: true
     job: verify  # oraz agent wdrożenia na instancji wariantu B (user-data.sh, ta sama wersja i suma)
-    uzycie: infra/terraform/work/verify-attestation.sh -> bundle z GHCR (tag sha256-<hex>) -> gh attestation verify --bundle --repo --signer-workflow attest.yml --source-ref --deny-self-hosted-runners (ADR-0050, B4a: --bundle-from-oci wymaga gh auth login)
+    uzycie: "infra/terraform/work/verify-attestation.sh -> bundle z GHCR (tag sha256-<hex>) -> gh attestation verify --bundle --repo --signer-workflow attest.yml --source-ref --deny-self-hosted-runners (ADR-0050, B4a: --bundle-from-oci wymaga gh auth login)"
     kody: {0: zweryfikowana, 10: brak atestacji (czekaj), 11: odrzucona, 1: błąd (ponów)}
   actionlint:
     wersja: 1.7.12
@@ -287,3 +334,48 @@ wyjatki:
     - {narzedzie: bandit, regula: B108, plik: app/ticketing/config.py}
     - {narzedzie: semgrep, regula: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown, plik: app/pyproject.toml}
     - {narzedzie: semgrep, regula: python.django.security.django-no-csrf-token.django-no-csrf-token, plik: app/ticketing/templates/login.html}
+
+# Kontrola przed zamrożeniem (ADR-0042, lista „TODO: zweryfikować przed zamrożeniem”; E07-13, P6).
+# 2026-12-01, lokalnie w Dockerze: obrazy po digeście z devsecops-ci.yml; Semgrep, Bandit i Checkov
+# z plików .github/tools/*.txt (--require-hashes) w python:3.12-slim (Python runnera ubuntu-24.04;
+# obraz lokalny, nieprzypięty). Małe syntetyczne próbki: czysta, ze zgłoszeniem, nieistniejący cel.
+# Sprawdzone tylko to, co zmienia decyzję bramki (P6).
+kontrola_zamrozenia:
+  data: 2026-12-01
+  wersje_za_digestami:  # wersja zgłoszona przez narzędzie z obrazu = wersja w komentarzu workflow
+    gitleaks: 8.30.1
+    trivy: 0.76.2
+    hadolint: 2.15.1
+    syft: 1.57.2
+    actionlint: 1.7.12
+    zizmor: 1.32.0
+    python: 3.14.10
+    zap: 2.17.0
+    semgrep: 1.185.0  # ADR-0042 podaje 1.181.0 (wersja z projektu); w potoku od E07-04 jest 1.185.0
+    bandit: 1.9.4
+    checkov: 3.4.5
+  poziomy_waznosci:
+    semgrep: [CRITICAL, HIGH, ERROR, MEDIUM, WARNING, LOW, INFO]  # reguły z każdą z tych wartości trafiają do raportu bez zmiany; --severity zna tylko INFO, WARNING, ERROR; bramka przepuszcza tylko INFO
+    bandit: {waznosc: [LOW, MEDIUM, HIGH], pewnosc: [LOW, MEDIUM, HIGH]}  # B105 = LOW/MEDIUM, więc blokuje (jak w ADR-0045)
+    hadolint: [error, warning, info, style]  # w raporcie małe litery; bramka blokuje error; style z --help, próbka go nie wywołała
+    trivy: [UNKNOWN, LOW, MEDIUM, HIGH, CRITICAL]
+    zizmor: [informational, low, medium, high]  # --min-severity w 1.32.0; w JSON: Informational, Low, Medium, High
+    zap: {riskcode: ["0", "1", "2", "3"]}  # bramka blokuje 2 i 3 (Medium, High); 10020 i 10098 = Medium (ADR-0051)
+  wylaczenie_komentarzy:  # D13
+    semgrep_disable_nosem: działa  # z opcją 7 zgłoszeń, bez niej 0 (próbka z # nosemgrep)
+    bandit_ignore_nosec: działa  # z opcją B602 zgłoszony, bez niej pominięty (próbka z # nosec)
+    hadolint_disable_ignore_pragma: opcja obecna w 2.15.1
+  kody_wyjscia:  # {czysta, zgłoszenia, błąd} przy opcjach z workflow; „błąd” = nieistniejący cel albo zła konfiguracja
+    gitleaks: {czysta: 0, zgloszenia: 2, blad: 1}  # --exit-code 2; tryb git
+    semgrep: {czysta: 0, zgloszenia: 0, blad_konfiguracji: 7, brak_celu: 2}  # bez --error
+    bandit: {czysta: 0, zgloszenia: 0, brak_celu: 0}  # --exit-zero; brak celu = raport z pustym results i wpisem w errors (uwaga niżej)
+    checkov: {czysta: 0, zgloszenia: 1, zly_argument: 2, brak_celu: 0}  # brak celu: bramka iac odrzuca raport bez wyników (fail closed)
+    trivy_config: {czysta: 0, zgloszenia: 0, brak_celu: 1}  # domyślny --exit-code 0
+    hadolint: {czysta: 0, zgloszenia: 0, brak_pliku: 1}  # --no-fail; bez niej zgłoszenia = 1
+    actionlint: {czysta: 0, zgloszenia: 1, brak_pliku: 3}  # zgłoszenia = 1 według komentarza workflow i testu negatywnego PR #12
+    zizmor: {czysta: 0, brak_celu: 1}  # raport z --no-exit-codes; bramka z --min-severity low (test negatywny PR #12: kod 14)
+    zap_baseline: {nieosiagalny_cel: 3}  # z -I; ostrzeżenia nie zmieniają kodu, decyduje bramka na raporcie JSON
+    pip_audit: nie sprawdzano  # bramka ufa raportowi, nie kodowi (ADR-0046); kod 1 przy zgłoszeniach i błędach według dokumentacji
+  uwagi:
+    - "Bandit na nieistniejącym celu kończy się kodem 0 z pustym raportem (błąd tylko w polu errors), a sast_gate.py traktuje errors jako ostrzeżenie (T5). Ten przypadek zatrzymuje wcześniejszy krok Semgrepa w tym samym jobie (kod 2), więc job sast kończy się błędem. Zmiana bramki poza zakresem zamrożenia; materiał do 5.3."
+    - "Checkov na nieistniejącym katalogu kończy się kodem 0; iac_gate.py odrzuca raport bez wyników dla terraform i dockerfile (fail closed)."
