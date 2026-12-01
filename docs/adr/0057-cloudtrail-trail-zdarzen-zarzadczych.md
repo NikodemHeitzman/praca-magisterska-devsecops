@@ -1,6 +1,6 @@
 # 0057. CloudTrail: wieloregionowy trail zdarzeń zarządczych w warstwie stałej, SSE-S3, walidacja integralności, bez zdarzeń danych
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-12-01
 - **Decydujący:** autor pracy
 - **Powiązane:** [0019](0019-srodowisko-efemeryczne-aws.md), [0026](0026-stan-terraform-i-warstwy.md), [0029](0029-uprawnienia-uzytkownika-terraform.md), [0030](0030-region-aws-eu-north-1.md), [0032](0032-potok-bez-poswiadczen-aws-wdrozenie-pull.md), [0047](0047-skanowanie-iac-checkov-trivy-hadolint.md), [0052](0052-polityka-wyjatkow-bramek.md), [0054](0054-zamrozenie-wariantu-b.md) (P8), zadania E08-01, E08-02, E08-04, E15-08, [dziennik 2026-12-01](../log/2026-12-01.md)
