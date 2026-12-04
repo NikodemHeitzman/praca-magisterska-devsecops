@@ -1,7 +1,7 @@
 # Wersje wariantu B (potok DevSecOps)
 #
 # Zadanie E07-13 (w ADR-ach „E07-14”), decyzje: docs/adr/0054-zamrozenie-wariantu-b.md.
-# Stan zamrożony tagiem git pipeline-b-v1 (tag z adnotacją na commicie main), jak wariant A
+# Stan zamrożony tagiem git pipeline-b-v2 (tag z adnotacją na commicie main; poprzednio pipeline-b-v1), jak wariant A
 # (variant-a.yaml, ADR-0041). Ten sam układ pól, więc różnice A/B widać w diffie (K2).
 # Plik służy skryptom eksperymentu (E09), jest częścią manifestu wersji z experiment/PROTOCOL.md (P4)
 # i jedynym źródłem tabeli docs/wersje.md (experiment/scripts/versions_table.py, P1).
@@ -15,10 +15,13 @@
 #   przypiete: false – wersja zależna od środowiska; podana wartość to obserwacja z przebiegu kontrolnego
 
 wariant: B
-wersja: pipeline-b-v1
-tag: pipeline-b-v1
-data_zamrozenia: 2026-12-01  # tag na commicie merge'a PR 2 zamrożenia, więc plik w tagu nie zawiera SHA tego commita
-commit_bazowy: 87af2ff65f64ffe3a3ce8976050e17ace075bebc  # main po PR 1 (#49); przebieg kontrolny na tym commicie, PR 2 zmienia tylko dokumenty
+wersja: pipeline-b-v2
+tag: pipeline-b-v2
+data_zamrozenia: 2026-12-04  # tag na commicie merge'a PR z tą wersją pliku, więc plik w tagu nie zawiera SHA tego commita
+commit_bazowy: 4b7fce25e020abac7e35ccb0ba98da3570f4a04d  # main po PR #54 (E08-02); przebieg kontrolny na tym commicie; późniejsze PR (#55 i PR z tą wersją pliku) zmieniają tylko dokumenty
+historia_wersji:  # ADR-0054, P8
+  - {tag: pipeline-b-v1, data: 2026-12-01, commit_bazowy: 87af2ff65f64ffe3a3ce8976050e17ace075bebc, przebieg_kontrolny: 46600121078, zmiana: "zamrożenie wariantu B (E07-13, ADR-0054)"}
+  - {tag: pipeline-b-v2, data: 2026-12-04, commit_bazowy: 4b7fce25e020abac7e35ccb0ba98da3570f4a04d, przebieg_kontrolny: 47345137697, zmiana: "tylko .github/gate-exceptions.yaml: wyjątki iac dla cloudtrail.tf i cloudwatch.tf (E08-01, E08-02; ADR-0057, ADR-0058)"}
 
 # Zakres zamrożenia (P5): wszystko, co czyta potok, a nie tylko workflow jak w A.
 zakres_zamrozenia:
@@ -366,14 +369,14 @@ publikacja:
   cache_warstw: false  # jak w A (ADR-0036, ADR-0038)
 
 przebieg_kontrolny:
-  run_id: 46600121078
+  run_id: 47345137697
   zdarzenie: push
   galaz: main
-  commit: 87af2ff65f64ffe3a3ce8976050e17ace075bebc
-  wynik: success  # 13 jobów, w tym attest i verify (4/4 przypadki); 2026-12-01 07:39–07:43 UTC
-  url: https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/46600121078
-  obraz_digest: sha256:5dfc9d6d1b475170a6fd9051d7949819f2d867c673cf142d31d02dd48c66394b  # wyjście build, atestowany
-  findings: {rekordy: 287, blokujace: 0, narzedzia_ok: 11, narzedzia: 11}  # artefakt findings-report
+  commit: 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+  wynik: success  # 13 jobów, w tym attest i verify; 2026-12-04 13:34–13:39 UTC
+  url: https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/47345137697
+  obraz_digest: sha256:3b511c3c553dbf893653b7647008d5dfd64d786f76217e48b3e584ef9c031325  # wyjście build, atestowany (tag main-sha-4b7fce2…)
+  findings: {rekordy: 303, blokujace: 0, narzedzia_ok: 11, narzedzia: 11}  # artefakt findings-report; 61 aktywnych wyjątków
 
 # Kontrole poza potokiem i poza pomiarem (ADR-0042, sekcja 4.4).
 poza_pomiarem:
@@ -395,22 +398,27 @@ wyjatki:
   wygasa: 2027-05-31  # wspólna data wpisów czystej wersji, po serii (W3, W5); wpis stosowany do tego dnia włącznie (UTC)
   gitleaks: []  # brak, mechanizm .gitleaks.toml (2026-11-24, ADR-0044)
   sca: []  # czysta wersja bez zgłoszeń pip-audit (2026-11-24, ADR-0046)
-  iac:  # czysta wersja, 2026-11-24 (ADR-0047, I2): 22 wpisy, 23 trafienia (AWS-0104 dwa razy w jednym pliku)
+  iac:  # czysta wersja (ADR-0047, I2): 22 wpisy w pipeline-b-v1 (2026-11-24); pipeline-b-v2: +12 CloudTrail (E08-01, ADR-0057), +8 CloudWatch (E08-02, ADR-0058), −4 zbędne (CKV2_AWS_10, AWS-0162, CKV2_AWS_11, AWS-0178) = 38 wpisów
     trivy_config:
       - {regula: AWS-0132, plik: infra/terraform/shared/state.tf}
       - {regula: AWS-0132, plik: infra/terraform/work/storage.tf}
       - {regula: AWS-0089, plik: infra/terraform/shared/state.tf}
       - {regula: AWS-0089, plik: infra/terraform/work/storage.tf}
       - {regula: AWS-0090, plik: infra/terraform/work/storage.tf}
-      - {regula: AWS-0178, plik: infra/terraform/work/network.tf}
       - {regula: AWS-0104, plik: infra/terraform/work/security.tf}
+      - {regula: AWS-0015, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: AWS-0132, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: AWS-0017, plik: infra/terraform/shared/cloudwatch.tf}
+      - {regula: AWS-0017, plik: infra/terraform/work/cloudwatch.tf}
+      - {regula: AWS-0095, plik: infra/terraform/shared/cloudwatch.tf}
+      - {regula: AWS-0089, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: AWS-0163, plik: infra/terraform/shared/cloudtrail.tf}
     checkov:
       - {regula: CKV_AWS_145, plik: infra/terraform/shared/state.tf}
       - {regula: CKV_AWS_145, plik: infra/terraform/work/storage.tf}
       - {regula: CKV_AWS_18, plik: infra/terraform/shared/state.tf}
       - {regula: CKV_AWS_18, plik: infra/terraform/work/storage.tf}
       - {regula: CKV_AWS_21, plik: infra/terraform/work/storage.tf}
-      - {regula: CKV2_AWS_11, plik: infra/terraform/work/network.tf}
       - {regula: CKV_AWS_144, plik: infra/terraform/shared/state.tf}
       - {regula: CKV_AWS_144, plik: infra/terraform/work/storage.tf}
       - {regula: CKV2_AWS_62, plik: infra/terraform/shared/state.tf}
@@ -420,6 +428,17 @@ wyjatki:
       - {regula: CKV_AWS_126, plik: infra/terraform/work/ec2.tf}
       - {regula: CKV_AWS_260, plik: infra/terraform/work/security.tf}
       - {regula: CKV_AWS_297, plik: infra/terraform/work/cleanup.tf}
+      - {regula: CKV_AWS_35, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: CKV_AWS_145, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: CKV_AWS_158, plik: infra/terraform/shared/cloudwatch.tf}
+      - {regula: CKV_AWS_158, plik: infra/terraform/work/cloudwatch.tf}
+      - {regula: CKV_AWS_338, plik: infra/terraform/shared/cloudwatch.tf}
+      - {regula: CKV_AWS_338, plik: infra/terraform/work/cloudwatch.tf}
+      - {regula: CKV_AWS_26, plik: infra/terraform/shared/cloudwatch.tf}
+      - {regula: CKV_AWS_18, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: CKV_AWS_144, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: CKV2_AWS_62, plik: infra/terraform/shared/cloudtrail.tf}
+      - {regula: CKV_AWS_252, plik: infra/terraform/shared/cloudtrail.tf}
     hadolint: []
   image:  # czysta wersja, baza z 2026-11-25 (ADR-0048, M2): 16 CVE, 29 wpisów pakietów
     trivy_image:

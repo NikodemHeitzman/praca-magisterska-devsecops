@@ -6,9 +6,9 @@
 
 | | Wariant A | Wariant B |
 |---|---|---|
-| Tag | `pipeline-a-v1` | `pipeline-b-v1` |
-| Data zamrożenia | 2026-11-20 | 2026-12-01 |
-| Przebieg kontrolny | [44747792543](https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/44747792543) (`b5769b0`) | [46600121078](https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/46600121078) (`87af2ff`) |
+| Tag | `pipeline-a-v1` | `pipeline-b-v2` |
+| Data zamrożenia | 2026-11-20 | 2026-12-04 |
+| Przebieg kontrolny | [44747792543](https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/44747792543) (`b5769b0`) | [47345137697](https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/47345137697) (`4b7fce2`) |
 | Runner | ubuntu-24.04 (obserwacja: ubuntu24/20261116.133) | ubuntu-24.04 (obserwacja: ubuntu24/20261122.23) |
 | Workflow | baseline-ci.yml, rollback.yml | devsecops-ci.yml, attest.yml, rollback.yml |
 
