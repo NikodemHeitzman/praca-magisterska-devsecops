@@ -12,3 +12,13 @@ output "trail_bucket" {
   description = "Name of the CloudTrail log bucket."
   value       = aws_s3_bucket.trail.id
 }
+
+output "trail_log_group" {
+  description = "CloudWatch Logs group of the trail (Logs Insights queries, metric filters)."
+  value       = aws_cloudwatch_log_group.trail.name
+}
+
+output "alarms_topic_arn" {
+  description = "SNS topic of the CloudWatch alarms."
+  value       = aws_sns_topic.alarms.arn
+}

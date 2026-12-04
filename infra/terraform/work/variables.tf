@@ -104,3 +104,9 @@ variable "skip_cleanup" {
   type        = bool
   default     = false
 }
+
+variable "log_retention_days" {
+  description = "Retention of the work layer log groups; they are deleted with the layer anyway (docs/adr/0058-cloudwatch-logi-i-alarmy.md, C3)."
+  type        = number
+  default     = 30
+}

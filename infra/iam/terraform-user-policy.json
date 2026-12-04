@@ -50,7 +50,9 @@
         "ec2:DisassociateIamInstanceProfile",
         "ec2:ReplaceIamInstanceProfileAssociation",
         "ec2:CreateTags",
-        "ec2:DeleteTags"
+        "ec2:DeleteTags",
+        "ec2:CreateFlowLogs",
+        "ec2:DeleteFlowLogs"
       ],
       "Resource": "*",
       "Condition": {
@@ -121,6 +123,90 @@
       "Condition": {
         "StringEquals": { "iam:PassedToService": "scheduler.amazonaws.com" }
       }
+    },
+    {
+      "Sid": "IamPassLogDeliveryRoles",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::*:role/devsecops-thesis-cloudtrail-logs",
+        "arn:aws:iam::*:role/devsecops-thesis-flow-logs"
+      ],
+      "Condition": {
+        "StringEquals": { "iam:PassedToService": ["cloudtrail.amazonaws.com", "vpc-flow-logs.amazonaws.com"] }
+      }
+    },
+    {
+      "Sid": "LogsProjectGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:DeleteLogGroup",
+        "logs:*RetentionPolicy",
+        "logs:*MetricFilter",
+        "logs:*TagResource",
+        "logs:ListTagsForResource",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:StartQuery"
+      ],
+      "Resource": "arn:aws:logs:eu-north-1:*:log-group:/devsecops-thesis/*"
+    },
+    {
+      "Sid": "LogsAndAlarmsReadInRegion",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:DescribeMetricFilters",
+        "logs:TestMetricFilter",
+        "logs:GetQueryResults",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "aws:RequestedRegion": "eu-north-1" }
+      }
+    },
+    {
+      "Sid": "CloudWatchProjectAlarms",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:PutMetricAlarm",
+        "cloudwatch:DeleteAlarms",
+        "cloudwatch:SetAlarmState",
+        "cloudwatch:*TagResource"
+      ],
+      "Resource": "arn:aws:cloudwatch:eu-north-1:*:alarm:devsecops-thesis-*"
+    },
+    {
+      "Sid": "SnsProjectTopics",
+      "Effect": "Allow",
+      "Action": [
+        "sns:CreateTopic",
+        "sns:DeleteTopic",
+        "sns:*TopicAttributes",
+        "sns:Subscribe",
+        "sns:Unsubscribe",
+        "sns:*SubscriptionAttributes",
+        "sns:ListSubscriptionsByTopic",
+        "sns:*TagResource",
+        "sns:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:sns:eu-north-1:*:devsecops-thesis-*"
+    },
+    {
+      "Sid": "SsmSessionPreferences",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:*Document",
+        "ssm:UpdateDocumentDefaultVersion",
+        "ssm:DescribeDocumentPermission",
+        "ssm:*Tags*Resource"
+      ],
+      "Resource": "arn:aws:ssm:eu-north-1:*:document/SSM-SessionManagerRunShell"
     },
     {
       "Sid": "SchedulerProjectSchedules",

@@ -32,3 +32,8 @@ output "cleanup_at_utc" {
   description = "When EventBridge Scheduler terminates the instance (UTC), unless it is tagged SkipCleanup=true (ADR-0034)."
   value       = aws_scheduler_schedule.cleanup.schedule_expression
 }
+
+output "log_groups" {
+  description = "CloudWatch Logs groups of the work layer (ADR-0058)."
+  value       = { for key, group in aws_cloudwatch_log_group.work : key => group.name }
+}
