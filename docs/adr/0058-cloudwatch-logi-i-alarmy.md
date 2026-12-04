@@ -1,6 +1,6 @@
 # 0058. CloudWatch: logi kontenerów i hosta w warstwie roboczej, alarmy z traila przez filtry metryk, sesje SSM i odrzucony ruch VPC
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-12-04
 - **Decydujący:** autor pracy
 - **Powiązane:** [0019](0019-srodowisko-efemeryczne-aws.md), [0020](0020-nowe-konto-aws-plan-darmowy.md), [0026](0026-stan-terraform-i-warstwy.md), [0029](0029-uprawnienia-uzytkownika-terraform.md), [0031](0031-konfiguracja-hosta-user-data.md), [0033](0033-mechanizm-wdrozenia-pull.md), [0047](0047-skanowanie-iac-checkov-trivy-hadolint.md), [0052](0052-polityka-wyjatkow-bramek.md), [0054](0054-zamrozenie-wariantu-b.md) (P8), [0057](0057-cloudtrail-trail-zdarzen-zarzadczych.md) (T4), zadania E08-02, E08-03, E08-04, E09, [dziennik 2026-12-04](../log/2026-12-04.md)
