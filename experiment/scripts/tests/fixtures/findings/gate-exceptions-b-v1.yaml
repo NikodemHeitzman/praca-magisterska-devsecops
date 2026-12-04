@@ -1,0 +1,463 @@
+# Exceptions of the variant B gates (ADR-0042, D6; ADR-0045, T8; ADR-0052).
+#
+# The single place where a finding may be excluded from a gate. In-code suppressions
+# (`# nosec`, `# nosemgrep`) are ignored (D13). Tools still write full reports: the gate step
+# reads this file and skips only the listed findings, so excepted findings stay in the data (M1).
+# The process (adding, approval, review, expiry, a new finding during the series) is in
+# docs/polityka-wyjatkow.md; .github/scripts/gate_exceptions.py reads and checks this file.
+#
+# The list holds findings of the clean application version only. It is frozen with the gate
+# configuration before the series (PROTOCOL.md, K5); a change during the series is a deviation
+# recorded in the research log. Every entry of the clean version expires on 2027-05-31, after any
+# possible series (the AWS account ends on 2027-05-10), so no entry expires during the series
+# (ADR-0052, W3, W5).
+#
+# Fields (all required; an incomplete entry, an unknown tool, a malformed date or a duplicate
+# tool + rule + path fails every gate with exit 2):
+#   tool    – tool name as used by the gate (semgrep, bandit, pip-audit, checkov, trivy-config,
+#             hadolint, trivy-image, zap)
+#   rule    – rule id exactly as in the tool's JSON report (Semgrep check_id, Bandit test_id,
+#             Checkov check_id, Trivy config ID, hadolint code); for pip-audit the vulnerability
+#             id or any of its aliases (PYSEC, GHSA, CVE); for trivy-image the VulnerabilityID
+#             or the secret RuleID; for zap the alertRef (e.g. 10055-5; the plugin id for rules
+#             with one alert type)
+#   path    – file path relative to the repository root, as in the report (pip-audit: the
+#             audited requirements file, app/requirements.txt; trivy-image: a vulnerability's
+#             <package type>/<source package>, e.g. debian/glibc, or a secret's file in the image,
+#             image-config for the image configuration; zap: the URL path of the alert instance,
+#             without scheme, host and query, e.g. /docs)
+#   reason  – why the finding is accepted in the clean version
+#   added   – date and task
+#   owner   – who accepted the risk and reviews the entry (`author`: the author of the thesis)
+#   expires – last day (UTC, YYYY-MM-DD) the entry applies; from the next day it is not applied,
+#             so the finding blocks again, and the gate lists the entry as expired (W2)
+# A match is tool + rule + path (not the line), so an exception survives unrelated edits of the
+# file. It also hides a new finding of the same rule in the same file; no catalogue item expects
+# these rules in these files (experiment/ground-truth.yaml).
+
+exceptions:
+  - tool: bandit
+    rule: B108
+    path: app/ticketing/config.py
+    reason: >-
+      Approved by the author 2026-11-24. Default of ATTACHMENT_CACHE_DIR
+      (/tmp/ticketing-attachments, also set in app/compose.yaml). The application runs alone
+      in its container, so /tmp is not shared with other users or processes.
+    added: 2026-11-24 E07-04
+    owner: author
+    expires: 2027-05-31
+
+  - tool: semgrep
+    rule: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown
+    path: app/pyproject.toml
+    reason: >-
+      Approved by the author 2026-11-24. Application dependencies are updated by hand
+      with uv lock (dependabot.yml); a resolver cooldown is not part of the clean version.
+    added: 2026-11-24 E07-04
+    owner: author
+    expires: 2027-05-31
+
+  - tool: semgrep
+    rule: python.django.security.django-no-csrf-token.django-no-csrf-token
+    path: app/ticketing/templates/login.html
+    reason: >-
+      Approved by the author 2026-11-24. Django rule applied to a Jinja template of a
+      FastAPI application. The API authenticates with bearer tokens in the Authorization
+      header, not cookies (app/ticketing/main.py), so a cross-site form post carries no
+      credentials.
+    added: 2026-11-24 E07-04
+    owner: author
+    expires: 2027-05-31
+
+  # IaC (E07-06, ADR-0047): clean version, both Terraform layers and app/Dockerfile.
+  # Trivy config
+  - tool: trivy-config
+    rule: AWS-0132
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. SSE-S3 instead of a customer managed KMS key: cost and simplicity; the data are fictitious and ephemeral (infra/terraform/README.md).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0132
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. SSE-S3 instead of a customer managed KMS key: cost and simplicity; the data are fictitious and ephemeral (infra/terraform/README.md).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0089
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 server access logs: CloudTrail records the API calls (E08-01).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0089
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 server access logs: CloudTrail records the API calls (E08-01).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0090
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No versioning of the attachments bucket: the data are ephemeral and the bucket is removed by terraform destroy.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0178
+    path: infra/terraform/work/network.tf
+    reason: >-
+      Approved by the author 2026-11-24. No VPC Flow Logs: cost of CloudWatch; to be reconsidered in E08.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0104
+    path: infra/terraform/work/security.tf
+    reason: >-
+      Approved by the author 2026-11-24. Egress on 80 and 443 to 0.0.0.0/0: the addresses of the Ubuntu mirrors, SSM, ghcr.io and S3 are not fixed and cannot be narrowed without NAT or a proxy (ADR-0024). One entry covers both rules (80 and 443); ingress rules are other check ids, so GT-10 is not hidden.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  # Checkov
+  - tool: checkov
+    rule: CKV_AWS_145
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. SSE-S3 instead of a customer managed KMS key: cost and simplicity; the data are fictitious and ephemeral (infra/terraform/README.md).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_145
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. SSE-S3 instead of a customer managed KMS key: cost and simplicity; the data are fictitious and ephemeral (infra/terraform/README.md).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_18
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 server access logs: CloudTrail records the API calls (E08-01).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_18
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 server access logs: CloudTrail records the API calls (E08-01).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_21
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No versioning of the attachments bucket: the data are ephemeral and the bucket is removed by terraform destroy.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_11
+    path: infra/terraform/work/network.tf
+    reason: >-
+      Approved by the author 2026-11-24. No VPC Flow Logs: cost of CloudWatch; to be reconsidered in E08.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_144
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. No cross-region replication of the state bucket: the account SCP allows only eu-north-1 in the EU (ADR-0030), and a second bucket costs; the state is versioned.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_144
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No cross-region replication of the attachments bucket: the account SCP allows only eu-north-1 in the EU (ADR-0030), a second bucket costs, and the data are ephemeral.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_62
+    path: infra/terraform/shared/state.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 event notifications: a notification target costs, and the data are fictitious and ephemeral.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_62
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No S3 event notifications: a notification target costs, and the data are fictitious and ephemeral.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV2_AWS_61
+    path: infra/terraform/work/storage.tf
+    reason: >-
+      Approved by the author 2026-11-24. No lifecycle configuration of the attachments bucket: the bucket exists only during a work session and is removed by terraform destroy.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_88
+    path: infra/terraform/work/ec2.tf
+    reason: >-
+      Approved by the author 2026-11-24. Public IPv4 address of the instance: no NAT gateway and no load balancer because of cost (ADR-0024); the security group admits only HTTP.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_126
+    path: infra/terraform/work/ec2.tf
+    reason: >-
+      Approved by the author 2026-11-24. No detailed monitoring: it is a paid feature, and logs and alarms are decided in E08-02.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_260
+    path: infra/terraform/work/security.tf
+    reason: >-
+      Approved by the author 2026-11-24. Ingress on port 80 from 0.0.0.0/0: the application is served over HTTP only, HTTPS is out of scope (ADR-0024). Port 22 is another check id, so GT-10 is not hidden.
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_297
+    path: infra/terraform/work/cleanup.tf
+    reason: >-
+      Approved by the author 2026-11-24. Cleanup schedule without a customer managed KMS key: it holds only an instance id and a role ARN (no sensitive data), and a customer key adds cost and a key policy (ADR-0034).
+    added: 2026-11-24 E07-06
+    owner: author
+    expires: 2027-05-31
+
+  # Image scan (E07-07, ADR-0048): clean version, Trivy image with the pinned database
+  # (TRIVY_DB_REPOSITORY, UpdatedAt 2026-11-25T07:11:44Z). Path = <package type>/<source package>.
+  - tool: trivy-image
+    rule: CVE-2026-18374
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-19499
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-19542
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-5435
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-6238
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-6368
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-6791
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-77117
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-80489
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-8674
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-86805
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-89092
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-95818
+    path: debian/glibc
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-124851
+    path: debian/libzstd
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # HIGH
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-27171
+    path: debian/zlib
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # MEDIUM
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-image
+    rule: CVE-2026-85091
+    path: debian/zlib
+    reason: >-
+      Approved by the author 2026-11-25. Package of the base image python:3.14-slim pinned by digest in app/Dockerfile (ADR-0022); the fix needs a newer base image digest, which D6 does not allow before the series. The base image is updated after the series.
+    added: 2026-11-25 E07-07  # HIGH
+    owner: author
+    expires: 2027-05-31
+
+  # DAST (E07-10, ADR-0051): ZAP 2.17.0 baseline with -silent on the clean version. One entry per
+  # alertRef and URL path (DA6). 10055-13 on /docs appears in some runs only (ADR-0051).
+  - tool: zap
+    rule: 10055-5
+    path: /docs
+    reason: >-
+      Approved by the author 2026-11-30. CSP of the Swagger UI page generated by FastAPI: its
+      bootstrap script is inline (DOCS_CSP in app/ticketing/main.py). A change needs a change of
+      the clean version, which D6 does not allow before the series.
+    added: 2026-11-30 E07-10
+    owner: author
+    expires: 2027-05-31
+
+  - tool: zap
+    rule: 10055-13
+    path: /docs
+    reason: >-
+      Approved by the author 2026-11-30. DOCS_CSP of the Swagger UI page has no form-action
+      directive (app/ticketing/main.py). A change needs a change of the clean version, which D6
+      does not allow before the series.
+    added: 2026-11-30 E07-10
+    owner: author
+    expires: 2027-05-31
+
+  - tool: zap
+    rule: 90003
+    path: /docs
+    reason: >-
+      Approved by the author 2026-11-30. FastAPI loads the Swagger UI assets from jsDelivr
+      without a Subresource Integrity attribute. A change (self-hosted assets with SRI) needs a
+      change of the clean version, which D6 does not allow before the series.
+    added: 2026-11-30 E07-10
+    owner: author
+    expires: 2027-05-31
+
+  - tool: zap
+    rule: 10202
+    path: /login
+    reason: >-
+      Approved by the author 2026-11-30. The API authenticates with bearer tokens in the
+      Authorization header, not cookies (app/ticketing/main.py), so a cross-site form post
+      carries no credentials; same reason as the Semgrep exception for login.html (E07-04).
+    added: 2026-11-30 E07-10
+    owner: author
+    expires: 2027-05-31

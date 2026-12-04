@@ -12,7 +12,11 @@ scripts read. Gitleaks ran with --redact, so its report holds no secret value.
   pr19-gt02      PR #19, 45386949610: GT-02 (secrets)
   pr12-gt15-17   PR #12, 45192614579: unpinned action (workflow-lint, zizmor)
 Runs before E07-11 used an exceptions file without owner and expiry, which gate_exceptions.py now
-rejects; their fixtures are read with the current file, which has the same entries.
+rejects. All fixtures are read with gate-exceptions-b-v1.yaml, the exceptions file of the frozen
+pipeline-b-v1 (git show pipeline-b-v1:.github/gate-exceptions.yaml): it has the entries of those
+runs. Later entries (E08-01, E08-02) cover new Terraform files and drop CKV2_AWS_11 and
+AWS-0178 for work/network.tf, which the fixture reports still contain. LiveExceptionsFile checks
+the current file.
 
 Run: uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests
 """
@@ -39,7 +43,8 @@ import sast_gate  # noqa: E402
 import sca_gate  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "findings"
-EXCEPTIONS = af.REPO / ".github" / "gate-exceptions.yaml"
+EXCEPTIONS = FIXTURES / "gate-exceptions-b-v1.yaml"
+LIVE_EXCEPTIONS = af.REPO / ".github" / "gate-exceptions.yaml"
 TODAY = datetime.date(2026, 11, 30)
 
 
@@ -136,7 +141,7 @@ class CleanVersion(unittest.TestCase):
         )
         self.assertEqual(self.doc["metadata"]["semgrep_ruleset"]["rule_count"], 1074)
         self.assertEqual(self.doc["exceptions"]["date"], "2026-11-30")
-        # Every entry of the clean version is active until 2027-05-31; the count follows the file.
+        # Every entry of pipeline-b-v1 is active until 2027-05-31; the count follows the file.
         entries = EXCEPTIONS.read_text(encoding="utf-8").count("\n  - tool: ")
         self.assertEqual(self.doc["exceptions"]["active"], entries)
         self.assertEqual(self.doc["tools"]["zap"]["version"], "2.17.0")
@@ -252,6 +257,15 @@ class MissingData(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIsNone(doc)
         self.assertIn("exceptions file unusable", out)
+
+
+class LiveExceptionsFile(unittest.TestCase):
+    """The current .github/gate-exceptions.yaml is valid and every entry is active on TODAY."""
+
+    def test_loads_and_all_active(self):
+        active, expired = gate_exceptions.load(LIVE_EXCEPTIONS, gate_exceptions.TOOLS, today=TODAY)
+        entries = LIVE_EXCEPTIONS.read_text(encoding="utf-8").count("\n  - tool: ")
+        self.assertEqual((len(active), expired), (entries, []))
 
 
 class Normalisation(unittest.TestCase):
