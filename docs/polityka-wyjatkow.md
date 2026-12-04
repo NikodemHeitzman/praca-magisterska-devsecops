@@ -8,7 +8,7 @@ Wyjątek to każde miejsce, w którym zgłoszenie narzędzia nie zatrzymuje poto
 
 | Mechanizm | Narzędzia | Sprawdzanie formatu i daty | Stan (2026-12-01) |
 |---|---|---|---|
-| [`.github/gate-exceptions.yaml`](../.github/gate-exceptions.yaml) | Semgrep, Bandit, pip-audit, Checkov, Trivy config, hadolint, Trivy image, ZAP (bramki `sast`, `sca`, `iac`, skan obrazu w `build`, `dast`) | automatyczne, w każdej bramce (`gate_exceptions.py`) | 57 wpisów (45 w `pipeline-b-v1`; 12 dla CloudTrail z E08-01, ADR-0057) |
+| [`.github/gate-exceptions.yaml`](../.github/gate-exceptions.yaml) | Semgrep, Bandit, pip-audit, Checkov, Trivy config, hadolint, Trivy image, ZAP (bramki `sast`, `sca`, `iac`, skan obrazu w `build`, `dast`) | automatyczne, w każdej bramce (`gate_exceptions.py`) | 61 wpisów (45 w `pipeline-b-v1`; 12 dla CloudTrail z E08-01, ADR-0057; E08-02: 8 nowych dla CloudWatch i 4 usunięte, ADR-0058) |
 | [`.github/zizmor.yml`](../.github/zizmor.yml) | zizmor (job `workflow-lint`, ADR-0043) | ręczne, przegląd | 1 wpis |
 | `.gitleaks.toml` | Gitleaks (job `secrets`, ADR-0044) | ręczne, przegląd | brak pliku, brak wpisów |
 

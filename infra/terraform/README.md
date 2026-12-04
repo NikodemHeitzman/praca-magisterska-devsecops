@@ -209,6 +209,42 @@ aws cloudtrail validate-logs --trail-arn "<trail_arn z terraform output>" --star
 
 Trail i kubełek nie podlegają `teardown.ps1` ani `destroy` warstwy roboczej. Usuwa je dopiero E15-08 (zdjęcie `prevent_destroy`, opróżnienie kubełka ze wszystkimi wersjami).
 
+## CloudWatch (obie warstwy)
+
+Decyzje: [ADR-0058](../../docs/adr/0058-cloudwatch-logi-i-alarmy.md).
+
+- **Warstwa stała** (`shared/cloudwatch.tf`):
+  - trail wysyła zdarzenia także do grupy `/devsecops-thesis/cloudtrail` (retencja 30 dni),
+  - cztery filtry metryk i alarmy według kontroli Security Hub CloudWatch.1, .2, .4 i .5: użycie konta root, nieautoryzowane wywołania API (bez odmów z SCP, próg `unauthorized_calls_threshold`), zmiany polityk IAM, zmiany traila,
+  - temat SNS `devsecops-thesis-alarms` z subskrypcją e-mail.
+- **Warstwa robocza** (`work/cloudwatch.tf`, `user-data.sh`), grupy z retencją 30 dni, usuwane przy `destroy`:
+  - `/devsecops-thesis/containers`: wszystkie kontenery (sterownik `awslogs`, strumień = nazwa kontenera),
+  - `/devsecops-thesis/host`: agent CloudWatch, strumienie `<instance_id>/auth.log`, `syslog`, `cloud-init-output.log` i `deployments.log`,
+  - `/devsecops-thesis/ssm-sessions`: sesje powłoki Session Manager (dokument `SSM-SessionManagerRunShell`),
+  - `/devsecops-thesis/vpc-flow-rejects`: VPC Flow Logs ruchu odrzuconego.
+
+Adres e-mail do alarmów podaje się tylko w lokalnym `shared/terraform.tfvars`, który jest w `.gitignore` (repozytorium jest publiczne):
+
+```hcl
+alarm_email = "<twój adres>"
+```
+
+Włączenie (autor):
+
+1. **Konsola AWS, IAM:** nowa wersja polityki `devsecops-thesis-terraform` z treścią [`infra/iam/terraform-user-policy.json`](../iam/terraform-user-policy.json), ustawiona jako domyślna. Instrukcje `IamPassLogDeliveryRoles`, `LogsProjectGroups`, `LogsAndAlarmsReadInRegion`, `CloudWatchProjectAlarms`, `SnsProjectTopics`, `SsmSessionPreferences` i akcje `ec2:CreateFlowLogs`/`ec2:DeleteFlowLogs` są nowe. Najpierw usuń najstarszą wersję polityki (limit 5 wersji).
+2. **Lokalny PowerShell**, `infra/terraform/shared`: `terraform plan` i `apply` jak wyżej. Plan dodaje grupę logów, rolę z polityką, temat SNS z polityką i subskrypcją, 4 filtry i 4 alarmy oraz zmienia trail w miejscu.
+3. **Skrzynka e-mail:** potwierdź subskrypcję SNS (link w wiadomości od AWS Notifications).
+4. **Lokalny PowerShell**, `infra/terraform/work`: zwykły `plan` i `apply`. Jeśli plan zgłosi, że dokument `SSM-SessionManagerRunShell` już istnieje (tworzy go konsola przy pierwszej edycji preferencji Session Manager), zaimportuj go: `terraform import aws_ssm_document.session_preferences SSM-SessionManagerRunShell`.
+
+Weryfikacja (lokalny PowerShell, profil `devsecops-terraform`):
+
+```powershell
+aws cloudtrail get-trail-status --name devsecops-thesis-trail --region eu-north-1   # LatestCloudWatchLogsDeliveryTime
+aws logs describe-log-streams --log-group-name /devsecops-thesis/containers --region eu-north-1
+aws logs describe-log-streams --log-group-name /devsecops-thesis/host --region eu-north-1
+aws cloudwatch describe-alarms --alarm-name-prefix devsecops-thesis- --region eu-north-1 --query "MetricAlarms[].[AlarmName,StateValue]" --output table
+```
+
 ## Kontrola przed commitem
 
 ```bash
@@ -227,6 +263,8 @@ Lokalny skan Trivy 0.76.0 (`trivy config infra/`, 2026-11-11) czystej wersji daj
 | AWS-0132 (×2) | SSE-S3 zamiast klucza KMS klienta | koszt i prostota; dane są fikcyjne i efemeryczne |
 | AWS-0089 (×2) | brak logów dostępu S3 | audyt wywołań API daje CloudTrail (E08-01) |
 | AWS-0090 | brak wersjonowania kubełka załączników | dane efemeryczne, kubełek usuwany przy `destroy` |
-| AWS-0178 | brak VPC Flow Logs | koszt CloudWatch; do rozważenia w E08 |
+| AWS-0178 | brak VPC Flow Logs | od E08-02 nieaktualne: Flow Logs ruchu odrzuconego (ADR-0058, C9), wyjątek usunięty |
 
 Od E08-01 `shared/cloudtrail.tf` dodaje 5 trafień Trivy i 7 trafień Checkova. Wszystkie wynikają z decyzji w [ADR-0057](../../docs/adr/0057-cloudtrail-trail-zdarzen-zarzadczych.md) i mają wpisy w [`.github/gate-exceptions.yaml`](../../.github/gate-exceptions.yaml).
+
+Od E08-02 trafienia CKV2_AWS_10 i AWS-0162 (trail bez CloudWatch Logs) oraz CKV2_AWS_11 i AWS-0178 (brak Flow Logs) znikają. Pliki `cloudwatch.tf` dają nowe trafienia: brak klucza KMS dla grup logów i tematu SNS oraz retencję krótszą niż rok. Wynikają z decyzji w [ADR-0058](../../docs/adr/0058-cloudwatch-logi-i-alarmy.md) i mają 8 wpisów w pliku wyjątków.

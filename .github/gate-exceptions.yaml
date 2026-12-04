@@ -117,15 +117,6 @@ exceptions:
     expires: 2027-05-31
 
   - tool: trivy-config
-    rule: AWS-0178
-    path: infra/terraform/work/network.tf
-    reason: >-
-      Approved by the author 2026-11-24. No VPC Flow Logs: cost of CloudWatch; to be reconsidered in E08.
-    added: 2026-11-24 E07-06
-    owner: author
-    expires: 2027-05-31
-
-  - tool: trivy-config
     rule: AWS-0104
     path: infra/terraform/work/security.tf
     reason: >-
@@ -154,13 +145,32 @@ exceptions:
     expires: 2027-05-31
 
   - tool: trivy-config
-    rule: AWS-0162
-    path: infra/terraform/shared/cloudtrail.tf
+    rule: AWS-0017
+    path: infra/terraform/shared/cloudwatch.tf
     reason: >-
-      Approved by the author 2026-12-01. No CloudWatch Logs delivery yet: E08-02 adds it together with the metric filter and the alarm (ADR-0057); remove this entry then.
-    added: 2026-12-01 E08-01
+      Approved by the author 2026-12-04. Trail log group with the default CloudWatch Logs encryption, no customer managed KMS key: cost, simplicity, one person administers the account (ADR-0058, C10; as SSE-S3 in ADR-0057, T3).
+    added: 2026-12-04 E08-02
     owner: author
     expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0017
+    path: infra/terraform/work/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Work layer log groups with the default CloudWatch Logs encryption, no customer managed KMS key: cost, simplicity, one person administers the account (ADR-0058, C10).
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
+  - tool: trivy-config
+    rule: AWS-0095
+    path: infra/terraform/shared/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Alarm topic without a customer managed KMS key (ADR-0058, C10); messages carry alarm names and states only, no secrets.
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
 
   - tool: trivy-config
     rule: AWS-0089
@@ -222,15 +232,6 @@ exceptions:
     path: infra/terraform/work/storage.tf
     reason: >-
       Approved by the author 2026-11-24. No versioning of the attachments bucket: the data are ephemeral and the bucket is removed by terraform destroy.
-    added: 2026-11-24 E07-06
-    owner: author
-    expires: 2027-05-31
-
-  - tool: checkov
-    rule: CKV2_AWS_11
-    path: infra/terraform/work/network.tf
-    reason: >-
-      Approved by the author 2026-11-24. No VPC Flow Logs: cost of CloudWatch; to be reconsidered in E08.
     added: 2026-11-24 E07-06
     owner: author
     expires: 2027-05-31
@@ -336,13 +337,50 @@ exceptions:
     expires: 2027-05-31
 
   - tool: checkov
-    rule: CKV2_AWS_10
-    path: infra/terraform/shared/cloudtrail.tf
+    rule: CKV_AWS_158
+    path: infra/terraform/shared/cloudwatch.tf
     reason: >-
-      Approved by the author 2026-12-01. No CloudWatch Logs delivery yet: E08-02 adds it together with the metric filter and the alarm (ADR-0057); remove this entry then.
-    added: 2026-12-01 E08-01
+      Approved by the author 2026-12-04. Trail log group with the default CloudWatch Logs encryption, no customer managed KMS key: cost, simplicity, one person administers the account (ADR-0058, C10; as SSE-S3 in ADR-0057, T3).
+    added: 2026-12-04 E08-02
     owner: author
     expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_158
+    path: infra/terraform/work/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Work layer log groups with the default CloudWatch Logs encryption, no customer managed KMS key: cost, simplicity, one person administers the account (ADR-0058, C10).
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_338
+    path: infra/terraform/shared/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Trail log group kept 30 days, not a year: the full copy of the events stays in S3 without expiry (ADR-0057, T5); CloudWatch only serves the alarms and recent queries (ADR-0058, C7).
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_338
+    path: infra/terraform/work/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Work layer log groups kept 30 days: the ephemeral environment deletes them with the layer anyway (ADR-0019); the lasting audit trail is CloudTrail in S3 (ADR-0058, C3).
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
+  - tool: checkov
+    rule: CKV_AWS_26
+    path: infra/terraform/shared/cloudwatch.tf
+    reason: >-
+      Approved by the author 2026-12-04. Alarm topic without KMS encryption (ADR-0058, C10); messages carry alarm names and states only, no secrets.
+    added: 2026-12-04 E08-02
+    owner: author
+    expires: 2027-05-31
+
 
   - tool: checkov
     rule: CKV_AWS_18

@@ -7,12 +7,13 @@
 # test re-runs it through SSM: sudo bash /var/lib/cloud/instance/scripts/part-001
 #
 # ec2.tf prepends the deployment settings (IMAGE_REPOSITORY, DEPLOY_BRANCH, DEPLOY_TAG,
-# VERIFY_ATTESTATION, SOURCE_REPOSITORY, S3_BUCKET, AWS_REGION) and the gzipped,
-# base64-encoded deploy-agent.sh and verify-attestation.sh (DEPLOY_AGENT_GZ_B64, VERIFY_GZ_B64).
+# VERIFY_ATTESTATION, SOURCE_REPOSITORY, S3_BUCKET, AWS_REGION), the CloudWatch Logs groups
+# (CONTAINER_LOG_GROUP, HOST_LOG_GROUP) and the gzipped, base64-encoded deploy-agent.sh and
+# verify-attestation.sh (DEPLOY_AGENT_GZ_B64, VERIFY_GZ_B64).
 set -euo pipefail
 : "${IMAGE_REPOSITORY:?}" "${DEPLOY_BRANCH:?}" "${DEPLOY_TAG:?}" "${VERIFY_ATTESTATION:?}"
 : "${SOURCE_REPOSITORY:?}" "${S3_BUCKET:?}" "${AWS_REGION:?}" "${DEPLOY_AGENT_GZ_B64:?}"
-: "${VERIFY_GZ_B64:?}"
+: "${VERIFY_GZ_B64:?}" "${CONTAINER_LOG_GROUP:?}" "${HOST_LOG_GROUP:?}"
 export DEBIAN_FRONTEND=noninteractive
 
 APP_USER=app
@@ -23,6 +24,12 @@ APP_HOME=/opt/app
 # age as for the pipeline tools (ADR-0043, H6).
 GH_VERSION=2.105.0
 GH_SHA256=79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+
+# CloudWatch agent for host logs (ADR-0058, C11): not in the Ubuntu archive, so the .deb from
+# the AWS download bucket is pinned by version and SHA-256. The SHA-256 was taken after a GPG
+# check of the package signature against the AWS key (fingerprint in ADR-0058).
+CW_AGENT_VERSION=1.300075.0b2061
+CW_AGENT_SHA256=7b22430a255ebdeae68398f83b1e36d10194c5dc8824526c0d4f26ce3b6ea696
 
 changes=0
 changed() {
@@ -62,13 +69,20 @@ if ((${#missing[@]})); then
   changed "installed ${missing[*]}"
 fi
 
-# 2. Docker daemon defaults: bounded json-file logs, no privilege escalation in containers.
-if write_if_changed /etc/docker/daemon.json 0644 <<'EOF'; then
+# 2. Docker daemon defaults: container logs to CloudWatch Logs (ADR-0058, C1), one stream per
+#    container name, no privilege escalation in containers. Non-blocking mode: when CloudWatch
+#    is unreachable the app keeps running and log lines beyond the buffer are dropped. Docker
+#    keeps a bounded local cache (dual logging), so `docker logs` still works.
+if write_if_changed /etc/docker/daemon.json 0644 <<EOF; then
 {
-  "log-driver": "json-file",
+  "log-driver": "awslogs",
   "log-opts": {
-    "max-size": "10m",
-    "max-file": "3"
+    "awslogs-region": "$AWS_REGION",
+    "awslogs-group": "$CONTAINER_LOG_GROUP",
+    "awslogs-create-group": "false",
+    "tag": "{{.Name}}",
+    "mode": "non-blocking",
+    "max-buffer-size": "4m"
   },
   "no-new-privileges": true
 }
@@ -238,6 +252,48 @@ fi
 if ! systemctl is-enabled --quiet ticketing-deploy.timer || ! systemctl is-active --quiet ticketing-deploy.timer; then
   systemctl enable --now ticketing-deploy.timer
   changed "ticketing-deploy.timer enabled and started"
+fi
+
+# 9. CloudWatch agent: host logs to CloudWatch Logs (ADR-0058, C1, C2). Logs only, no host
+#    metrics (custom metrics are billed). Files are read from their beginning, so lines written
+#    before the agent starts (e.g. cloud-init output of this script) are sent as well.
+if [[ $(dpkg-query -W -f='${Version}' amazon-cloudwatch-agent 2>/dev/null) != "$CW_AGENT_VERSION"* ]]; then
+  cw_tmp=$(mktemp -d)
+  curl -fsSL --max-time 120 -o "$cw_tmp/amazon-cloudwatch-agent.deb" \
+    "https://amazoncloudwatch-agent-$AWS_REGION.s3.$AWS_REGION.amazonaws.com/ubuntu/amd64/$CW_AGENT_VERSION/amazon-cloudwatch-agent.deb"
+  echo "$CW_AGENT_SHA256  $cw_tmp/amazon-cloudwatch-agent.deb" | sha256sum --check --quiet
+  dpkg -i "$cw_tmp/amazon-cloudwatch-agent.deb"
+  rm -rf "$cw_tmp"
+  changed "amazon-cloudwatch-agent $CW_AGENT_VERSION installed"
+fi
+cw_config=/opt/aws/amazon-cloudwatch-agent/etc/devsecops-thesis.json
+if write_if_changed "$cw_config" 0644 <<EOF; then
+{
+  "agent": {
+    "region": "$AWS_REGION",
+    "run_as_user": "root"
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {"file_path": "/var/log/auth.log", "log_group_name": "$HOST_LOG_GROUP", "log_stream_name": "{instance_id}/auth.log", "retention_in_days": -1},
+          {"file_path": "/var/log/syslog", "log_group_name": "$HOST_LOG_GROUP", "log_stream_name": "{instance_id}/syslog", "retention_in_days": -1},
+          {"file_path": "/var/log/cloud-init-output.log", "log_group_name": "$HOST_LOG_GROUP", "log_stream_name": "{instance_id}/cloud-init-output.log", "retention_in_days": -1},
+          {"file_path": "$APP_HOME/state/deployments.log", "log_group_name": "$HOST_LOG_GROUP", "log_stream_name": "{instance_id}/deployments.log", "retention_in_days": -1}
+        ]
+      }
+    }
+  }
+}
+EOF
+  changed "$cw_config"
+  /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+    -c "file:$cw_config"
+fi
+if ! systemctl is-active --quiet amazon-cloudwatch-agent; then
+  systemctl enable --now amazon-cloudwatch-agent
+  changed "amazon-cloudwatch-agent enabled and started"
 fi
 
 echo "harden: done, ${changes} change(s)"

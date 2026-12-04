@@ -27,6 +27,8 @@ locals {
     "SOURCE_REPOSITORY='${var.source_repository}'",
     "S3_BUCKET='${aws_s3_bucket.attachments.id}'",
     "AWS_REGION='${var.region}'",
+    "CONTAINER_LOG_GROUP='${aws_cloudwatch_log_group.work["containers"].name}'",
+    "HOST_LOG_GROUP='${aws_cloudwatch_log_group.work["host"].name}'",
     "DEPLOY_AGENT_GZ_B64='${base64gzip(file("${path.module}/deploy-agent.sh"))}'",
     "VERIFY_GZ_B64='${base64gzip(file("${path.module}/verify-attestation.sh"))}'",
     file("${path.module}/user-data.sh"),
@@ -79,4 +81,8 @@ resource "aws_instance" "app" {
   volume_tags = {
     Name = "${var.name_prefix}-app-root"
   }
+
+  # The awslogs driver and the CloudWatch agent write from the first boot (ADR-0058): a
+  # container does not start if its log stream cannot be created.
+  depends_on = [aws_iam_role_policy.instance_logs]
 }

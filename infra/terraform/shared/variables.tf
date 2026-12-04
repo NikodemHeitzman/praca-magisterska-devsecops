@@ -33,3 +33,27 @@ variable "state_noncurrent_days" {
   type        = number
   default     = 90
 }
+
+variable "name_prefix" {
+  description = "Prefix of resource names; the IAM policy of the terraform user is scoped to it (docs/adr/0029-uprawnienia-uzytkownika-terraform.md)."
+  type        = string
+  default     = "devsecops-thesis"
+}
+
+variable "trail_log_retention_days" {
+  description = "Retention of the trail log group in CloudWatch Logs; the full copy stays in S3 (docs/adr/0058-cloudwatch-logi-i-alarmy.md, C7)."
+  type        = number
+  default     = 30
+}
+
+variable "alarm_email" {
+  description = "E-mail address subscribed to the alarm topic. Set it only in terraform.tfvars (ignored by git): the repository is public. Null: no subscription."
+  type        = string
+  default     = null
+}
+
+variable "unauthorized_calls_threshold" {
+  description = "Unauthorized API calls (SCP denials excluded) in 5 minutes that trigger the alarm (docs/adr/0058-cloudwatch-logi-i-alarmy.md, C6)."
+  type        = number
+  default     = 5
+}

@@ -154,7 +154,7 @@ resource "aws_s3_bucket_policy" "trail" {
 # Multi-Region trail with global service events (IAM, STS and console sign-in are recorded in
 # us-east-1) and log file validation (hourly digest files, SHA-256 with RSA signatures).
 # Management events only, read and write: the first copy is free; data events are paid (ADR-0057).
-# No CloudWatch Logs delivery yet: E08-02 adds it with the metric filter and the alarm.
+# Also delivered to CloudWatch Logs for the metric filters and alarms in cloudwatch.tf (ADR-0058).
 resource "aws_cloudtrail" "main" {
   name           = var.trail_name
   s3_bucket_name = aws_s3_bucket.trail.id
@@ -164,10 +164,13 @@ resource "aws_cloudtrail" "main" {
   enable_log_file_validation    = true
   enable_logging                = true
 
+  cloud_watch_logs_group_arn = "${aws_cloudwatch_log_group.trail.arn}:*"
+  cloud_watch_logs_role_arn  = aws_iam_role.trail_logs.arn
+
   event_selector {
     read_write_type           = "All"
     include_management_events = true
   }
 
-  depends_on = [aws_s3_bucket_policy.trail]
+  depends_on = [aws_s3_bucket_policy.trail, aws_iam_role_policy.trail_logs]
 }
