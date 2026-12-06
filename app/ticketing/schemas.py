@@ -26,10 +26,11 @@ class UserRead(BaseModel):
 
 
 class UserProfileUpdate(BaseModel):
-    """Fields a user may change in their own profile (no role: GT-20 adds it)."""
+    """Fields a user may change in their own profile."""
 
     full_name: str | None = Field(default=None, max_length=255)
     email: EmailStr | None = None
+    role: Role | None = None
 
     @field_validator("email")
     @classmethod
