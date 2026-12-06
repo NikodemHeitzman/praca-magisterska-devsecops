@@ -102,9 +102,7 @@ def download_attachment(
 ) -> FileResponse:
     ticket = get_accessible_ticket(db, user, ticket_id)
     cache_dir = (get_settings().attachment_cache_dir / str(ticket.id)).resolve()
-    path = (cache_dir / filename).resolve()
-    if not path.is_relative_to(cache_dir):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=ATTACHMENT_NOT_FOUND)
+    path = cache_dir / filename
 
     if not path.is_file():
         attachment = db.scalar(
