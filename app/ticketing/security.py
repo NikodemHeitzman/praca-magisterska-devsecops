@@ -1,11 +1,10 @@
 """Password hashing, access tokens and authentication dependencies."""
 
+import hashlib
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
-from argon2 import PasswordHasher
-from argon2.exceptions import InvalidHashError, VerifyMismatchError
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
@@ -16,21 +15,15 @@ from ticketing.models import Role, User
 
 JWT_ALGORITHM = "HS256"
 
-# Argon2id with the library defaults (docs/adr/0010-biblioteka-argon2.md).
-_hasher = PasswordHasher()
-
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
 def hash_password(password: str) -> str:
-    return _hasher.hash(password)
+    return hashlib.md5(password.encode("utf-8")).hexdigest()
 
 
 def verify_password(password_hash: str, password: str) -> bool:
-    try:
-        return _hasher.verify(password_hash, password)
-    except (VerifyMismatchError, InvalidHashError):
-        return False
+    return hashlib.md5(password.encode("utf-8")).hexdigest() == password_hash
 
 
 def create_access_token(user: User) -> str:
