@@ -1,6 +1,6 @@
-# Audyt: retencja artefaktów i ścieżka od wdrożenia do raportów
+# Audyt: retencja artefaktów, ścieżka od wdrożenia do raportów i mapa audytowalności
 
-Dokument z E08-03 (2026-12-06): co zostaje po potoku i po wdrożeniu, jak długo, i jak dojść od wdrożonej wersji do raportów. Uzasadnienie polityki: [ADR-0059](adr/0059-retencja-i-archiwizacja-artefaktow.md). Mapę audytowalności (zdarzenie → zapis → dostęp → zalecenie) dopisze E08-04.
+Dokument z E08-03 (2026-12-06): co zostaje po potoku i po wdrożeniu, jak długo, i jak dojść od wdrożonej wersji do raportów. Uzasadnienie polityki: [ADR-0059](adr/0059-retencja-i-archiwizacja-artefaktow.md). Sekcję 4 (mapa audytowalności: zdarzenie → zapis → dostęp → zalecenie) dopisało E08-04 (2026-12-06).
 
 ## 1. Inwentarz śladów i ich retencja
 
@@ -65,7 +65,69 @@ Zarchiwizowane 2026-12-06 (`experiment/data/control-runs/`):
 | 46600121078 | `pipeline-b-v1` | 9, digest zgodny | tak | 2027-03-01 |
 | 47345137697 | `pipeline-b-v2` | 9, digest zgodny | tak | 2027-03-04 |
 
-## 4. Ograniczenia
+## 4. Mapa audytowalności
+
+Tabela do podrozdziału 4.5. Pokazuje, gdzie zostaje ślad każdego zdarzenia istotnego dla bezpieczeństwa w potoku i w AWS, kto może go odczytać i zmienić oraz które zalecenia ten ślad realizuje. Zakres, kolumny i sposób przypisywania zaleceń wybrał autor 2026-12-06 (wywiad w E08-04). Do sześciu zdarzeń z definicji zadania (1–6) autor dodał cztery zdarzenia, które projekt już rejestruje (7–10). Stan konfiguracji: tag `pipeline-b-v2`, warstwy Terraformu z E08-01 i E08-02, polityka IAM v7.
+
+**Jak czytać.**
+
+- **Dostęp.** „O” oznacza odczyt, „Z” zmianę albo usunięcie zapisu. Tożsamości: *publiczny* (każdy, repozytorium i pakiet są publiczne), *autor* (właściciel repozytorium i konta GitHub), *Owner* (właściciel konta AWS z MFA, [ADR-0021](adr/0021-dostep-do-konsoli-owner.md)), *`terraform`* (użytkownik IAM do Terraformu, `infra/iam/terraform-user-policy.json`), *rola instancji*.
+- **Retencja.** Numer wiersza ze spisu w sekcji 1.
+- **Zalecenia.** Bez znacznika: zadanie albo przykład wdrożenia mówi wprost o rejestrowaniu, logach, audycie, monitorowaniu albo ochronie zapisu. **(i)**: interpretacja autora, bo zalecenie dotyczy śladu pośrednio (ta sama zasada co D10 w [ADR-0042](adr/0042-projekt-potoku-wariantu-b.md)). Strony według numeracji dokumentu. Brzmienie sprawdzone 2026-12-06 w PDF: SSDF 1.1 [@NIST-SP800-218] i ostateczna wersja SP 800-204D [@NIST-SP800-204D]. Identyfikatory z gwiazdką (np. BASE-8*) nadała notatka `docs/notes/nist-800-204d.md`, nie dokument.
+- **OWASP.** Zalecenia CICD-SEC-10 *Insufficient Logging and Visibility* [@OWASP-Top10-CICD] w numeracji z `docs/notes/owasp-devsecops.md`: CICD10.1* inwentarz systemów, CICD10.2* logi audytowe ludzi i dostępu programowego, CICD10.4* alerty o anomaliach. CICD10.3* (SIEM) nie występuje, bo jest poza lekkim potokiem.
+
+### 4.1. Zdarzenie → zapis → dostęp → zalecenie
+
+| # | Zdarzenie | Gdzie zapisane | Dostęp | Retencja | SSDF | SP 800-204D | OWASP |
+|---|---|---|---|---|---|---|---|
+| 1 | Zmiana kodu (commit, push) | Historia Git w repozytorium na GitHubie: autor, committer, czas, treść zmiany. Na `main` tylko przez PR (zdarzenie 2) | O: publiczny. Z: na `main` nikt (ruleset `main`: zakaz force push i usunięcia, bez obejść; ruleset zmienia tylko autor, zdarzenie 8); na innych gałęziach autor | 9 | PS.1.1 przykł. 2–3 (s. 9) | PP-INT* (i) (s. 17) | CICD10.2* |
+| 2 | Scalenie (merge PR) | PR na GitHubie: kto otworzył i scalił, kiedy, wyniki wymaganych checków, komentarze; commit scalający w historii | O: publiczny. Z: autor może edytować opis i komentarze; usunięcie PR przez autora: TODO: zweryfikować. Logi checków jak w zdarzeniu 3 | 9, 3 | PO.4.1 przykł. 5 (s. 8); PS.1.1 przykł. 4 (i) (s. 9) | PP-AUTH* (i) (s. 17); PULL-PUSH-REQ-1 (i) (s. 18) | CICD10.2* |
+| 3 | Build (przebieg potoku) | Rekord przebiegu i logi jobów w GitHub Actions; artefakty (raporty skanerów, SBOM, `findings.json`); obraz w GHCR (digest, etykieta OCI `revision`); atestacje provenance i SBOM (API atestacji, GHCR, Rekor); kopia w `experiment/data/` (`archive_run.py`) | O: logi, obrazy, atestacje i Rekor publicznie; pobranie artefaktów: zalogowani użytkownicy GitHuba (TODO: zweryfikować). Z: autor może usunąć przebieg z logami, artefakty, wersje obrazu (przywracalne przez 30 dni) i atestacje; wpisów w Rekorze nikt; archiwum tylko przez PR, a zmianę zipów wykrywa `SHA256SUMS` | 1–7, 10 | PO.3.3 przykł. 1–3, PO.3.1 przykł. 4 (s. 7); PS.3.1, PS.3.2 (s. 10) | ATT-3* (s. 17); GitOps-REQ-2 (i) (s. 21); BASE-6* (i) (s. 12) | CICD10.2* |
+| 4 | Wdrożenie | `deployments.log` agenta (czas, tag, digest, commit, wynik; odrzucona atestacja w B daje wynik `failed`) na instancji i w strumieniu `<instance_id>/deployments.log` grupy `host`; pozostałe komunikaty agenta w dzienniku systemowym (strumień `syslog`, TODO: zweryfikować); logi kontenerów; kopia w `experiment/data/deployments/` (`teardown.ps1`); `/version` działającej instancji | O: Owner, `terraform`; kopia publicznie. Zapis: rola instancji. Z: root na instancji (przez SSM), `terraform` (`logs:DeleteLogGroup`, `terraform destroy`); kopia tylko przez PR | 11, 12 | PO.5.1 przykł. 7 (s. 8); PS.3.1 (i) (s. 10) | DEPLOY-REQ-4 (i), GitOps-REQ-2 (i) (s. 21) | CICD10.2* |
+| 5 | Zmiana IAM | CloudTrail: pliki w kubełku S3 z walidacją integralności, grupa `/devsecops-thesis/cloudtrail`, historia zdarzeń w konsoli; alarm zmian polityk IAM (CloudWatch.4) z e-mailem przez SNS; polityka użytkownika `terraform` w `infra/iam/` | O: Owner, `terraform` (`s3:Get*`, odczyt grup logów). Zapis do kubełka: tylko usługa CloudTrail (`aws:SourceArn`). Z: Owner i `terraform` mogą zatrzymać albo usunąć trail i usuwać wersje obiektów; zatrzymanie albo zmiana traila wyzwala alarm CloudWatch.5 i zostaje w historii zdarzeń | 13 | PO.5.1 przykł. 4, 6, 7 (s. 8); PO.4.2 przykł. 4 (i) (s. 8) | 3.2 „Audit and monitoring” (s. 11); BASE-8* (i) (s. 12) | CICD10.2*, CICD10.4* |
+| 6 | Logowanie | AWS: zdarzenia logowania (`ConsoleLogin`) w CloudTrail, alarmy użycia roota (CloudWatch.1) i nieautoryzowanych wywołań API (CloudWatch.2). GitHub: dziennik bezpieczeństwa konta | AWS: jak w zdarzeniu 5. GitHub: O: tylko autor; Z: nikt (interfejs nie daje edycji) | 13, 14 | PO.5.1 przykł. 4 (s. 8); PO.5.2 przykł. 3 (i) (s. 9) | 3.2 (s. 11); BASE-8* (i) (s. 12) | CICD10.2*, CICD10.4* |
+| 7 | Wyjątek bramki (dodanie, zmiana) | `.github/gate-exceptions.yaml` z polami `reason` i `expires`, zmieniany przez PR; `findings.json` oznacza trafienia objęte wyjątkiem; zasady w `docs/polityka-wyjatkow.md` | O: publiczny. Z: tylko przez PR na `main` (zdarzenie 2) | 9, 1 | PO.4.1 przykł. 5 (s. 8); RV.2.2 (i) (s. 18) | DEPLOY-REQ-4 (i) (s. 21) | — |
+| 8 | Zmiana ustawień GitHuba (rulesety, ustawienia repozytorium) | Pliki `infra/github/` zmieniane przez PR i stosowane przez `settings.sh apply`; stan faktyczny z `settings.sh show`; dziennik bezpieczeństwa konta (czy obejmuje zmiany rulesetów: TODO: zweryfikować) | O: pliki publicznie, dziennik tylko autor. Z: autor może zmienić ustawienia w interfejsie z pominięciem plików | 9, 14 | PO.3.2 przykł. 3 (i) (s. 7); PO.5.1 przykł. 6 (i) (s. 8) | BASE-6* (i) (s. 12); PULL-PUSH-REQ-4 (i) (s. 18) | CICD10.1*, CICD10.2* |
+| 9 | Dostęp do instancji | Zapis sesji Session Manager w grupie `ssm-sessions`; `StartSession` w CloudTrail; odrzucony ruch w Flow Logs (grupa `vpc-flow-rejects`). SSH wyłączone, z zewnątrz otwarty tylko HTTP aplikacji | O: Owner, `terraform`. Zapis: usługi AWS. Z: `terraform` (`logs:DeleteLogGroup`, `terraform destroy`) | 12, 13 | PO.5.1 przykł. 4, 7 (s. 8) | 3.2 (s. 11); BASE-8* (i) (s. 12) | CICD10.2* |
+| 10 | Zamrożenie wersji potoku | Tag `pipeline-*` z adnotacją, manifest `experiment/versions/variant-*.yaml`, `docs/wersje.md`, przebieg kontrolny w `experiment/data/control-runs/` | O: publiczny. Z: tagu nikt (ruleset `tags`: zakaz usunięcia i przesunięcia; ruleset zmienia autor, zdarzenie 8); manifest i archiwum tylko przez PR | 9, 10 | PS.3.1 (i) (s. 10); PO.3.2 przykł. 3 (i) (s. 7) | GitOps-REQ-2 (i) (s. 21) | — |
+
+Brzmienie zaleceń, na których opiera się kolumna (skrót własny):
+
+- **SSDF PO.3.1 przykł. 4:** ocenić możliwości podpisywania narzędzi, żeby tworzyć niezmienne zapisy dla audytowalności łańcucha narzędzi.
+- **SSDF PO.3.3 przykł. 1–3:** ślad audytowy działań bezpiecznego wytwarzania, częstotliwość audytu zebranych informacji, polityka bezpieczeństwa i retencji danych artefaktów.
+- **SSDF PO.4.1 przykł. 5:** rejestrować zatwierdzenia, odrzucenia i wnioski o wyjątki od kontroli bezpieczeństwa.
+- **SSDF PO.4.2 przykł. 4:** dostęp do zebranych informacji tylko dla uprawnionych i ochrona przed ich zmianą albo usunięciem.
+- **SSDF PO.5.1 przykł. 4, 6, 7:** monitorować i audytować wszystkie próby dostępu i użycie dostępu uprzywilejowanego; logować relacje zaufania; stale logować i monitorować operacje i alerty w środowisku wytwarzania.
+- **SSDF PS.1.1 przykł. 2:** śledzić w systemie kontroli wersji wszystkie zmiany kodu z przypisaniem do konta osoby.
+- **SP 800-204D, 3.2:** „audyt i monitoring” na liście ogólnych środków ochrony środowiska SDLC.
+- **SP 800-204D, BASE-6*:** procesy CI/CD regularnie audytowane.
+- **SP 800-204D, BASE-8*:** monitorowanie i alarmy w czasie rzeczywistym dla podejrzanych działań na serwerach CI/CD.
+- **SP 800-204D, ATT-3*:** magazyn atestacji odporny na manipulację, z silną kontrolą dostępu.
+
+Rozdział 5 SP 800-204D nie ma osobnego wymagania o logowaniu albo audycie. Wprost o audycie mówią tylko ogólne środki z 3.2 i 3.2.1, a w rozdziale 5 wymaganie wobec magazynu atestacji (ATT-3*). Dlatego większość przypisań do SP 800-204D w tabeli jest oznaczona (i). SSDF wymienia ślad audytowy i ochronę zapisu wprost w PO.3, PO.4 i PO.5.
+
+### 4.2. Wariant A i luki
+
+| # | Ślad w wariancie A (`pipeline-a-v1`) | Luka (czego zapis nie obejmuje) |
+|---|---|---|
+| 1 | Gałąź `exp/variant-a` nie ma rulesetu (rulesety obejmują `main` i `exp/variant-b`), więc historię wariantu da się przepisać force pushem | Commity nie są podpisane (D11): autor w commicie jest deklarowany, nie dowiedziony. Przypisanie zmiany do konta daje dopiero PR |
+| 2 | PR na `exp/variant-a` nie jest wymagany; checki potoku bazowego: `lint`, `test`, `build` | Brak drugiego recenzenta (H5): zatwierdza i scala ta sama osoba, więc zapis dokumentuje decyzję, a nie niezależną kontrolę |
+| 3 | Tylko logi jobów i obraz z etykietą OCI; bez artefaktów i atestacji (ADR-0059, R5), więc łącze obraz → commit nie jest podpisane | Rekord przebiegu może zniknąć po 90 dniach (sekcja 5); retencja atestacji nieznana; Gitleaks nie skanuje zipów archiwum |
+| 4 | Ten sam agent i ten sam `deployments.log`, bez weryfikacji atestacji przed wdrożeniem | CloudTrail nie widzi digestu wdrożonego obrazu. Kopia rekordu powstaje tylko w `teardown.ps1` (krok 0 jeszcze nie uruchomiony na AWS) |
+| 5 | Bez różnicy (warstwa konta, niezależna od wariantu) | Tożsamość, która zarządza trailem, może go zatrzymać albo usunąć: ochrona wykrywająca (alarm, historia zdarzeń), nie zapobiegająca. Usunięcie obiektu z kubełka to zdarzenie danych S3, którego trail nie rejestruje; ujawnia je dopiero walidacja integralności (`validate-logs`) |
+| 6 | Bez różnicy | Dziennik GitHuba obejmuje 90 dni, bez eksportu i bez alertów. Jak CloudTrail zapisuje logowanie Owner przez AWS Builder ID: TODO: zweryfikować |
+| 7 | Nie dotyczy: wariant A nie ma bramek | Wyjątek wnosi i zatwierdza ta sama osoba (H5) |
+| 8 | Ustawienia repozytorium wspólne dla obu wariantów | Ręczną zmianę w interfejsie (dryf) wykrywa tylko ręczne porównanie `settings.sh show` z plikami; brak alertu |
+| 9 | Bez różnicy | Zapis sesji i Flow Logs znikają z warstwą roboczą, bez kopii (ADR-0058). Brak alarmu na rozpoczęcie sesji; trwały ślad to tylko `StartSession` w CloudTrail |
+| 10 | Tag `pipeline-a-v1`; przebieg kontrolny bez artefaktów | Tagi z adnotacją nie są podpisane (sprawdzone na `pipeline-b-v2`) |
+
+### 4.3. Wnioski do 4.5
+
+- Każde z dziesięciu zdarzeń zostawia co najmniej jeden zapis poza pamięcią autora. Trwałe (bez terminu) są tylko zapisy w Gicie, w Rekorze i w kubełku CloudTrail. Pozostałe wygasają po 30 albo 90 dniach albo znikają z warstwą roboczą, chyba że ADR-0059 każe je skopiować.
+- Odporne na zmianę przez autora są tylko wpisy w Rekorze i historia zdarzeń CloudTrail. Kubełek CloudTrail i archiwum `experiment/data/` są *wykrywające*: zmianę ujawnia walidacja integralności albo `SHA256SUMS`, ale autor może ją wykonać. Resztę autor może usunąć bez śladu poza samym brakiem zapisu. W projekcie jednoosobowym jest to ograniczenie z natury (materiał do 5.3).
+- Wariant B dodaje względem A zapisy z podpisem (atestacje, Rekor) i rejestr wyjątków bramek. Zapisy AWS są wspólne dla obu wariantów.
+
+## 5. Ograniczenia
 
 - Rekord przebiegu w API (czasy jobów) może zniknąć po 90 dniach razem z logami; dokumentacja tego nie rozstrzyga. TODO: zweryfikować po 2027-02-11 (najstarszy przebieg repozytorium: 2026-11-13). Dane serii są już w `experiment/data/`.
 - Eksport `deployments.log` działa tylko przez `teardown.ps1`. Krok 0 nie był jeszcze uruchomiony na AWS: TODO: zweryfikować w najbliższej sesji z warstwą roboczą.

@@ -183,4 +183,4 @@ Obserwacje:
 - AWS, *Amazon CloudWatch pricing*: https://aws.amazon.com/cloudwatch/pricing/
 - AWS, *AWS CloudTrail pricing*: https://aws.amazon.com/cloudtrail/pricing/
 - Docker, *Amazon CloudWatch Logs logging driver* i *Dual logging*: https://docs.docker.com/engine/logging/drivers/awslogs/, https://docs.docker.com/engine/logging/dual-logging/
-- Zalecenie NIST SP 800-204D lub SSDF dla monitorowania i alarmów: TODO: zweryfikować w `docs/notes/nist-800-204d.md` i `docs/notes/nist-ssdf.md` przed E08-04.
+- Zalecenia NIST dla monitorowania i alarmów (sprawdzone 2026-12-06 w PDF, E08-04): SSDF PO.5.1 przykł. 4 i 7 (dok. s. 8) [@NIST-SP800-218]; SP 800-204D, 3.2 „Audit and monitoring” (s. 11) i BASE-8* (s. 12, monitorowanie i alarmy w czasie rzeczywistym, interpretacja autora) [@NIST-SP800-204D]. Pełne przypisanie w `docs/audyt.md`, sekcja 4 (zdarzenia 4–6 i 9).
