@@ -4,6 +4,8 @@
 
 .DESCRIPTION
     End-of-session teardown (docs/adr/0019-srodowisko-efemeryczne-aws.md, docs/aws-konto.md):
+      0. export of the deploy agent's deployments.log streams from CloudWatch Logs to
+         experiment/data/deployments/<instance_id>.log (ADR-0059),
       1. terraform destroy of work/ (the permanent layer shared/ is never touched),
       2. terraform state list of work/ must be empty,
       3. AWS check by tag Project=devsecops-thesis: no instance that is not terminated,
@@ -53,10 +55,51 @@ Write-Host "teardown: profile $AwsProfile, region $Region, layer $workDir"
 $identity = Invoke-Aws @("sts", "get-caller-identity")
 Write-Host "teardown: caller $($identity.Arn)"
 
+# 0. Deployment record of the deploy agent, before its log group goes with the layer
+#    (docs/adr/0059-retencja-i-archiwizacja-artefaktow.md). Each instance has its own stream
+#    <instance_id>/deployments.log in the host group; the scheduled cleanup removes only the
+#    instance, so the streams of earlier instances are still here. A failed export does not stop
+#    the teardown: leaving resources running costs more than a missing record.
+function Export-DeploymentLog {
+    # All outputs: an empty state gives {} with exit code 0, a missing named output an error.
+    $outputJson = & terraform "-chdir=$workDir" output -json
+    if ($LASTEXITCODE -ne 0) { throw "terraform output failed with exit code $LASTEXITCODE" }
+    $outputs = ($outputJson -join "`n") | ConvertFrom-Json
+    if ($null -eq $outputs.log_groups) {
+        Write-Host "teardown: no log groups in the state of work/, no deployment record to export"
+        return
+    }
+    $hostGroup = $outputs.log_groups.value.host
+    $streams = Invoke-Aws @("logs", "describe-log-streams", "--log-group-name", $hostGroup,
+        "--query", "logStreams[?ends_with(logStreamName, '/deployments.log')].logStreamName")
+    if (@($streams).Count -eq 0) {
+        Write-Host "teardown: no deployments.log stream in $hostGroup"
+        return
+    }
+    $outDir = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) "experiment\data\deployments"
+    New-Item -ItemType Directory -Force $outDir | Out-Null
+    foreach ($stream in @($streams)) {
+        $events = Invoke-Aws @("logs", "filter-log-events", "--log-group-name", $hostGroup,
+            "--log-stream-names", $stream, "--query", "events[].message")
+        $instanceId = $stream.Split("/")[0]
+        $file = Join-Path $outDir "$instanceId.log"
+        # UTF-8 without BOM and LF line ends, as written on the instance.
+        $text = ((@($events) | ForEach-Object { $_.TrimEnd("`r", "`n") }) -join "`n") + "`n"
+        [System.IO.File]::WriteAllText($file, $text, (New-Object System.Text.UTF8Encoding $false))
+        Write-Host "teardown: $(@($events).Count) deployment record(s) of $instanceId -> $file"
+    }
+}
+
 # 1. terraform destroy of the working layer.
 if (-not $CheckOnly) {
     & terraform "-chdir=$workDir" init -input=false | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "terraform init failed" }
+
+    try {
+        Export-DeploymentLog
+    } catch {
+        Write-Host "teardown: WARNING: deployment record not exported: $_" -ForegroundColor Yellow
+    }
 
     $destroyArgs = @("-chdir=$workDir", "destroy", "-input=false")
     if ($AutoApprove) { $destroyArgs += "-auto-approve" }
