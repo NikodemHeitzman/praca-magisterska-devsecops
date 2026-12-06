@@ -9,7 +9,8 @@ Katalog `experiment/` zawiera dane i skrypty eksperymentu porównawczego wariant
 | `PROTOCOL.md` | procedura eksperymentu | E03-05 (do zrobienia) |
 | [`scripts/collect_timings.py`](scripts/collect_timings.py) | czasy przebiegów, jobów i kroków z GitHub API (M4, M5) | E06-04 |
 | [`scripts/watch_jobs.py`](scripts/watch_jobs.py) | obserwacja jobów przebiegu na żywo: kiedy job pojawia się w każdym stanie (pilotaż P5, znaczenie `created_at`) | E06-04 |
-| `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów | E09, E06-04 |
+| [`scripts/archive_run.py`](scripts/archive_run.py) | archiwum artefaktów i logów jobów przebiegu w `data/` (retencja GitHuba: 90 dni) | E08-03 |
+| `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów; [`data/control-runs/`](data/control-runs/): przebiegi kontrolne tagów `pipeline-*`; `data/deployments/`: rekordy wdrożeń z `teardown.ps1` | E09, E06-04, E08-03 |
 
 ## Czasy potoku
 
@@ -66,6 +67,29 @@ python experiment/scripts/aggregate_findings.py --reports runs/<run-id> --with-w
 ```
 
 Plik wyjątków i data muszą pochodzić z przebiegu, bo wyjątki wygasają według daty (ADR-0052). Klasę próby Z1–Z4 ustala się nadal ręcznie według reguły trafienia (niżej). Plik daje kandydatów na trafienie i decyzję bramki.
+
+## Archiwum przebiegów (`scripts/archive_run.py`)
+
+Artefakty i logi jobów repozytorium publicznego GitHub przechowuje najwyżej 90 dni, liczonych od utworzenia przebiegu. Skrypt kopiuje je do repozytorium zaraz po przebiegu ([ADR-0059](../docs/adr/0059-retencja-i-archiwizacja-artefaktow.md), [`docs/audyt.md`](../docs/audyt.md)). Wymaga tylko Pythona 3 z biblioteką standardową; token jak w `collect_timings.py`.
+
+```powershell
+uv run --no-project python experiment/scripts/archive_run.py <run-id> [<run-id> ...] --out experiment/data/<katalog>
+```
+
+Dla każdego przebiegu w `<katalog>/<run-id>/`:
+
+| Plik | Zawartość |
+|---|---|
+| `run.json` | obiekt przebiegu z API |
+| `artifacts/<nazwa>/` | rozpakowane artefakty, poza `--skip` (domyślnie `image-archive`, dane pośrednie z 1 dniem retencji) |
+| `logs/` | logi jobów próby 1 (zip z API, rozpakowany) |
+| `archive.json` | chwila archiwizacji, commit, gałąź, zdarzenie; dla każdego artefaktu id, rozmiar, termin wygaśnięcia, digest zipa z API i wynik porównania; SHA-256 każdego pliku |
+
+Niezgodny digest zipa kończy skrypt błędem. Istniejącego katalogu przebiegu skrypt nie nadpisuje bez `--force`. Wygasłe artefakty trafiają do `archive.json` ze statusem `expired`.
+
+Przebiegi kontrolne tagów `pipeline-*` są w [`data/control-runs/`](data/control-runs/). Po każdym nowym tagu dopisz jego przebieg kontrolny.
+
+Rekordy wdrożeń agenta (`deployments.log`) kopiuje `infra/terraform/teardown.ps1` przed `destroy` do `data/deployments/<instance_id>.log`.
 
 ## Katalog podatności referencyjnych
 

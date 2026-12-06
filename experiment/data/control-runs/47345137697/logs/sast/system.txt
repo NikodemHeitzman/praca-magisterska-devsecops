@@ -1,0 +1,8 @@
+2026-12-04T13:34:43.7590000Z Job is about to start running on the hosted runner: GitHub Actions 1000001158
+2026-12-04T13:34:43.7470000Z Requested labels: ubuntu-24.04
+2026-12-04T13:34:43.7470000Z Job defined at: NikodemHeitzman/praca-magisterska-devsecops/.github/workflows/devsecops-ci.yml@refs/heads/main
+2026-12-04T13:34:43.7470000Z Waiting for a runner to pick up this job...
+2026-12-04T13:34:43.7580000Z Job is waiting for a hosted runner to come online.
+2026-12-04T13:34:43.7420000Z Evaluating sast.if
+2026-12-04T13:34:43.7420000Z Evaluating: success()
+2026-12-04T13:34:43.7420000Z Result: true

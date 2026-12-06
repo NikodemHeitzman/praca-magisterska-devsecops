@@ -1,0 +1,332 @@
+﻿2026-12-04T13:34:45.6592844Z Current runner version: '2.338.2'
+2026-12-04T13:34:45.6612502Z ##[group]Runner Image Provisioner
+2026-12-04T13:34:45.6613158Z Hosted Compute Agent
+2026-12-04T13:34:45.6613581Z Version: 20261111.635
+2026-12-04T13:34:45.6614030Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T13:34:45.6614595Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T13:34:45.6615099Z Worker ID: {3ab3019f-4c41-48a8-8bab-2303ac4e6abb}
+2026-12-04T13:34:45.6615769Z Region: us-east-1
+2026-12-04T13:34:45.6616233Z Cloud: AWS
+2026-12-04T13:34:45.6616602Z ##[endgroup]
+2026-12-04T13:34:45.6617930Z ##[group]Operating System
+2026-12-04T13:34:45.6618425Z Ubuntu
+2026-12-04T13:34:45.6618807Z 24.04.5
+2026-12-04T13:34:45.6619235Z LTS
+2026-12-04T13:34:45.6619608Z ##[endgroup]
+2026-12-04T13:34:45.6620060Z ##[group]Runner Image
+2026-12-04T13:34:45.6620487Z Image: ubuntu-24.04
+2026-12-04T13:34:45.6620891Z Version: 20261129.29.1
+2026-12-04T13:34:45.6621849Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T13:34:45.6622985Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T13:34:45.6623696Z ##[endgroup]
+2026-12-04T13:34:45.6624495Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T13:34:45.6626299Z Contents: read
+2026-12-04T13:34:45.6626854Z Metadata: read
+2026-12-04T13:34:45.6627501Z ##[endgroup]
+2026-12-04T13:34:45.6629045Z Secret source: Actions
+2026-12-04T13:34:45.6629804Z Cache mode: write
+2026-12-04T13:34:45.6630279Z Prepare workflow directory
+2026-12-04T13:34:45.6902260Z Prepare all required actions
+2026-12-04T13:34:45.6954497Z Getting action download info
+2026-12-04T13:34:45.8716537Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T13:34:47.5373605Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-04T13:34:47.8060643Z Complete job name: workflow-lint
+2026-12-04T13:34:47.8714036Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T13:34:47.8714956Z with:
+2026-12-04T13:34:47.8715381Z   persist-credentials: false
+2026-12-04T13:34:47.8715950Z   repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:47.8719787Z   token: ***
+2026-12-04T13:34:47.8720232Z   ssh-strict: true
+2026-12-04T13:34:47.8720666Z   ssh-user: git
+2026-12-04T13:34:47.8721120Z   clean: true
+2026-12-04T13:34:47.8721716Z   sparse-checkout-cone-mode: true
+2026-12-04T13:34:47.8722240Z   fetch-depth: 1
+2026-12-04T13:34:47.8722699Z   fetch-tags: false
+2026-12-04T13:34:47.8723178Z   show-progress: true
+2026-12-04T13:34:47.8723611Z   lfs: false
+2026-12-04T13:34:47.8724002Z   submodules: false
+2026-12-04T13:34:47.8724458Z   set-safe-directory: true
+2026-12-04T13:34:47.8724951Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:34:47.8725620Z env:
+2026-12-04T13:34:47.8726020Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:47.8726761Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:47.8728078Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:47.8729004Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:47.8729818Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:47.8730988Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:47.8732265Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:47.8733605Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:47.8734803Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:47.8735787Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:47.8736613Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:47.8737851Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:47.8739067Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:47.8740249Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:47.8741115Z ##[endgroup]
+2026-12-04T13:34:50.4739502Z Syncing repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:50.4740902Z ##[group]Getting Git version info
+2026-12-04T13:34:50.4741423Z Working directory is '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:34:50.4742131Z [command]/usr/bin/git version
+2026-12-04T13:34:50.8002961Z git version 2.56.1
+2026-12-04T13:34:50.8019172Z ##[endgroup]
+2026-12-04T13:34:50.8028105Z Temporarily overriding HOME='/home/runner/work/_temp/9ccb43e9-8fb7-4528-b112-1a71a22df20f' before making global git config changes
+2026-12-04T13:34:50.8029026Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:34:50.8033265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:34:50.8392753Z Deleting the contents of '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:34:50.8395441Z ##[group]Determining repository object format
+2026-12-04T13:34:50.8396441Z ##[endgroup]
+2026-12-04T13:34:50.8397286Z ##[group]Initializing the repository
+2026-12-04T13:34:50.8401136Z [command]/usr/bin/git init /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:34:50.9511402Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:34:50.9512405Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:34:50.9513050Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:34:50.9513398Z hint: call:
+2026-12-04T13:34:50.9513622Z hint:
+2026-12-04T13:34:50.9513958Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:34:50.9514253Z hint:
+2026-12-04T13:34:50.9514562Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:34:50.9514982Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:34:50.9515353Z hint:
+2026-12-04T13:34:50.9515594Z hint: 	git branch -m <name>
+2026-12-04T13:34:50.9515849Z hint:
+2026-12-04T13:34:50.9516168Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:34:50.9520880Z Initialized empty Git repository in /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/
+2026-12-04T13:34:50.9531439Z [command]/usr/bin/git remote add origin https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:50.9576454Z ##[endgroup]
+2026-12-04T13:34:50.9577608Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:34:50.9579819Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:34:50.9604493Z ##[endgroup]
+2026-12-04T13:34:50.9604985Z ##[group]Setting up auth
+2026-12-04T13:34:50.9605333Z Removing SSH command configuration
+2026-12-04T13:34:50.9609660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:34:50.9637239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:34:51.4025009Z Removing HTTP extra header
+2026-12-04T13:34:51.4030312Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:34:51.4059956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:34:51.4210886Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:34:51.4215957Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:34:51.4243538Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:34:51.4395857Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:34:51.4424382Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path /home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.4447252Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.4469962Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.4491756Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.4512528Z ##[endgroup]
+2026-12-04T13:34:51.4512925Z ##[group]Fetching the repository
+2026-12-04T13:34:51.4518872Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4b7fce25e020abac7e35ccb0ba98da3570f4a04d:refs/remotes/origin/main
+2026-12-04T13:34:51.8763902Z From https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:51.8764867Z  * [new ref]         4b7fce25e020abac7e35ccb0ba98da3570f4a04d -> origin/main
+2026-12-04T13:34:51.8772650Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T13:34:51.8809926Z   origin/main
+2026-12-04T13:34:51.8816893Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-04T13:34:51.8837182Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:34:51.8838687Z ##[endgroup]
+2026-12-04T13:34:51.8839151Z ##[group]Determining the checkout info
+2026-12-04T13:34:51.8839639Z ##[endgroup]
+2026-12-04T13:34:51.8842383Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:34:51.8899608Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:34:51.8922245Z ##[group]Checking out the ref
+2026-12-04T13:34:51.8925281Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:34:51.9150949Z Switched to a new branch 'main'
+2026-12-04T13:34:51.9157605Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:34:51.9160847Z ##[endgroup]
+2026-12-04T13:34:51.9196543Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:34:51.9216046Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:34:51.9225886Z ##[group]Removing auth
+2026-12-04T13:34:51.9226163Z Removing SSH command configuration
+2026-12-04T13:34:51.9227682Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:34:51.9250492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:34:51.9400947Z Removing HTTP extra header
+2026-12-04T13:34:51.9403885Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:34:51.9427536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:34:51.9576096Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:34:51.9580655Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:34:51.9602227Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:34:51.9603423Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:34:51.9604120Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:34:51.9604917Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:34:51.9608910Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:34:51.9627969Z /home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.9635052Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ef1879b7\-4f19\-4470\-9deb\-cccafb3443d7\.config
+2026-12-04T13:34:51.9660086Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:34:51.9677360Z /home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.9682697Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ef1879b7\-4f19\-4470\-9deb\-cccafb3443d7\.config
+2026-12-04T13:34:51.9706117Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:34:51.9724499Z /github/runner_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.9729649Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ef1879b7\-4f19\-4470\-9deb\-cccafb3443d7\.config
+2026-12-04T13:34:51.9753450Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:34:51.9771970Z /github/runner_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config
+2026-12-04T13:34:51.9778106Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ef1879b7\-4f19\-4470\-9deb\-cccafb3443d7\.config
+2026-12-04T13:34:51.9806321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:34:51.9954507Z Removing credentials config '/home/runner/work/_temp/git-credentials-ef1879b7-4f19-4470-9deb-cccafb3443d7.config'
+2026-12-04T13:34:51.9961683Z ##[endgroup]
+2026-12-04T13:34:52.0114297Z ##[group]Run docker pull --quiet "$ACTIONLINT_IMAGE"
+2026-12-04T13:34:52.0114755Z [36;1mdocker pull --quiet "$ACTIONLINT_IMAGE"[0m
+2026-12-04T13:34:52.0115141Z [36;1mdocker pull --quiet "$ZIZMOR_IMAGE"[0m
+2026-12-04T13:34:52.7228002Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:52.7228620Z env:
+2026-12-04T13:34:52.7228870Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:52.7229217Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:52.7229838Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:52.7230305Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:52.7230735Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:52.7231331Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:52.7232129Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:52.7232922Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:52.7233536Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:52.7233993Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:52.7234317Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:52.7234832Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:52.7235407Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:52.7236415Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:52.7236868Z ##[endgroup]
+2026-12-04T13:34:55.1304904Z docker.io/rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:56.0582868Z ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:56.0628267Z ##[group]Run mkdir -p reports
+2026-12-04T13:34:56.0628603Z [36;1mmkdir -p reports[0m
+2026-12-04T13:34:56.0628935Z [36;1mdocker run --rm -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" \[0m
+2026-12-04T13:34:56.0629402Z [36;1m  -format '{{json .}}' >reports/actionlint.json || [ $? -eq 1 ][0m
+2026-12-04T13:34:56.0658565Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:56.0658891Z env:
+2026-12-04T13:34:56.0659162Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:56.0659540Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:56.0660121Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:56.0660614Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:56.0661045Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:56.0661771Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:56.0662412Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:56.0663086Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:56.0663730Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:56.0664143Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:56.0664486Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:56.0664999Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:56.0665574Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:56.0666239Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:56.0666666Z ##[endgroup]
+2026-12-04T13:34:57.0058487Z ##[group]Run docker run --rm -e GH_TOKEN -v "$PWD:/repo:ro" "$ZIZMOR_IMAGE" \
+2026-12-04T13:34:57.0058974Z [36;1mdocker run --rm -e GH_TOKEN -v "$PWD:/repo:ro" "$ZIZMOR_IMAGE" \[0m
+2026-12-04T13:34:57.0059709Z [36;1m  --persona regular --format json --no-exit-codes /repo >reports/zizmor.json[0m
+2026-12-04T13:34:57.0087868Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:57.0088222Z env:
+2026-12-04T13:34:57.0088468Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:57.0088827Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:57.0089440Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:57.0090000Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:57.0090430Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:57.0091123Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:57.0091783Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:57.0092411Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:57.0093007Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:57.0093459Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:57.0093762Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:57.0094282Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:57.0094858Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:57.0095437Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:57.0098200Z   GH_TOKEN: ***
+2026-12-04T13:34:57.0098423Z ##[endgroup]
+2026-12-04T13:34:57.0976881Z  INFO zizmor: 🌈 zizmor v1.32.0
+2026-12-04T13:34:57.1438879Z  INFO audit: zizmor: 🌈 completed /repo/.github/dependabot.yml
+2026-12-04T13:34:57.3751749Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/attest.yml
+2026-12-04T13:34:57.7833349Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/devsecops-ci.yml
+2026-12-04T13:34:57.7842533Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/rollback.yml
+2026-12-04T13:34:57.8588813Z  INFO audit: zizmor: 🌈 completed /repo/.pre-commit-config.yaml
+2026-12-04T13:34:57.9215862Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-04T13:34:57.9216279Z with:
+2026-12-04T13:34:57.9216668Z   name: workflow-lint-reports
+2026-12-04T13:34:57.9216949Z   path: reports/
+2026-12-04T13:34:57.9217419Z   if-no-files-found: error
+2026-12-04T13:34:57.9217759Z   retention-days: 90
+2026-12-04T13:34:57.9218032Z   compression-level: 6
+2026-12-04T13:34:57.9218294Z   overwrite: false
+2026-12-04T13:34:57.9218583Z   include-hidden-files: false
+2026-12-04T13:34:57.9218835Z   archive: true
+2026-12-04T13:34:57.9219093Z env:
+2026-12-04T13:34:57.9219382Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:57.9219753Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:57.9220328Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:57.9220797Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:57.9221330Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:57.9221948Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:57.9222633Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:57.9223279Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:57.9223888Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:57.9224326Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:57.9224653Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:57.9225184Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:57.9225828Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:57.9226715Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:57.9227680Z ##[endgroup]
+2026-12-04T13:34:58.0395141Z With the provided path, there will be 2 files uploaded
+2026-12-04T13:34:58.0401587Z Artifact name is valid!
+2026-12-04T13:34:58.0402680Z Root directory input is valid!
+2026-12-04T13:34:58.4311853Z Uploading artifact: workflow-lint-reports.zip
+2026-12-04T13:34:58.4339642Z Beginning upload of artifact content to blob storage
+2026-12-04T13:34:58.5042120Z Uploaded bytes 267
+2026-12-04T13:34:58.5201827Z Finished uploading artifact content to blob storage!
+2026-12-04T13:34:58.5202750Z SHA256 digest of uploaded artifact is f5b0a9048c12c09712f0f6cb5484f56b2bf7b3f002d8347d3aa7b055d17bfadb
+2026-12-04T13:34:58.5203365Z Finalizing artifact upload
+2026-12-04T13:34:58.9183078Z Artifact workflow-lint-reports successfully finalized. Artifact ID 15846083391
+2026-12-04T13:34:58.9183771Z Artifact workflow-lint-reports has been successfully uploaded! Final size is 267 bytes. Artifact ID is 15846083391
+2026-12-04T13:34:58.9184799Z Artifact download URL: https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/47345137697/artifacts/15846083391
+2026-12-04T13:34:58.9269635Z ##[group]Run docker run --rm -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" -color
+2026-12-04T13:34:58.9270139Z [36;1mdocker run --rm -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" -color[0m
+2026-12-04T13:34:58.9298947Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:58.9299280Z env:
+2026-12-04T13:34:58.9299501Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:58.9299925Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:58.9300505Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:58.9300965Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:58.9301410Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:58.9302035Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:58.9302776Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:58.9303415Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:58.9304054Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:58.9304466Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:58.9304802Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:58.9305372Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:58.9306029Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:58.9306645Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:58.9307220Z ##[endgroup]
+2026-12-04T13:34:59.2285818Z ##[group]Run docker run --rm -e GH_TOKEN -v "$PWD:/repo:ro" "$ZIZMOR_IMAGE" \
+2026-12-04T13:34:59.2286466Z [36;1mdocker run --rm -e GH_TOKEN -v "$PWD:/repo:ro" "$ZIZMOR_IMAGE" \[0m
+2026-12-04T13:34:59.2286903Z [36;1m  --persona regular --min-severity low --format github /repo[0m
+2026-12-04T13:34:59.2315886Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:59.2316178Z env:
+2026-12-04T13:34:59.2316536Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:59.2316943Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:59.2317724Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:59.2318216Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:59.2318619Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:59.2319447Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:59.2320091Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:59.2320768Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:59.2321343Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:59.2321770Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:59.2322103Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:59.2322642Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:59.2323207Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:59.2323801Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:59.2326256Z   GH_TOKEN: ***
+2026-12-04T13:34:59.2326520Z ##[endgroup]
+2026-12-04T13:34:59.3217950Z  INFO zizmor: 🌈 zizmor v1.32.0
+2026-12-04T13:34:59.3669552Z  INFO audit: zizmor: 🌈 completed /repo/.github/dependabot.yml
+2026-12-04T13:34:59.6093535Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/attest.yml
+2026-12-04T13:35:00.1059422Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/devsecops-ci.yml
+2026-12-04T13:35:00.1068989Z  INFO audit: zizmor: 🌈 completed /repo/.github/workflows/rollback.yml
+2026-12-04T13:35:00.1681922Z  INFO audit: zizmor: 🌈 completed /repo/.pre-commit-config.yaml
+2026-12-04T13:35:00.2235671Z Post job cleanup.
+2026-12-04T13:35:00.2910435Z [command]/usr/bin/git version
+2026-12-04T13:35:00.2939838Z git version 2.56.1
+2026-12-04T13:35:00.2962427Z Temporarily overriding HOME='/home/runner/work/_temp/2c8dd6d3-29cd-408b-ae06-730d85668fbf' before making global git config changes
+2026-12-04T13:35:00.2963508Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:35:00.2965694Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:35:00.2989004Z Removing SSH command configuration
+2026-12-04T13:35:00.2993384Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:35:00.3017272Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:35:00.3192956Z Removing HTTP extra header
+2026-12-04T13:35:00.3193935Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:35:00.3205627Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:35:00.3387539Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:35:00.3393301Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:35:00.3414937Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:35:00.3690183Z Cleaning up orphan processes

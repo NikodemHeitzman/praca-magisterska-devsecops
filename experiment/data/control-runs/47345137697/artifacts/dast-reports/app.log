@@ -1,0 +1,15 @@
+app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     127.0.0.1:57534 - "GET /health HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59344 - "GET / HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59352 - "GET /robots.txt HTTP/1.1" 404 Not Found
+app-1  | INFO:     172.18.0.5:59364 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+app-1  | INFO:     172.18.0.5:59344 - "GET / HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59352 - "GET / HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59352 - "GET /docs HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59344 - "GET /login HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.5:59344 - "GET /static/style.css HTTP/1.1" 200 OK
+app-1  | 2026-12-04 13:37:58,179 WARNING ticketing.routers.auth Failed login for user ZAP
+app-1  | INFO:     172.18.0.5:59344 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized

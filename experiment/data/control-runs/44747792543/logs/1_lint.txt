@@ -1,0 +1,314 @@
+﻿2026-11-20T13:50:07.2146693Z Current runner version: '2.338.2'
+2026-11-20T13:50:07.2164375Z ##[group]Runner Image Provisioner
+2026-11-20T13:50:07.2165030Z Hosted Compute Agent
+2026-11-20T13:50:07.2165480Z Version: 20261111.635
+2026-11-20T13:50:07.2165934Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-20T13:50:07.2166450Z Build Date: 2026-11-11T01:49:01Z
+2026-11-20T13:50:07.2166938Z Worker ID: {523fe035-001c-4f7a-9eee-5886dc1452cd}
+2026-11-20T13:50:07.2167447Z Region: us-east-1
+2026-11-20T13:50:07.2167818Z Cloud: AWS
+2026-11-20T13:50:07.2168206Z ##[endgroup]
+2026-11-20T13:50:07.2169096Z ##[group]Operating System
+2026-11-20T13:50:07.2169556Z Ubuntu
+2026-11-20T13:50:07.2169932Z 24.04.5
+2026-11-20T13:50:07.2170258Z LTS
+2026-11-20T13:50:07.2170879Z ##[endgroup]
+2026-11-20T13:50:07.2171270Z ##[group]Runner Image
+2026-11-20T13:50:07.2171694Z Image: ubuntu-24.04
+2026-11-20T13:50:07.2172101Z Version: 20261116.133.1
+2026-11-20T13:50:07.2173250Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261116.133/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-20T13:50:07.2174565Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261116.133
+2026-11-20T13:50:07.2175281Z ##[endgroup]
+2026-11-20T13:50:07.2176117Z ##[group]GITHUB_TOKEN Permissions
+2026-11-20T13:50:07.2178003Z Contents: read
+2026-11-20T13:50:07.2178405Z Metadata: read
+2026-11-20T13:50:07.2178799Z ##[endgroup]
+2026-11-20T13:50:07.2180576Z Secret source: Actions
+2026-11-20T13:50:07.2181199Z Cache mode: write
+2026-11-20T13:50:07.2181820Z Prepare workflow directory
+2026-11-20T13:50:07.2457486Z Prepare all required actions
+2026-11-20T13:50:07.2494473Z Getting action download info
+2026-11-20T13:50:07.4427750Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-20T13:50:09.3165769Z Download action repository 'astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2' (SHA:68559e99cc807c1eb7e9238fd43a15bba460eec2)
+2026-11-20T13:50:09.6124238Z Complete job name: lint
+2026-11-20T13:50:09.6850247Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-20T13:50:09.6852335Z with:
+2026-11-20T13:50:09.6853750Z   persist-credentials: false
+2026-11-20T13:50:09.6855405Z   repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:50:09.6866211Z   token: ***
+2026-11-20T13:50:09.6867336Z   ssh-strict: true
+2026-11-20T13:50:09.6868500Z   ssh-user: git
+2026-11-20T13:50:09.6869528Z   clean: true
+2026-11-20T13:50:09.6870682Z   sparse-checkout-cone-mode: true
+2026-11-20T13:50:09.6871920Z   fetch-depth: 1
+2026-11-20T13:50:09.6873346Z   fetch-tags: false
+2026-11-20T13:50:09.6874470Z   show-progress: true
+2026-11-20T13:50:09.6875619Z   lfs: false
+2026-11-20T13:50:09.6876696Z   submodules: false
+2026-11-20T13:50:09.6877759Z   set-safe-directory: true
+2026-11-20T13:50:09.6878987Z   allow-unsafe-pr-checkout: false
+2026-11-20T13:50:09.6880475Z env:
+2026-11-20T13:50:09.6881192Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:09.6882451Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:09.6883967Z ##[endgroup]
+2026-11-20T13:50:13.3964605Z Syncing repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:50:13.3965987Z ##[group]Getting Git version info
+2026-11-20T13:50:13.3966505Z Working directory is '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-11-20T13:50:13.3967229Z [command]/usr/bin/git version
+2026-11-20T13:50:13.6030780Z git version 2.56.1
+2026-11-20T13:50:13.6054989Z ##[endgroup]
+2026-11-20T13:50:13.6063156Z Temporarily overriding HOME='/home/runner/work/_temp/9c26e55c-bef0-4587-b343-173a51b0d3f9' before making global git config changes
+2026-11-20T13:50:13.6064131Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-20T13:50:13.6067958Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:50:13.6436247Z Deleting the contents of '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-11-20T13:50:13.6440142Z ##[group]Determining repository object format
+2026-11-20T13:50:13.6441656Z ##[endgroup]
+2026-11-20T13:50:13.6442154Z ##[group]Initializing the repository
+2026-11-20T13:50:13.6445936Z [command]/usr/bin/git init /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:50:13.6832103Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-20T13:50:13.6832956Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-20T13:50:13.6833461Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-20T13:50:13.6833896Z hint: call:
+2026-11-20T13:50:13.6834134Z hint:
+2026-11-20T13:50:13.6834451Z hint: 	git config --global init.defaultBranch <name>
+2026-11-20T13:50:13.6834771Z hint:
+2026-11-20T13:50:13.6835118Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-20T13:50:13.6835672Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-20T13:50:13.6840076Z hint:
+2026-11-20T13:50:13.6840496Z hint: 	git branch -m <name>
+2026-11-20T13:50:13.6840934Z hint:
+2026-11-20T13:50:13.6841283Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-20T13:50:13.6841927Z Initialized empty Git repository in /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/
+2026-11-20T13:50:13.6847206Z [command]/usr/bin/git remote add origin https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:50:13.6898007Z ##[endgroup]
+2026-11-20T13:50:13.6898578Z ##[group]Disabling automatic garbage collection
+2026-11-20T13:50:13.6900153Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-20T13:50:13.6924429Z ##[endgroup]
+2026-11-20T13:50:13.6925020Z ##[group]Setting up auth
+2026-11-20T13:50:13.6925357Z Removing SSH command configuration
+2026-11-20T13:50:13.6928754Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:50:13.6956567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:50:13.9273821Z Removing HTTP extra header
+2026-11-20T13:50:13.9279468Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:50:13.9303582Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:50:13.9450409Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:50:13.9456145Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:50:13.9490612Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:50:13.9645314Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-20T13:50:13.9672478Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path /home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:13.9695212Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:13.9726371Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:13.9748273Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:13.9768014Z ##[endgroup]
+2026-11-20T13:50:13.9768489Z ##[group]Fetching the repository
+2026-11-20T13:50:13.9773926Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b5769b028156e8cb2dc405089fef38b42df8348b:refs/remotes/origin/main
+2026-11-20T13:50:14.3798790Z From https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:50:14.3799421Z  * [new ref]         b5769b028156e8cb2dc405089fef38b42df8348b -> origin/main
+2026-11-20T13:50:14.3806300Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-20T13:50:14.3836684Z   origin/main
+2026-11-20T13:50:14.3842444Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-20T13:50:14.3862181Z b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:50:14.3864330Z ##[endgroup]
+2026-11-20T13:50:14.3865034Z ##[group]Determining the checkout info
+2026-11-20T13:50:14.3865725Z ##[endgroup]
+2026-11-20T13:50:14.3867958Z [command]/usr/bin/git sparse-checkout disable
+2026-11-20T13:50:14.3917074Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-20T13:50:14.3947634Z ##[group]Checking out the ref
+2026-11-20T13:50:14.3949264Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-20T13:50:14.4094605Z Switched to a new branch 'main'
+2026-11-20T13:50:14.4099036Z branch 'main' set up to track 'origin/main'.
+2026-11-20T13:50:14.4102625Z ##[endgroup]
+2026-11-20T13:50:14.4138922Z [command]/usr/bin/git log -1 --format=%H
+2026-11-20T13:50:14.4160200Z b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:50:14.4168587Z ##[group]Removing auth
+2026-11-20T13:50:14.4168861Z Removing SSH command configuration
+2026-11-20T13:50:14.4171755Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:50:14.4198943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:50:14.4352379Z Removing HTTP extra header
+2026-11-20T13:50:14.4355960Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:50:14.4378534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:50:14.4531679Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:50:14.4532271Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:50:14.4554199Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-11-20T13:50:14.4555255Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-11-20T13:50:14.4556061Z includeif.gitdir:/github/workspace/.git.path
+2026-11-20T13:50:14.4556578Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-20T13:50:14.4557835Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-11-20T13:50:14.4572275Z /home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:14.4579743Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-68daa966\-ea7e\-4d89\-89c2\-d1f1891837e7\.config
+2026-11-20T13:50:14.4604492Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-11-20T13:50:14.4621043Z /home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:14.4629335Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-68daa966\-ea7e\-4d89\-89c2\-d1f1891837e7\.config
+2026-11-20T13:50:14.4657416Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-20T13:50:14.4675436Z /github/runner_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:14.4680433Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-68daa966\-ea7e\-4d89\-89c2\-d1f1891837e7\.config
+2026-11-20T13:50:14.4703949Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-20T13:50:14.4720724Z /github/runner_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config
+2026-11-20T13:50:14.4726096Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-68daa966\-ea7e\-4d89\-89c2\-d1f1891837e7\.config
+2026-11-20T13:50:14.4749898Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:50:14.4897373Z Removing credentials config '/home/runner/work/_temp/git-credentials-68daa966-ea7e-4d89-89c2-d1f1891837e7.config'
+2026-11-20T13:50:14.4903261Z ##[endgroup]
+2026-11-20T13:50:14.5106418Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-11-20T13:50:14.5106757Z with:
+2026-11-20T13:50:14.5106994Z   version: 0.13.6
+2026-11-20T13:50:14.5107303Z   checksum: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:14.5107652Z   working-directory: app
+2026-11-20T13:50:14.5107887Z   enable-cache: false
+2026-11-20T13:50:14.5108133Z   activate-environment: false
+2026-11-20T13:50:14.5108383Z   no-project: false
+2026-11-20T13:50:14.5110389Z   github-token: ***
+2026-11-20T13:50:14.5110845Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-11-20T13:50:14.5111336Z   restore-cache: true
+2026-11-20T13:50:14.5111568Z   save-cache: auto
+2026-11-20T13:50:14.5111789Z   prune-cache: false
+2026-11-20T13:50:14.5112006Z   cache-python: false
+2026-11-20T13:50:14.5112257Z   ignore-nothing-to-cache: false
+2026-11-20T13:50:14.5112592Z   ignore-empty-workdir: false
+2026-11-20T13:50:14.5113098Z   download-from-astral-mirror: true
+2026-11-20T13:50:14.5113377Z   add-problem-matchers: true
+2026-11-20T13:50:14.5113612Z   quiet: false
+2026-11-20T13:50:14.5113840Z   resolution-strategy: highest
+2026-11-20T13:50:14.5114096Z env:
+2026-11-20T13:50:14.5114280Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:14.5114617Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:14.5114954Z ##[endgroup]
+2026-11-20T13:50:14.7196257Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-11-20T13:50:14.8221826Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.6/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-11-20T13:50:14.9343095Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/76f196a8-5094-49fe-827d-72d774cd93bf -f /home/runner/work/_temp/0ac6f913-f48e-4301-b4bf-8501c400e0a3
+2026-11-20T13:50:15.2098910Z Added /home/runner/.local/bin to the path
+2026-11-20T13:50:15.2100843Z Added /opt/hostedtoolcache/uv/0.13.6/x86_64 to the path
+2026-11-20T13:50:15.2101535Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-11-20T13:50:15.2101943Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-11-20T13:50:15.2118671Z Successfully installed uv version 0.13.6
+2026-11-20T13:50:15.3920711Z ##[group]Run uv sync --locked
+2026-11-20T13:50:15.3921128Z [36;1muv sync --locked[0m
+2026-11-20T13:50:15.7202507Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:50:15.7203043Z env:
+2026-11-20T13:50:15.7203418Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:15.7203774Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:15.7204251Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-20T13:50:15.7204569Z ##[endgroup]
+2026-11-20T13:50:15.8008252Z Downloading cpython-3.14.10-linux-x86_64-gnu (download) (35.1MiB)
+2026-11-20T13:50:16.2929216Z  Downloaded cpython-3.14.10-linux-x86_64-gnu (download)
+2026-11-20T13:50:16.4258064Z Using CPython 3.14.10
+2026-11-20T13:50:16.4258727Z Creating virtual environment at: .venv
+2026-11-20T13:50:16.4277361Z Resolved 63 packages in 0.66ms
+2026-11-20T13:50:16.4507327Z Downloading moto (6.9MiB)
+2026-11-20T13:50:16.4507724Z Downloading pygments (1.2MiB)
+2026-11-20T13:50:16.4528134Z Downloading cryptography (4.5MiB)
+2026-11-20T13:50:16.4588625Z Downloading psycopg-binary (5.0MiB)
+2026-11-20T13:50:16.4589277Z Downloading botocore (15.4MiB)
+2026-11-20T13:50:16.4593264Z Downloading ruff (10.1MiB)
+2026-11-20T13:50:16.4606971Z Downloading pydantic-core (2.1MiB)
+2026-11-20T13:50:16.5018442Z Downloading sqlalchemy (4.4MiB)
+2026-11-20T13:50:16.5854436Z  Downloaded pygments
+2026-11-20T13:50:16.5964417Z  Downloaded pydantic-core
+2026-11-20T13:50:16.6186445Z  Downloaded sqlalchemy
+2026-11-20T13:50:16.6611058Z  Downloaded cryptography
+2026-11-20T13:50:16.6634135Z  Downloaded psycopg-binary
+2026-11-20T13:50:16.6941118Z  Downloaded ruff
+2026-11-20T13:50:16.7350149Z  Downloaded moto
+2026-11-20T13:50:16.7432093Z  Downloaded botocore
+2026-11-20T13:50:16.7433071Z Prepared 59 packages in 314ms
+2026-11-20T13:50:16.8097174Z Installed 59 packages in 66ms
+2026-11-20T13:50:16.8097723Z  + alembic==1.20.1
+2026-11-20T13:50:16.8098037Z  + annotated-doc==0.0.5
+2026-11-20T13:50:16.8098331Z  + annotated-types==0.8.0
+2026-11-20T13:50:16.8098726Z  + anyio==4.15.1
+2026-11-20T13:50:16.8099007Z  + argon2-cffi==25.1.0
+2026-11-20T13:50:16.8099364Z  + argon2-cffi-bindings==26.1.0
+2026-11-20T13:50:16.8099695Z  + boto3==1.43.122
+2026-11-20T13:50:16.8099962Z  + botocore==1.43.122
+2026-11-20T13:50:16.8100284Z  + certifi==2026.10.23
+2026-11-20T13:50:16.8100588Z  + cffi==2.1.1
+2026-11-20T13:50:16.8100893Z  + charset-normalizer==3.5.2
+2026-11-20T13:50:16.8101183Z  + click==8.5.0
+2026-11-20T13:50:16.8101480Z  + coverage==7.17.0
+2026-11-20T13:50:16.8101748Z  + cryptography==50.0.2
+2026-11-20T13:50:16.8102031Z  + dnspython==2.9.1
+2026-11-20T13:50:16.8102337Z  + email-validator==2.3.0
+2026-11-20T13:50:16.8102613Z  + fastapi==0.162.0
+2026-11-20T13:50:16.8103071Z  + h11==0.16.0
+2026-11-20T13:50:16.8103342Z  + httpcore2==2.16.0
+2026-11-20T13:50:16.8103661Z  + httpx2==2.16.0
+2026-11-20T13:50:16.8103962Z  + idna==3.20
+2026-11-20T13:50:16.8104213Z  + iniconfig==2.3.1
+2026-11-20T13:50:16.8104471Z  + jinja2==3.1.6
+2026-11-20T13:50:16.8104738Z  + jmespath==1.1.0
+2026-11-20T13:50:16.8105023Z  + mako==1.4.3
+2026-11-20T13:50:16.8105294Z  + markupsafe==3.0.4
+2026-11-20T13:50:16.8105556Z  + moto==5.2.5
+2026-11-20T13:50:16.8105818Z  + opentelemetry-api==1.45.2
+2026-11-20T13:50:16.8106149Z  + packaging==26.3
+2026-11-20T13:50:16.8106425Z  + pluggy==1.7.0
+2026-11-20T13:50:16.8106705Z  + psycopg==3.3.6
+2026-11-20T13:50:16.8106925Z  + psycopg-binary==3.3.6
+2026-11-20T13:50:16.8107151Z  + py-partiql-parser==0.6.3
+2026-11-20T13:50:16.8107414Z  + pycparser==3.12
+2026-11-20T13:50:16.8107685Z  + pydantic==2.14.2
+2026-11-20T13:50:16.8107971Z  + pydantic-core==2.50.2
+2026-11-20T13:50:16.8108288Z  + pydantic-settings==2.16.2
+2026-11-20T13:50:16.8108579Z  + pygments==2.21.0
+2026-11-20T13:50:16.8108803Z  + pyjwt==2.15.1
+2026-11-20T13:50:16.8109030Z  + pytest==9.2.0
+2026-11-20T13:50:16.8109267Z  + pytest-cov==7.1.0
+2026-11-20T13:50:16.8109541Z  + python-dateutil==2.9.0.post0
+2026-11-20T13:50:16.8109790Z  + python-dotenv==1.2.4
+2026-11-20T13:50:16.8110039Z  + python-multipart==0.0.32
+2026-11-20T13:50:16.8110501Z  + pyyaml==6.0.3
+2026-11-20T13:50:16.8110702Z  + requests==2.34.2
+2026-11-20T13:50:16.8110938Z  + responses==0.26.3
+2026-11-20T13:50:16.8111236Z  + ruff==0.17.3
+2026-11-20T13:50:16.8111467Z  + s3transfer==0.19.3
+2026-11-20T13:50:16.8111698Z  + six==1.17.0
+2026-11-20T13:50:16.8111924Z  + sqlalchemy==2.1.6
+2026-11-20T13:50:16.8112161Z  + starlette==1.10.0
+2026-11-20T13:50:16.8112374Z  + truststore==0.10.5
+2026-11-20T13:50:16.8112618Z  + typing-extensions==4.16.0
+2026-11-20T13:50:16.8113099Z  + typing-inspection==0.4.4
+2026-11-20T13:50:16.8113379Z  + urllib3==2.8.0
+2026-11-20T13:50:16.8113639Z  + uvicorn==0.54.0
+2026-11-20T13:50:16.8113869Z  + werkzeug==3.1.9
+2026-11-20T13:50:16.8114113Z  + xmltodict==1.0.4
+2026-11-20T13:50:16.8187846Z ##[group]Run uv run --no-sync ruff check --output-format=github .
+2026-11-20T13:50:16.8188306Z [36;1muv run --no-sync ruff check --output-format=github .[0m
+2026-11-20T13:50:16.8215943Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:50:16.8216312Z env:
+2026-11-20T13:50:16.8216606Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:16.8216952Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:16.8217391Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-20T13:50:16.8217744Z ##[endgroup]
+2026-11-20T13:50:16.9773219Z ##[group]Run uv run --no-sync ruff format --check .
+2026-11-20T13:50:16.9773775Z [36;1muv run --no-sync ruff format --check .[0m
+2026-11-20T13:50:16.9800524Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:50:16.9800776Z env:
+2026-11-20T13:50:16.9801026Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:16.9801361Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:16.9801779Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-20T13:50:16.9802094Z ##[endgroup]
+2026-11-20T13:50:16.9975265Z 27 files already formatted
+2026-11-20T13:50:17.0090721Z Post job cleanup.
+2026-11-20T13:50:17.0944813Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-11-20T13:50:17.1108464Z Post job cleanup.
+2026-11-20T13:50:17.1816311Z [command]/usr/bin/git version
+2026-11-20T13:50:17.1850696Z git version 2.56.1
+2026-11-20T13:50:17.1879608Z Temporarily overriding HOME='/home/runner/work/_temp/f8fd00fd-e7f1-4c39-9e7f-37e3d71a62b4' before making global git config changes
+2026-11-20T13:50:17.1880291Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-20T13:50:17.1884381Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:50:17.1910217Z Removing SSH command configuration
+2026-11-20T13:50:17.1915164Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:50:17.1946766Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:50:17.2110344Z Removing HTTP extra header
+2026-11-20T13:50:17.2114653Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:50:17.2137567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:50:17.2291159Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:50:17.2295959Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:50:17.2316921Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:50:17.2637301Z Cleaning up orphan processes

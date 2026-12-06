@@ -1,0 +1,271 @@
+﻿2026-12-04T13:38:42.0396675Z Current runner version: '2.338.2'
+2026-12-04T13:38:42.0417839Z ##[group]Runner Image Provisioner
+2026-12-04T13:38:42.0418558Z Hosted Compute Agent
+2026-12-04T13:38:42.0419109Z Version: 20261111.635
+2026-12-04T13:38:42.0419905Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T13:38:42.0420553Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T13:38:42.0421175Z Worker ID: {ddb10984-6371-4365-ab8a-561b51bc2080}
+2026-12-04T13:38:42.0421798Z Region: eastus2
+2026-12-04T13:38:42.0422350Z Cloud: Azure
+2026-12-04T13:38:42.0422840Z ##[endgroup]
+2026-12-04T13:38:42.0424386Z ##[group]Operating System
+2026-12-04T13:38:42.0424995Z Ubuntu
+2026-12-04T13:38:42.0425464Z 24.04.5
+2026-12-04T13:38:42.0425919Z LTS
+2026-12-04T13:38:42.0426436Z ##[endgroup]
+2026-12-04T13:38:42.0426950Z ##[group]Runner Image
+2026-12-04T13:38:42.0427534Z Image: ubuntu-24.04
+2026-12-04T13:38:42.0428058Z Version: 20261129.29.1
+2026-12-04T13:38:42.0429150Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T13:38:42.0430691Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T13:38:42.0431531Z ##[endgroup]
+2026-12-04T13:38:42.0432510Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T13:38:42.0434397Z Contents: read
+2026-12-04T13:38:42.0434947Z Metadata: read
+2026-12-04T13:38:42.0435415Z ##[endgroup]
+2026-12-04T13:38:42.0437273Z Secret source: Actions
+2026-12-04T13:38:42.0438054Z Cache mode: write
+2026-12-04T13:38:42.0438911Z Prepare workflow directory
+2026-12-04T13:38:42.0739124Z Prepare all required actions
+2026-12-04T13:38:42.0794167Z Getting action download info
+2026-12-04T13:38:42.2570377Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T13:38:42.4897090Z Complete job name: verify
+2026-12-04T13:38:42.5662550Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T13:38:42.5663342Z with:
+2026-12-04T13:38:42.5663737Z   persist-credentials: false
+2026-12-04T13:38:42.5664232Z   repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:38:42.5667461Z   token: ***
+2026-12-04T13:38:42.5667808Z   ssh-strict: true
+2026-12-04T13:38:42.5668226Z   ssh-user: git
+2026-12-04T13:38:42.5668666Z   clean: true
+2026-12-04T13:38:42.5669037Z   sparse-checkout-cone-mode: true
+2026-12-04T13:38:42.5669579Z   fetch-depth: 1
+2026-12-04T13:38:42.5669926Z   fetch-tags: false
+2026-12-04T13:38:42.5670283Z   show-progress: true
+2026-12-04T13:38:42.5670643Z   lfs: false
+2026-12-04T13:38:42.5670978Z   submodules: false
+2026-12-04T13:38:42.5671338Z   set-safe-directory: true
+2026-12-04T13:38:42.5671738Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:38:42.5672349Z env:
+2026-12-04T13:38:42.5672672Z   UV_VERSION: 0.13.6
+2026-12-04T13:38:42.5673270Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:38:42.5674236Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:38:42.5675017Z   SEMGREP_RULESET: p/default
+2026-12-04T13:38:42.5675681Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:38:42.5676708Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:38:42.5677812Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:38:42.5678923Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:38:42.5680083Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:38:42.5680785Z   GH_VERSION: 2.105.0
+2026-12-04T13:38:42.5681308Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:38:42.5682174Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:38:42.5683439Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:38:42.5684487Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:38:42.5685448Z   UNATTESTED_DIGEST: sha256:4b68b453d0f4c572014b171daa2561ea47aac3aa77e6ac9739337996028ae50a
+2026-12-04T13:38:42.5686090Z ##[endgroup]
+2026-12-04T13:38:42.7580196Z Syncing repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:38:42.7582487Z ##[group]Getting Git version info
+2026-12-04T13:38:42.7583670Z Working directory is '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:38:42.7585283Z [command]/usr/bin/git version
+2026-12-04T13:38:42.7704249Z git version 2.56.1
+2026-12-04T13:38:42.7721887Z ##[endgroup]
+2026-12-04T13:38:42.7731244Z Temporarily overriding HOME='/home/runner/work/_temp/bfa2677f-42c2-4823-b154-54048a40388f' before making global git config changes
+2026-12-04T13:38:42.7733154Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:38:42.7737242Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:38:42.8111095Z Deleting the contents of '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:38:42.8113895Z ##[group]Determining repository object format
+2026-12-04T13:38:42.8115210Z ##[endgroup]
+2026-12-04T13:38:42.8116053Z ##[group]Initializing the repository
+2026-12-04T13:38:42.8119738Z [command]/usr/bin/git init /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:38:42.8217005Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:38:42.8218078Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:38:42.8218983Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:38:42.8219944Z hint: call:
+2026-12-04T13:38:42.8220401Z hint:
+2026-12-04T13:38:42.8220934Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:38:42.8221743Z hint:
+2026-12-04T13:38:42.8222526Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:38:42.8223378Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:38:42.8224399Z hint:
+2026-12-04T13:38:42.8225125Z hint: 	git branch -m <name>
+2026-12-04T13:38:42.8225933Z hint:
+2026-12-04T13:38:42.8226957Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:38:42.8228889Z Initialized empty Git repository in /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/
+2026-12-04T13:38:42.8233359Z [command]/usr/bin/git remote add origin https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:38:42.8289815Z ##[endgroup]
+2026-12-04T13:38:42.8291288Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:38:42.8292691Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:38:42.8332260Z ##[endgroup]
+2026-12-04T13:38:42.8333165Z ##[group]Setting up auth
+2026-12-04T13:38:42.8333787Z Removing SSH command configuration
+2026-12-04T13:38:42.8338243Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:38:42.8379194Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:38:42.8677338Z Removing HTTP extra header
+2026-12-04T13:38:42.8693046Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:38:42.8724685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:38:42.8968515Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:38:42.8976102Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:38:42.9017932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:38:42.9242063Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:38:42.9283962Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path /home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:42.9324924Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:42.9362225Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:42.9399066Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:42.9433773Z ##[endgroup]
+2026-12-04T13:38:42.9434872Z ##[group]Fetching the repository
+2026-12-04T13:38:42.9439752Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4b7fce25e020abac7e35ccb0ba98da3570f4a04d:refs/remotes/origin/main
+2026-12-04T13:38:43.2719172Z From https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:38:43.2720763Z  * [new ref]         4b7fce25e020abac7e35ccb0ba98da3570f4a04d -> origin/main
+2026-12-04T13:38:43.2727712Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T13:38:43.2766770Z   origin/main
+2026-12-04T13:38:43.2774428Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-04T13:38:43.2805058Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:38:43.2809034Z ##[endgroup]
+2026-12-04T13:38:43.2810573Z ##[group]Determining the checkout info
+2026-12-04T13:38:43.2812041Z ##[endgroup]
+2026-12-04T13:38:43.2812917Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:38:43.2868763Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:38:43.2905204Z ##[group]Checking out the ref
+2026-12-04T13:38:43.2907569Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:38:43.3175119Z Switched to a new branch 'main'
+2026-12-04T13:38:43.3178917Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:38:43.3185240Z ##[endgroup]
+2026-12-04T13:38:43.3231048Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:38:43.3262875Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:38:43.3271507Z ##[group]Removing auth
+2026-12-04T13:38:43.3272512Z Removing SSH command configuration
+2026-12-04T13:38:43.3275209Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:38:43.3312724Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:38:43.3518971Z Removing HTTP extra header
+2026-12-04T13:38:43.3521297Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:38:43.3557611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:38:43.3760937Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:38:43.3769660Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:38:43.3804397Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:38:43.3806191Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:38:43.3807635Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:38:43.3808665Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:38:43.3813900Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:38:43.3847052Z /home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:43.3856344Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4677a750\-9d5e\-443b\-851d\-de1dba46694e\.config
+2026-12-04T13:38:43.3895543Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:38:43.3923825Z /home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:43.3931740Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4677a750\-9d5e\-443b\-851d\-de1dba46694e\.config
+2026-12-04T13:38:43.3968241Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:38:43.3998305Z /github/runner_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:43.4004631Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4677a750\-9d5e\-443b\-851d\-de1dba46694e\.config
+2026-12-04T13:38:43.4043174Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:38:43.4077939Z /github/runner_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config
+2026-12-04T13:38:43.4084819Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4677a750\-9d5e\-443b\-851d\-de1dba46694e\.config
+2026-12-04T13:38:43.4122450Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:38:43.4322390Z Removing credentials config '/home/runner/work/_temp/git-credentials-4677a750-9d5e-443b-851d-de1dba46694e.config'
+2026-12-04T13:38:43.4330588Z ##[endgroup]
+2026-12-04T13:38:43.4518567Z ##[group]Run set -euo pipefail
+2026-12-04T13:38:43.4519426Z [36;1mset -euo pipefail[0m
+2026-12-04T13:38:43.4520154Z [36;1mcurl -fsSL --max-time 120 -o "$RUNNER_TEMP/gh.tar.gz" \[0m
+2026-12-04T13:38:43.4521142Z [36;1m  "https://github.com/cli/cli/releases/download/v$GH_VERSION/gh_${GH_VERSION}_linux_amd64.tar.gz"[0m
+2026-12-04T13:38:43.4522131Z [36;1mecho "$GH_SHA256  $RUNNER_TEMP/gh.tar.gz" | sha256sum --check --quiet[0m
+2026-12-04T13:38:43.4522947Z [36;1mtar -xzf "$RUNNER_TEMP/gh.tar.gz" -C "$RUNNER_TEMP"[0m
+2026-12-04T13:38:43.4523740Z [36;1m"$RUNNER_TEMP/gh_${GH_VERSION}_linux_amd64/bin/gh" --version[0m
+2026-12-04T13:38:43.4565070Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:38:43.4565692Z env:
+2026-12-04T13:38:43.4566240Z   UV_VERSION: 0.13.6
+2026-12-04T13:38:43.4566962Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:38:43.4568017Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:38:43.4568908Z   SEMGREP_RULESET: p/default
+2026-12-04T13:38:43.4570081Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:38:43.4571151Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:38:43.4572278Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:38:43.4573429Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:38:43.4574508Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:38:43.4575315Z   GH_VERSION: 2.105.0
+2026-12-04T13:38:43.4576074Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:38:43.4577032Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:38:43.4578101Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:38:43.4579166Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:38:43.4580283Z   UNATTESTED_DIGEST: sha256:4b68b453d0f4c572014b171daa2561ea47aac3aa77e6ac9739337996028ae50a
+2026-12-04T13:38:43.4581081Z ##[endgroup]
+2026-12-04T13:38:44.0041009Z gh version 2.105.0 (2026-11-17)
+2026-12-04T13:38:44.0041737Z https://github.com/cli/cli/releases/tag/v2.105.0
+2026-12-04T13:38:44.0230390Z ##[group]Run set -uo pipefail
+2026-12-04T13:38:44.0230891Z [36;1mset -uo pipefail[0m
+2026-12-04T13:38:44.0231348Z [36;1mgh_bin=$RUNNER_TEMP/gh_${GH_VERSION}_linux_amd64/bin/gh[0m
+2026-12-04T13:38:44.0231877Z [36;1mcheck=infra/terraform/work/verify-attestation.sh[0m
+2026-12-04T13:38:44.0232326Z [36;1mfailures=0[0m
+2026-12-04T13:38:44.0232776Z [36;1mrun_case() { # <name> <expected code> <digest> <source ref> <signer workflow>[0m
+2026-12-04T13:38:44.0233272Z [36;1m  local home rc=0[0m
+2026-12-04T13:38:44.0233623Z [36;1m  home=$(mktemp -d)[0m
+2026-12-04T13:38:44.0234096Z [36;1m  # `|| rc=$?`: the step shell runs with -e, and a non-zero code is an expected result here.[0m
+2026-12-04T13:38:44.0234718Z [36;1m  env -i PATH="$PATH" HOME="$home" GH="$gh_bin" GH_NO_UPDATE_NOTIFIER=1 GH_PROMPT_DISABLED=1 \[0m
+2026-12-04T13:38:44.0235322Z [36;1m    SOURCE_REPOSITORY="$OWNER_REPO" SOURCE_REF="$4" SIGNER_WORKFLOW="$5" \[0m
+2026-12-04T13:38:44.0235841Z [36;1m    bash "$check" "$IMAGE" "$3" || rc=$?[0m
+2026-12-04T13:38:44.0236336Z [36;1m  if [[ $rc == "$2" ]]; then result=PASS; else result=FAIL; failures=$((failures + 1)); fi[0m
+2026-12-04T13:38:44.0236841Z [36;1m  echo "$1: exit $rc, expected $2: $result"[0m
+2026-12-04T13:38:44.0237271Z [36;1m  echo "| $1 | $2 | $rc | $result |" >>"$GITHUB_STEP_SUMMARY"[0m
+2026-12-04T13:38:44.0237667Z [36;1m}[0m
+2026-12-04T13:38:44.0238022Z [36;1msigner=$OWNER_REPO/.github/workflows/attest.yml[0m
+2026-12-04T13:38:44.0238426Z [36;1m{[0m
+2026-12-04T13:38:44.0238822Z [36;1m  echo "### Attestation check (verify-attestation.sh, gh $GH_VERSION)"[0m
+2026-12-04T13:38:44.0239440Z [36;1m  echo "- image: \`$IMAGE@$DIGEST\`"[0m
+2026-12-04T13:38:44.0239806Z [36;1m  echo[0m
+2026-12-04T13:38:44.0240145Z [36;1m  echo "| Case | Expected | Exit | Result |"[0m
+2026-12-04T13:38:44.0240545Z [36;1m  echo "|---|---|---|---|"[0m
+2026-12-04T13:38:44.0240897Z [36;1m} >>"$GITHUB_STEP_SUMMARY"[0m
+2026-12-04T13:38:44.0241355Z [36;1mrun_case "attested image, expected signer and ref" 0 "$DIGEST" "$REF" "$signer"[0m
+2026-12-04T13:38:44.0241994Z [36;1mrun_case "signer is not attest.yml" 11 "$DIGEST" "$REF" "$OWNER_REPO/.github/workflows/devsecops-ci.yml"[0m
+2026-12-04T13:38:44.0242635Z [36;1mrun_case "another source ref" 11 "$DIGEST" "refs/heads/not-$GITHUB_REF_NAME" "$signer"[0m
+2026-12-04T13:38:44.0308227Z [36;1mrun_case "image without attestation" 10 "$UNATTESTED_DIGEST" "$REF" "$signer"[0m
+2026-12-04T13:38:44.0309079Z [36;1mif ((failures)); then[0m
+2026-12-04T13:38:44.0309894Z [36;1m  echo "::error::$failures attestation case(s) did not give the expected result"[0m
+2026-12-04T13:38:44.0310373Z [36;1m  exit 1[0m
+2026-12-04T13:38:44.0310791Z [36;1mfi[0m
+2026-12-04T13:38:44.0351397Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:38:44.0351754Z env:
+2026-12-04T13:38:44.0352055Z   UV_VERSION: 0.13.6
+2026-12-04T13:38:44.0352491Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:38:44.0353180Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:38:44.0353761Z   SEMGREP_RULESET: p/default
+2026-12-04T13:38:44.0354292Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:38:44.0355019Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:38:44.0355787Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:38:44.0356538Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:38:44.0357307Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:38:44.0357810Z   GH_VERSION: 2.105.0
+2026-12-04T13:38:44.0358400Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:38:44.0359025Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:38:44.0359931Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:38:44.0360625Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:38:44.0361279Z   UNATTESTED_DIGEST: sha256:4b68b453d0f4c572014b171daa2561ea47aac3aa77e6ac9739337996028ae50a
+2026-12-04T13:38:44.0361812Z   IMAGE: ghcr.io/nikodemheitzman/praca-magisterska-devsecops
+2026-12-04T13:38:44.0362309Z   DIGEST: sha256:3b511c3c553dbf893653b7647008d5dfd64d786f76217e48b3e584ef9c031325
+2026-12-04T13:38:44.0362795Z   OWNER_REPO: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:38:44.0363171Z   REF: refs/heads/main
+2026-12-04T13:38:44.0363472Z ##[endgroup]
+2026-12-04T13:38:48.7180684Z verify: provenance of ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:3b511c3c553dbf893653b7647008d5dfd64d786f76217e48b3e584ef9c031325 verified (signer NikodemHeitzman/praca-magisterska-devsecops/.github/workflows/attest.yml, ref refs/heads/main)
+2026-12-04T13:38:48.7192082Z attested image, expected signer and ref: exit 0, expected 0: PASS
+2026-12-04T13:38:52.8852284Z 
+2026-12-04T13:38:52.8852831Z Error: verifying with issuer "sigstore.dev"
+2026-12-04T13:38:52.8884016Z verify: provenance attestation of ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:3b511c3c553dbf893653b7647008d5dfd64d786f76217e48b3e584ef9c031325 REJECTED by gh
+2026-12-04T13:38:52.8896953Z signer is not attest.yml: exit 11, expected 11: PASS
+2026-12-04T13:38:56.9002253Z 
+2026-12-04T13:38:56.9002912Z Error: expected SourceRepositoryRef to be refs/heads/not-main, got refs/heads/main
+2026-12-04T13:38:56.9034331Z verify: provenance attestation of ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:3b511c3c553dbf893653b7647008d5dfd64d786f76217e48b3e584ef9c031325 REJECTED by gh
+2026-12-04T13:38:56.9047975Z another source ref: exit 11, expected 11: PASS
+2026-12-04T13:38:57.2464400Z verify: no provenance attestation for ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:4b68b453d0f4c572014b171daa2561ea47aac3aa77e6ac9739337996028ae50a
+2026-12-04T13:38:57.2475306Z image without attestation: exit 10, expected 10: PASS
+2026-12-04T13:38:57.2585478Z Post job cleanup.
+2026-12-04T13:38:57.3286224Z [command]/usr/bin/git version
+2026-12-04T13:38:57.3312543Z git version 2.56.1
+2026-12-04T13:38:57.3342983Z Temporarily overriding HOME='/home/runner/work/_temp/1166dfff-774a-4760-9a9e-be4f7b06bd33' before making global git config changes
+2026-12-04T13:38:57.3344018Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:38:57.3347158Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:38:57.3376107Z Removing SSH command configuration
+2026-12-04T13:38:57.3381948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:38:57.3412948Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:38:57.3652921Z Removing HTTP extra header
+2026-12-04T13:38:57.3654406Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:38:57.3711719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:38:57.3938544Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:38:57.3951681Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:38:57.4023488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:38:57.4386409Z Cleaning up orphan processes

@@ -1,0 +1,452 @@
+﻿2026-11-20T13:50:54.9306154Z Current runner version: '2.338.2'
+2026-11-20T13:50:54.9324581Z ##[group]Runner Image Provisioner
+2026-11-20T13:50:54.9325294Z Hosted Compute Agent
+2026-11-20T13:50:54.9325717Z Version: 20261111.635
+2026-11-20T13:50:54.9326166Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-20T13:50:54.9326710Z Build Date: 2026-11-11T01:49:01Z
+2026-11-20T13:50:54.9327450Z Worker ID: {dfa90d98-4531-4123-a72e-ea69363523c2}
+2026-11-20T13:50:54.9328058Z Region: us-west-2
+2026-11-20T13:50:54.9328458Z Cloud: AWS
+2026-11-20T13:50:54.9328838Z ##[endgroup]
+2026-11-20T13:50:54.9329972Z ##[group]Operating System
+2026-11-20T13:50:54.9330412Z Ubuntu
+2026-11-20T13:50:54.9330789Z 24.04.5
+2026-11-20T13:50:54.9331168Z LTS
+2026-11-20T13:50:54.9331525Z ##[endgroup]
+2026-11-20T13:50:54.9332063Z ##[group]Runner Image
+2026-11-20T13:50:54.9332529Z Image: ubuntu-24.04
+2026-11-20T13:50:54.9332932Z Version: 20261116.133.1
+2026-11-20T13:50:54.9333871Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261116.133/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-20T13:50:54.9334938Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261116.133
+2026-11-20T13:50:54.9335652Z ##[endgroup]
+2026-11-20T13:50:54.9336504Z ##[group]GITHUB_TOKEN Permissions
+2026-11-20T13:50:54.9338563Z Contents: read
+2026-11-20T13:50:54.9338957Z Metadata: read
+2026-11-20T13:50:54.9339386Z Packages: write
+2026-11-20T13:50:54.9339802Z ##[endgroup]
+2026-11-20T13:50:54.9341317Z Secret source: Actions
+2026-11-20T13:50:54.9341976Z Cache mode: write
+2026-11-20T13:50:54.9342521Z Prepare workflow directory
+2026-11-20T13:50:54.9607628Z Prepare all required actions
+2026-11-20T13:50:54.9643770Z Getting action download info
+2026-11-20T13:50:55.3267419Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-20T13:50:57.6526238Z Complete job name: build
+2026-11-20T13:50:57.7151760Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-20T13:50:57.7152819Z with:
+2026-11-20T13:50:57.7153260Z   persist-credentials: false
+2026-11-20T13:50:57.7153864Z   repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:50:57.7157155Z   token: ***
+2026-11-20T13:50:57.7157846Z   ssh-strict: true
+2026-11-20T13:50:57.7158319Z   ssh-user: git
+2026-11-20T13:50:57.7158743Z   clean: true
+2026-11-20T13:50:57.7159220Z   sparse-checkout-cone-mode: true
+2026-11-20T13:50:57.7159732Z   fetch-depth: 1
+2026-11-20T13:50:57.7160162Z   fetch-tags: false
+2026-11-20T13:50:57.7160575Z   show-progress: true
+2026-11-20T13:50:57.7161033Z   lfs: false
+2026-11-20T13:50:57.7161440Z   submodules: false
+2026-11-20T13:50:57.7161893Z   set-safe-directory: true
+2026-11-20T13:50:57.7162400Z   allow-unsafe-pr-checkout: false
+2026-11-20T13:50:57.7163082Z env:
+2026-11-20T13:50:57.7163501Z   UV_VERSION: 0.13.6
+2026-11-20T13:50:57.7164223Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:50:57.7164973Z ##[endgroup]
+2026-11-20T13:51:00.1561415Z Syncing repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:51:00.1562770Z ##[group]Getting Git version info
+2026-11-20T13:51:00.1563268Z Working directory is '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-11-20T13:51:00.1564019Z [command]/usr/bin/git version
+2026-11-20T13:51:00.4029985Z git version 2.56.1
+2026-11-20T13:51:00.4045175Z ##[endgroup]
+2026-11-20T13:51:00.4053306Z Temporarily overriding HOME='/home/runner/work/_temp/2d0f74e2-03c0-4e18-91ac-a4018eb03407' before making global git config changes
+2026-11-20T13:51:00.4054361Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-20T13:51:00.4058196Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:51:00.4485187Z Deleting the contents of '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-11-20T13:51:00.4487876Z ##[group]Determining repository object format
+2026-11-20T13:51:00.4489777Z ##[endgroup]
+2026-11-20T13:51:00.4490300Z ##[group]Initializing the repository
+2026-11-20T13:51:00.4493790Z [command]/usr/bin/git init /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:51:00.5067298Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-20T13:51:00.5068102Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-20T13:51:00.5068626Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-20T13:51:00.5069160Z hint: call:
+2026-11-20T13:51:00.5069708Z hint:
+2026-11-20T13:51:00.5070064Z hint: 	git config --global init.defaultBranch <name>
+2026-11-20T13:51:00.5070420Z hint:
+2026-11-20T13:51:00.5070797Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-20T13:51:00.5071297Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-20T13:51:00.5071714Z hint:
+2026-11-20T13:51:00.5072091Z hint: 	git branch -m <name>
+2026-11-20T13:51:00.5072522Z hint:
+2026-11-20T13:51:00.5073013Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-20T13:51:00.5075487Z Initialized empty Git repository in /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/
+2026-11-20T13:51:00.5084982Z [command]/usr/bin/git remote add origin https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:51:00.5146941Z ##[endgroup]
+2026-11-20T13:51:00.5147757Z ##[group]Disabling automatic garbage collection
+2026-11-20T13:51:00.5149763Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-20T13:51:00.5174849Z ##[endgroup]
+2026-11-20T13:51:00.5175624Z ##[group]Setting up auth
+2026-11-20T13:51:00.5176021Z Removing SSH command configuration
+2026-11-20T13:51:00.5180083Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:51:00.5206635Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:51:00.9152871Z Removing HTTP extra header
+2026-11-20T13:51:00.9157558Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:51:00.9183465Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:51:00.9330174Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:51:00.9334690Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:51:00.9359239Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:51:00.9508320Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-20T13:51:00.9538997Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path /home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:00.9561477Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:00.9583155Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:00.9604721Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:00.9624489Z ##[endgroup]
+2026-11-20T13:51:00.9624891Z ##[group]Fetching the repository
+2026-11-20T13:51:00.9629252Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b5769b028156e8cb2dc405089fef38b42df8348b:refs/remotes/origin/main
+2026-11-20T13:51:01.5490842Z From https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-11-20T13:51:01.5491696Z  * [new ref]         b5769b028156e8cb2dc405089fef38b42df8348b -> origin/main
+2026-11-20T13:51:01.5499477Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-20T13:51:01.5540957Z   origin/main
+2026-11-20T13:51:01.5546541Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-20T13:51:01.5566908Z b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:51:01.5568914Z ##[endgroup]
+2026-11-20T13:51:01.5569412Z ##[group]Determining the checkout info
+2026-11-20T13:51:01.5570041Z ##[endgroup]
+2026-11-20T13:51:01.5573363Z [command]/usr/bin/git sparse-checkout disable
+2026-11-20T13:51:01.5641886Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-20T13:51:01.5664170Z ##[group]Checking out the ref
+2026-11-20T13:51:01.5667719Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-20T13:51:01.5824741Z Switched to a new branch 'main'
+2026-11-20T13:51:01.5834011Z branch 'main' set up to track 'origin/main'.
+2026-11-20T13:51:01.5837097Z ##[endgroup]
+2026-11-20T13:51:01.5871494Z [command]/usr/bin/git log -1 --format=%H
+2026-11-20T13:51:01.5890481Z b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:51:01.5897151Z ##[group]Removing auth
+2026-11-20T13:51:01.5897790Z Removing SSH command configuration
+2026-11-20T13:51:01.5899820Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:51:01.5923727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:51:01.6073939Z Removing HTTP extra header
+2026-11-20T13:51:01.6076272Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:51:01.6098641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:51:01.6244065Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:51:01.6246768Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:51:01.6270646Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-11-20T13:51:01.6271560Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-11-20T13:51:01.6272229Z includeif.gitdir:/github/workspace/.git.path
+2026-11-20T13:51:01.6272563Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-20T13:51:01.6276032Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-11-20T13:51:01.6296297Z /home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:01.6302663Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-617faa28\-126b\-400a\-a63f\-9f56ce8fad69\.config
+2026-11-20T13:51:01.6328008Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-11-20T13:51:01.6345549Z /home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:01.6352277Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-617faa28\-126b\-400a\-a63f\-9f56ce8fad69\.config
+2026-11-20T13:51:01.6377826Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-20T13:51:01.6395042Z /github/runner_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:01.6400281Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-617faa28\-126b\-400a\-a63f\-9f56ce8fad69\.config
+2026-11-20T13:51:01.6423345Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-20T13:51:01.6440595Z /github/runner_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config
+2026-11-20T13:51:01.6447651Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-617faa28\-126b\-400a\-a63f\-9f56ce8fad69\.config
+2026-11-20T13:51:01.6469879Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:51:01.6614855Z Removing credentials config '/home/runner/work/_temp/git-credentials-617faa28-126b-400a-a63f-9f56ce8fad69.config'
+2026-11-20T13:51:01.6621728Z ##[endgroup]
+2026-11-20T13:51:01.6778450Z ##[group]Run set -euo pipefail
+2026-11-20T13:51:01.6778877Z [36;1mset -euo pipefail[0m
+2026-11-20T13:51:01.6779198Z [36;1mimage=ghcr.io/${GITHUB_REPOSITORY,,}[0m
+2026-11-20T13:51:01.6779494Z [36;1mtag=${GITHUB_REF_NAME//\//-}[0m
+2026-11-20T13:51:01.6779772Z [36;1mdocker build \[0m
+2026-11-20T13:51:01.6780176Z [36;1m  --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \[0m
+2026-11-20T13:51:01.6780653Z [36;1m  --label "org.opencontainers.image.revision=$GITHUB_SHA" \[0m
+2026-11-20T13:51:01.6781065Z [36;1m  --tag "$image:$tag-sha-$GITHUB_SHA" --tag "$image:$tag" app/[0m
+2026-11-20T13:51:01.6781392Z [36;1m{[0m
+2026-11-20T13:51:01.6781617Z [36;1m  echo "IMAGE=$image"[0m
+2026-11-20T13:51:01.6781872Z [36;1m  echo "BRANCH_TAG=$tag"[0m
+2026-11-20T13:51:01.6782159Z [36;1m  echo "SHA_TAG=$tag-sha-$GITHUB_SHA"[0m
+2026-11-20T13:51:01.6782455Z [36;1m} >>"$GITHUB_ENV"[0m
+2026-11-20T13:51:01.9211923Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:51:01.9212474Z env:
+2026-11-20T13:51:01.9212760Z   UV_VERSION: 0.13.6
+2026-11-20T13:51:01.9213163Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:51:01.9213538Z ##[endgroup]
+2026-11-20T13:51:08.9133104Z #0 building with "default" instance using docker driver
+2026-11-20T13:51:08.9133421Z 
+2026-11-20T13:51:08.9133594Z #1 [internal] load build definition from Dockerfile
+2026-11-20T13:51:08.9134042Z #1 transferring dockerfile: 2.82kB done
+2026-11-20T13:51:08.9134346Z #1 DONE 0.0s
+2026-11-20T13:51:08.9134484Z 
+2026-11-20T13:51:08.9134917Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0
+2026-11-20T13:51:09.1060605Z #2 ...
+2026-11-20T13:51:09.1060823Z 
+2026-11-20T13:51:09.1061224Z #3 [auth] library/python:pull token for registry-1.docker.io
+2026-11-20T13:51:09.1061607Z #3 DONE 0.0s
+2026-11-20T13:51:09.2552523Z 
+2026-11-20T13:51:09.2553340Z #4 [internal] load metadata for docker.io/library/python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+2026-11-20T13:51:09.4980357Z #4 ...
+2026-11-20T13:51:09.4980572Z 
+2026-11-20T13:51:09.4980956Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0
+2026-11-20T13:51:09.4981577Z #2 DONE 0.7s
+2026-11-20T13:51:09.6665042Z 
+2026-11-20T13:51:09.6666203Z #4 [internal] load metadata for docker.io/library/python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+2026-11-20T13:51:09.6666736Z #4 DONE 0.8s
+2026-11-20T13:51:09.6667149Z 
+2026-11-20T13:51:09.6667375Z #5 [internal] load .dockerignore
+2026-11-20T13:51:09.6667686Z #5 transferring context: 290B done
+2026-11-20T13:51:09.6667993Z #5 DONE 0.0s
+2026-11-20T13:51:09.6668097Z 
+2026-11-20T13:51:09.6668215Z #6 [internal] load build context
+2026-11-20T13:51:09.6668481Z #6 transferring context: 267.89kB done
+2026-11-20T13:51:09.6668740Z #6 DONE 0.0s
+2026-11-20T13:51:09.6668841Z 
+2026-11-20T13:51:09.6669159Z #7 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0
+2026-11-20T13:51:09.6669832Z #7 resolve ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 done
+2026-11-20T13:51:09.6670639Z #7 sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 2.19kB / 2.19kB done
+2026-11-20T13:51:09.6671272Z #7 sha256:8b7774a14bb3abde914fda03efcb83f1f7e9163124e5c13e7fb4cc825293f5fa 669B / 669B done
+2026-11-20T13:51:09.6671815Z #7 sha256:58e006e07103590f3d49fc64244e0c81c68877537b83160be11e02b40ae8ecec 1.29kB / 1.29kB done
+2026-11-20T13:51:09.6672533Z #7 sha256:65f8c8b0f6f03e53646584e7bbafc47f58b188e31a9932a0b32ee4ee9928f555 0B / 19.21MB 0.1s
+2026-11-20T13:51:09.6673110Z #7 sha256:e3b3ce09610df9e33a3e90c84989e0440a483bfe967864661138014697502694 0B / 96B 0.1s
+2026-11-20T13:51:09.8061789Z #7 sha256:65f8c8b0f6f03e53646584e7bbafc47f58b188e31a9932a0b32ee4ee9928f555 9.44MB / 19.21MB 0.2s
+2026-11-20T13:51:09.8062434Z #7 sha256:e3b3ce09610df9e33a3e90c84989e0440a483bfe967864661138014697502694 96B / 96B 0.2s done
+2026-11-20T13:51:09.9077326Z #7 sha256:65f8c8b0f6f03e53646584e7bbafc47f58b188e31a9932a0b32ee4ee9928f555 19.21MB / 19.21MB 0.3s done
+2026-11-20T13:51:09.9078118Z #7 extracting sha256:65f8c8b0f6f03e53646584e7bbafc47f58b188e31a9932a0b32ee4ee9928f555
+2026-11-20T13:51:10.1125237Z #7 extracting sha256:65f8c8b0f6f03e53646584e7bbafc47f58b188e31a9932a0b32ee4ee9928f555 0.2s done
+2026-11-20T13:51:10.2243886Z #7 extracting sha256:e3b3ce09610df9e33a3e90c84989e0440a483bfe967864661138014697502694 done
+2026-11-20T13:51:10.2245770Z #7 DONE 0.6s
+2026-11-20T13:51:10.2245958Z 
+2026-11-20T13:51:10.2246346Z #8 [base 1/1] FROM docker.io/library/python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+2026-11-20T13:51:10.2247509Z #8 resolve docker.io/library/python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f done
+2026-11-20T13:51:10.2248287Z #8 sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f 10.37kB / 10.37kB done
+2026-11-20T13:51:10.2249008Z #8 sha256:ac25e5afbfdb4a94ff99cc24b0345719210133144481480bcba6085efa36a341 1.75kB / 1.75kB done
+2026-11-20T13:51:10.2249773Z #8 sha256:d8f0d5177291a2af21536287c48e3d17fea2d6bff80436c9bd206dd505b29e52 5.09kB / 5.09kB done
+2026-11-20T13:51:10.2250508Z #8 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB 0.2s done
+2026-11-20T13:51:10.2251233Z #8 sha256:d6d089a6c0a2543e3dd748a4ffcbfe409ab93f2049d42640588be3a3f67acffe 1.29MB / 1.29MB 0.3s done
+2026-11-20T13:51:10.2252002Z #8 sha256:0e665593ff40197b851364fab0389fc6f5fa35bc74814ddfad07f96f417fc574 12.41MB / 12.41MB 0.4s done
+2026-11-20T13:51:10.2252747Z #8 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.4s
+2026-11-20T13:51:10.2253472Z #8 sha256:ce3c2a9291f81f0f8349de8621c9878a424552bfc64d0e4f20a4ac6006489fe1 249B / 249B 0.4s done
+2026-11-20T13:51:10.4673636Z #8 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.6s done
+2026-11-20T13:51:10.4674788Z #8 extracting sha256:d6d089a6c0a2543e3dd748a4ffcbfe409ab93f2049d42640588be3a3f67acffe 0.0s done
+2026-11-20T13:51:10.5813013Z #8 extracting sha256:0e665593ff40197b851364fab0389fc6f5fa35bc74814ddfad07f96f417fc574 0.1s
+2026-11-20T13:51:10.8491318Z #8 extracting sha256:0e665593ff40197b851364fab0389fc6f5fa35bc74814ddfad07f96f417fc574 0.3s done
+2026-11-20T13:51:10.8492093Z #8 extracting sha256:ce3c2a9291f81f0f8349de8621c9878a424552bfc64d0e4f20a4ac6006489fe1 done
+2026-11-20T13:51:10.8492707Z #8 DONE 1.2s
+2026-11-20T13:51:10.8492851Z 
+2026-11-20T13:51:10.8493012Z #9 [build 1/4] COPY --from=uv /uv /usr/local/bin/uv
+2026-11-20T13:51:10.8493377Z #9 DONE 0.1s
+2026-11-20T13:51:10.8493506Z 
+2026-11-20T13:51:10.8494092Z #10 [runtime 1/6] RUN python -m pip uninstall --yes --no-input pip     && groupadd --system --gid 10001 app     && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+2026-11-20T13:51:11.0105213Z #10 ...
+2026-11-20T13:51:11.0105503Z 
+2026-11-20T13:51:11.0105672Z #11 [build 2/4] WORKDIR /app
+2026-11-20T13:51:11.0106215Z #11 DONE 0.0s
+2026-11-20T13:51:11.0106380Z 
+2026-11-20T13:51:11.0106569Z #12 [build 3/4] COPY pyproject.toml uv.lock ./
+2026-11-20T13:51:11.0106972Z #12 DONE 0.0s
+2026-11-20T13:51:11.1298951Z 
+2026-11-20T13:51:11.1299954Z #13 [build 4/4] RUN uv sync --frozen --no-dev --no-cache
+2026-11-20T13:51:11.3552442Z #13 0.270 Using CPython 3.14.10 interpreter at: /usr/local/bin/python3
+2026-11-20T13:51:11.3553257Z #13 0.270 Creating virtual environment at: /opt/venv
+2026-11-20T13:51:11.3553870Z #13 0.345 Downloading botocore (15.4MiB)
+2026-11-20T13:51:11.3555386Z #13 0.345 Downloading sqlalchemy (4.4MiB)
+2026-11-20T13:51:11.3555947Z #13 0.345 Downloading psycopg-binary (5.0MiB)
+2026-11-20T13:51:11.3557412Z #13 0.345 Downloading pydantic-core (2.1MiB)
+2026-11-20T13:51:11.4396277Z #13 0.579  Downloaded pydantic-core
+2026-11-20T13:51:11.6192081Z #13 0.630  Downloaded sqlalchemy
+2026-11-20T13:51:11.6194174Z #13 0.636  Downloaded psycopg-binary
+2026-11-20T13:51:11.6207820Z #13 0.759  Downloaded botocore
+2026-11-20T13:51:11.7700236Z #13 0.760 Prepared 38 packages in 488ms
+2026-11-20T13:51:11.8518008Z #13 0.992 Installed 38 packages in 232ms
+2026-11-20T13:51:12.5321545Z #13 ...
+2026-11-20T13:51:12.5322047Z 
+2026-11-20T13:51:12.5323135Z #10 [runtime 1/6] RUN python -m pip uninstall --yes --no-input pip     && groupadd --system --gid 10001 app     && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+2026-11-20T13:51:12.5324213Z #10 1.257 Found existing installation: pip 26.2.2
+2026-11-20T13:51:12.5324714Z #10 1.285 Uninstalling pip-26.2.2:
+2026-11-20T13:51:12.5325271Z #10 1.361   Successfully uninstalled pip-26.2.2
+2026-11-20T13:51:12.5327110Z #10 1.370 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-11-20T13:51:12.5332970Z #10 1.491 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+2026-11-20T13:51:12.5333828Z #10 DONE 1.8s
+2026-11-20T13:51:12.7055526Z 
+2026-11-20T13:51:12.7056519Z #14 [runtime 2/6] WORKDIR /app
+2026-11-20T13:51:12.7057439Z #14 DONE 0.0s
+2026-11-20T13:51:12.7057758Z 
+2026-11-20T13:51:12.7058094Z #13 [build 4/4] RUN uv sync --frozen --no-dev --no-cache
+2026-11-20T13:51:13.1099199Z #13 2.250 Bytecode compiled 1293 files in 1.25s
+2026-11-20T13:51:13.1100007Z #13 2.250  + alembic==1.20.1
+2026-11-20T13:51:13.3409101Z #13 2.250  + annotated-doc==0.0.5
+2026-11-20T13:51:13.3409704Z #13 2.250  + annotated-types==0.8.0
+2026-11-20T13:51:13.3410991Z #13 2.250  + anyio==4.15.1
+2026-11-20T13:51:13.3411368Z #13 2.250  + argon2-cffi==25.1.0
+2026-11-20T13:51:13.3411941Z #13 2.250  + argon2-cffi-bindings==26.1.0
+2026-11-20T13:51:13.3412293Z #13 2.250  + boto3==1.43.122
+2026-11-20T13:51:13.3412649Z #13 2.250  + botocore==1.43.122
+2026-11-20T13:51:13.3412958Z #13 2.250  + cffi==2.1.1
+2026-11-20T13:51:13.3413239Z #13 2.250  + click==8.5.0
+2026-11-20T13:51:13.3413500Z #13 2.250  + dnspython==2.9.1
+2026-11-20T13:51:13.3413755Z #13 2.250  + email-validator==2.3.0
+2026-11-20T13:51:13.3414068Z #13 2.250  + fastapi==0.162.0
+2026-11-20T13:51:13.3414306Z #13 2.250  + h11==0.16.0
+2026-11-20T13:51:13.3414514Z #13 2.251  + idna==3.20
+2026-11-20T13:51:13.3414761Z #13 2.251  + jinja2==3.1.6
+2026-11-20T13:51:13.3415260Z #13 2.251  + jmespath==1.1.0
+2026-11-20T13:51:13.3415518Z #13 2.251  + mako==1.4.3
+2026-11-20T13:51:13.3415763Z #13 2.251  + markupsafe==3.0.4
+2026-11-20T13:51:13.3416017Z #13 2.251  + opentelemetry-api==1.45.2
+2026-11-20T13:51:13.3416288Z #13 2.251  + psycopg==3.3.6
+2026-11-20T13:51:13.3416527Z #13 2.251  + psycopg-binary==3.3.6
+2026-11-20T13:51:13.3416817Z #13 2.251  + pycparser==3.12
+2026-11-20T13:51:13.3417066Z #13 2.251  + pydantic==2.14.2
+2026-11-20T13:51:13.3417499Z #13 2.251  + pydantic-core==2.50.2
+2026-11-20T13:51:13.3417801Z #13 2.251  + pydantic-settings==2.16.2
+2026-11-20T13:51:13.3418058Z #13 2.251  + pyjwt==2.15.1
+2026-11-20T13:51:13.3418303Z #13 2.251  + python-dateutil==2.9.0.post0
+2026-11-20T13:51:13.3418593Z #13 2.251  + python-dotenv==1.2.4
+2026-11-20T13:51:13.3418850Z #13 2.251  + python-multipart==0.0.32
+2026-11-20T13:51:13.3419106Z #13 2.251  + s3transfer==0.19.3
+2026-11-20T13:51:13.3419381Z #13 2.251  + six==1.17.0
+2026-11-20T13:51:13.3419610Z #13 2.251  + sqlalchemy==2.1.6
+2026-11-20T13:51:13.3419869Z #13 2.251  + starlette==1.10.0
+2026-11-20T13:51:13.3420114Z #13 2.251  + typing-extensions==4.16.0
+2026-11-20T13:51:13.3420374Z #13 2.251  + typing-inspection==0.4.4
+2026-11-20T13:51:13.3420638Z #13 2.251  + urllib3==2.8.0
+2026-11-20T13:51:13.3420886Z #13 2.251  + uvicorn==0.54.0
+2026-11-20T13:51:13.3421120Z #13 DONE 2.3s
+2026-11-20T13:51:13.4291710Z 
+2026-11-20T13:51:13.4292722Z #15 [runtime 3/6] COPY --from=build /opt/venv /opt/venv
+2026-11-20T13:51:13.7117125Z #15 DONE 0.3s
+2026-11-20T13:51:13.8793759Z 
+2026-11-20T13:51:13.8794936Z #16 [runtime 4/6] COPY alembic.ini ./
+2026-11-20T13:51:13.8795416Z #16 DONE 0.0s
+2026-11-20T13:51:13.8795590Z 
+2026-11-20T13:51:13.8795765Z #17 [runtime 5/6] COPY migrations ./migrations
+2026-11-20T13:51:13.8796187Z #17 DONE 0.0s
+2026-11-20T13:51:13.8796436Z 
+2026-11-20T13:51:13.8796575Z #18 [runtime 6/6] COPY ticketing ./ticketing
+2026-11-20T13:51:13.8796935Z #18 DONE 0.0s
+2026-11-20T13:51:13.8797117Z 
+2026-11-20T13:51:13.8797381Z #19 exporting to image
+2026-11-20T13:51:13.8797759Z #19 exporting layers
+2026-11-20T13:51:14.1490268Z #19 exporting layers 0.4s done
+2026-11-20T13:51:14.1620438Z #19 writing image sha256:6588897bae02d6e291eba14dd481981264dcca5a3eb6fec7eb72ab5e4cb292d5 done
+2026-11-20T13:51:14.1621299Z #19 naming to ghcr.io/nikodemheitzman/praca-magisterska-devsecops:main-sha-b5769b028156e8cb2dc405089fef38b42df8348b done
+2026-11-20T13:51:14.1622032Z #19 naming to ghcr.io/nikodemheitzman/praca-magisterska-devsecops:main done
+2026-11-20T13:51:14.1622485Z #19 DONE 0.4s
+2026-11-20T13:51:14.1710139Z ##[group]Run echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+2026-11-20T13:51:14.1710683Z [36;1mecho "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin[0m
+2026-11-20T13:51:14.1736454Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:51:14.1736737Z env:
+2026-11-20T13:51:14.1736955Z   UV_VERSION: 0.13.6
+2026-11-20T13:51:14.1737478Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:51:14.1737937Z   IMAGE: ghcr.io/nikodemheitzman/praca-magisterska-devsecops
+2026-11-20T13:51:14.1738274Z   BRANCH_TAG: main
+2026-11-20T13:51:14.1738574Z   SHA_TAG: main-sha-b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:51:14.1740679Z   GH_TOKEN: ***
+2026-11-20T13:51:14.1740928Z ##[endgroup]
+2026-11-20T13:51:14.6012671Z 
+2026-11-20T13:51:14.6013438Z WARNING! Your credentials are stored unencrypted in '/home/runner/.docker/config.json'.
+2026-11-20T13:51:14.6014579Z Configure a credential helper to remove this warning. See
+2026-11-20T13:51:14.6014953Z https://docs.docker.com/go/credential-store/
+2026-11-20T13:51:14.6015157Z 
+2026-11-20T13:51:14.6015267Z Login Succeeded
+2026-11-20T13:51:14.6052646Z ##[group]Run set -euo pipefail
+2026-11-20T13:51:14.6052986Z [36;1mset -euo pipefail[0m
+2026-11-20T13:51:14.6053239Z [36;1mdocker push "$IMAGE:$SHA_TAG"[0m
+2026-11-20T13:51:14.6053541Z [36;1mdocker push "$IMAGE:$BRANCH_TAG"[0m
+2026-11-20T13:51:14.6053929Z [36;1mdigest=$(docker image inspect --format '{{ index .RepoDigests 0 }}' "$IMAGE:$SHA_TAG")[0m
+2026-11-20T13:51:14.6054437Z [36;1mdigest=${digest#*@}[0m
+2026-11-20T13:51:14.6054807Z [36;1m[[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::no digest after push: $digest"; exit 1; }[0m
+2026-11-20T13:51:14.6055240Z [36;1mecho "image=$IMAGE" >>"$GITHUB_OUTPUT"[0m
+2026-11-20T13:51:14.6055607Z [36;1mecho "digest=$digest" >>"$GITHUB_OUTPUT"[0m
+2026-11-20T13:51:14.6055875Z [36;1m{[0m
+2026-11-20T13:51:14.6056103Z [36;1m  echo "### Published image"[0m
+2026-11-20T13:51:14.6056368Z [36;1m  echo "- \`$IMAGE:$SHA_TAG\`"[0m
+2026-11-20T13:51:14.6056642Z [36;1m  echo "- \`$IMAGE:$BRANCH_TAG\`"[0m
+2026-11-20T13:51:14.6057009Z [36;1m  echo "- digest \`$digest\`"[0m
+2026-11-20T13:51:14.6057467Z [36;1m} >>"$GITHUB_STEP_SUMMARY"[0m
+2026-11-20T13:51:14.6081454Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:51:14.6081773Z env:
+2026-11-20T13:51:14.6081992Z   UV_VERSION: 0.13.6
+2026-11-20T13:51:14.6082327Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:51:14.6082792Z   IMAGE: ghcr.io/nikodemheitzman/praca-magisterska-devsecops
+2026-11-20T13:51:14.6083106Z   BRANCH_TAG: main
+2026-11-20T13:51:14.6083439Z   SHA_TAG: main-sha-b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:51:14.6083734Z ##[endgroup]
+2026-11-20T13:51:14.6265576Z The push refers to repository [ghcr.io/nikodemheitzman/praca-magisterska-devsecops]
+2026-11-20T13:51:14.7408885Z 08d2b424543e: Preparing
+2026-11-20T13:51:14.7409371Z 282bf0b78bbe: Preparing
+2026-11-20T13:51:14.7409619Z 4411d0785142: Preparing
+2026-11-20T13:51:14.7409858Z 0171a8ff46cb: Preparing
+2026-11-20T13:51:14.7410152Z 13e8c885e184: Preparing
+2026-11-20T13:51:14.7410413Z acab0b94d091: Preparing
+2026-11-20T13:51:14.7410796Z cf0d544b5f33: Preparing
+2026-11-20T13:51:14.7411118Z 8cfd26f2a283: Preparing
+2026-11-20T13:51:14.7411419Z 8fc845bed180: Preparing
+2026-11-20T13:51:14.7411719Z dd57f90311a2: Preparing
+2026-11-20T13:51:14.7411944Z acab0b94d091: Waiting
+2026-11-20T13:51:14.7412178Z cf0d544b5f33: Waiting
+2026-11-20T13:51:14.7412450Z 8cfd26f2a283: Waiting
+2026-11-20T13:51:14.7412665Z 8fc845bed180: Waiting
+2026-11-20T13:51:14.7417486Z dd57f90311a2: Waiting
+2026-11-20T13:51:16.7236151Z 08d2b424543e: Pushed
+2026-11-20T13:51:16.7379704Z 13e8c885e184: Pushed
+2026-11-20T13:51:16.7431630Z 282bf0b78bbe: Pushed
+2026-11-20T13:51:16.7636786Z 4411d0785142: Pushed
+2026-11-20T13:51:16.8973487Z 8cfd26f2a283: Layer already exists
+2026-11-20T13:51:16.9029711Z cf0d544b5f33: Layer already exists
+2026-11-20T13:51:16.9292629Z 8fc845bed180: Layer already exists
+2026-11-20T13:51:18.5479841Z acab0b94d091: Pushed
+2026-11-20T13:51:20.5129675Z 0171a8ff46cb: Pushed
+2026-11-20T13:51:21.2794408Z dd57f90311a2: Pushed
+2026-11-20T13:51:24.3114722Z main-sha-b5769b028156e8cb2dc405089fef38b42df8348b: digest: sha256:f8f01817b1f3e8e70c54c8aaf6a4e2b9f75181c02b57cdae186b28728a4122fb size: 2410
+2026-11-20T13:51:24.3241483Z The push refers to repository [ghcr.io/nikodemheitzman/praca-magisterska-devsecops]
+2026-11-20T13:51:24.4363989Z 08d2b424543e: Preparing
+2026-11-20T13:51:24.4364435Z 282bf0b78bbe: Preparing
+2026-11-20T13:51:24.4364706Z 4411d0785142: Preparing
+2026-11-20T13:51:24.4365203Z 0171a8ff46cb: Preparing
+2026-11-20T13:51:24.4365470Z 13e8c885e184: Preparing
+2026-11-20T13:51:24.4365801Z acab0b94d091: Preparing
+2026-11-20T13:51:24.4366072Z cf0d544b5f33: Preparing
+2026-11-20T13:51:24.4366312Z 8cfd26f2a283: Preparing
+2026-11-20T13:51:24.4367318Z 8fc845bed180: Preparing
+2026-11-20T13:51:24.4367595Z dd57f90311a2: Preparing
+2026-11-20T13:51:24.4367901Z acab0b94d091: Waiting
+2026-11-20T13:51:24.4368182Z cf0d544b5f33: Waiting
+2026-11-20T13:51:24.4368444Z 8cfd26f2a283: Waiting
+2026-11-20T13:51:24.4369222Z 8fc845bed180: Waiting
+2026-11-20T13:51:24.4369453Z dd57f90311a2: Waiting
+2026-11-20T13:51:24.7641414Z 282bf0b78bbe: Layer already exists
+2026-11-20T13:51:24.7646549Z 13e8c885e184: Layer already exists
+2026-11-20T13:51:24.7691717Z 4411d0785142: Layer already exists
+2026-11-20T13:51:24.7791944Z 08d2b424543e: Layer already exists
+2026-11-20T13:51:24.7833056Z 0171a8ff46cb: Layer already exists
+2026-11-20T13:51:24.9272585Z 8cfd26f2a283: Layer already exists
+2026-11-20T13:51:24.9308861Z dd57f90311a2: Layer already exists
+2026-11-20T13:51:24.9313626Z acab0b94d091: Layer already exists
+2026-11-20T13:51:24.9339041Z 8fc845bed180: Layer already exists
+2026-11-20T13:51:24.9501806Z cf0d544b5f33: Layer already exists
+2026-11-20T13:51:25.9299027Z main: digest: sha256:f8f01817b1f3e8e70c54c8aaf6a4e2b9f75181c02b57cdae186b28728a4122fb size: 2410
+2026-11-20T13:51:25.9514891Z ##[group]Run docker logout ghcr.io
+2026-11-20T13:51:25.9515260Z [36;1mdocker logout ghcr.io[0m
+2026-11-20T13:51:25.9542154Z shell: /usr/bin/bash -e {0}
+2026-11-20T13:51:25.9542493Z env:
+2026-11-20T13:51:25.9542707Z   UV_VERSION: 0.13.6
+2026-11-20T13:51:25.9543059Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-11-20T13:51:25.9543520Z   IMAGE: ghcr.io/nikodemheitzman/praca-magisterska-devsecops
+2026-11-20T13:51:25.9543864Z   BRANCH_TAG: main
+2026-11-20T13:51:25.9544177Z   SHA_TAG: main-sha-b5769b028156e8cb2dc405089fef38b42df8348b
+2026-11-20T13:51:25.9544614Z ##[endgroup]
+2026-11-20T13:51:25.9669044Z Removing login credentials for ghcr.io
+2026-11-20T13:51:25.9764370Z Post job cleanup.
+2026-11-20T13:51:26.0439860Z [command]/usr/bin/git version
+2026-11-20T13:51:26.0468576Z git version 2.56.1
+2026-11-20T13:51:26.0490703Z Temporarily overriding HOME='/home/runner/work/_temp/d6e4a34c-d7cf-4a05-8e4a-b1aa31c06ad3' before making global git config changes
+2026-11-20T13:51:26.0491792Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-20T13:51:26.0495862Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-11-20T13:51:26.0516314Z Removing SSH command configuration
+2026-11-20T13:51:26.0520853Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-20T13:51:26.0543965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-20T13:51:26.0698687Z Removing HTTP extra header
+2026-11-20T13:51:26.0702313Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-20T13:51:26.0727999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-20T13:51:26.0884176Z Removing includeIf entries pointing to credentials config files
+2026-11-20T13:51:26.0889710Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-20T13:51:26.0914796Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-20T13:51:26.1186119Z Evaluate and set job outputs
+2026-11-20T13:51:26.1192710Z Set output 'image'
+2026-11-20T13:51:26.1194427Z Set output 'digest'
+2026-11-20T13:51:26.1195070Z Cleaning up orphan processes

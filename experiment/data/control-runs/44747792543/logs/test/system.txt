@@ -1,0 +1,8 @@
+2026-11-20T13:50:05.2750000Z Evaluating test.if
+2026-11-20T13:50:05.2750000Z Evaluating: success()
+2026-11-20T13:50:05.2750000Z Result: true
+2026-11-20T13:50:05.4590000Z Job is about to start running on the hosted runner: GitHub Actions 1000000214
+2026-11-20T13:50:05.4600000Z Job is waiting for a hosted runner to come online.
+2026-11-20T13:50:05.4550000Z Requested labels: ubuntu-24.04
+2026-11-20T13:50:05.4550000Z Job defined at: NikodemHeitzman/praca-magisterska-devsecops/.github/workflows/baseline-ci.yml@refs/heads/main
+2026-11-20T13:50:05.4550000Z Waiting for a runner to pick up this job...

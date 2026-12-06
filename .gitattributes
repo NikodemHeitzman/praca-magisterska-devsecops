@@ -4,3 +4,8 @@
 *.jpg binary
 *.pdf binary
 *.docx binary
+# Archived runs (ADR-0059): stored byte for byte, so the SHA-256 sums in archive.json stay valid.
+experiment/data/**/artifacts/** -text
+experiment/data/**/logs/** -text
+experiment/data/**/run.json -text
+experiment/data/**/archive.json -text

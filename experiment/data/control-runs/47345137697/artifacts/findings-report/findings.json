@@ -1,0 +1,7005 @@
+{
+ "schema": "findings/1",
+ "generated_at": "2026-12-04T13:38:33+00:00",
+ "run": {
+  "id": "47345137697",
+  "sha": "4b7fce25e020abac7e35ccb0ba98da3570f4a04d",
+  "event": "push",
+  "ref": "refs/heads/main",
+  "attempt": "1"
+ },
+ "exceptions": {
+  "file": ".github/gate-exceptions.yaml",
+  "sha256": "f52048cbbf6a92a71bd3559253c48f8288245d92e8e70b2535321d4d29f236f9",
+  "date": "2026-12-04",
+  "active": 61,
+  "expired": 0
+ },
+ "metadata": {
+  "trivy_db": {
+   "UpdatedAt": "2026-11-25T07:11:44.18325427Z",
+   "Repository": "ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1"
+  },
+  "semgrep_ruleset": {
+   "ruleset": "p/default",
+   "rule_count": 1074,
+   "sha256_canonical": "2989307587dddfed3601cf2a67c8ea20a98b5feb0ee72cb642f2795f88db8a52"
+  }
+ },
+ "tools": {
+  "gitleaks": {
+   "gate": "secrets",
+   "report": "secrets-reports/gitleaks.json",
+   "status": "ok",
+   "duplicates": 0,
+   "findings": 0,
+   "blocking": 0,
+   "excepted": 0,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "semgrep": {
+   "gate": "sast",
+   "report": "sast-reports/semgrep.json",
+   "status": "ok",
+   "version": "1.185.0",
+   "partial_errors": 1,
+   "duplicates": 0,
+   "findings": 2,
+   "blocking": 0,
+   "excepted": 2,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "bandit": {
+   "gate": "sast",
+   "report": "sast-reports/bandit.json",
+   "status": "ok",
+   "partial_errors": 0,
+   "duplicates": 0,
+   "findings": 1,
+   "blocking": 0,
+   "excepted": 1,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "pip-audit": {
+   "gate": "sca",
+   "report": "sca-reports/pip-audit.json",
+   "status": "ok",
+   "raw_entries": 0,
+   "duplicates": 0,
+   "findings": 0,
+   "blocking": 0,
+   "excepted": 0,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "checkov": {
+   "gate": "iac",
+   "report": "iac-reports/checkov.json",
+   "status": "ok",
+   "version": "3.4.5",
+   "duplicates": 6,
+   "findings": 25,
+   "blocking": 0,
+   "excepted": 25,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "trivy-config": {
+   "gate": "iac",
+   "report": "iac-reports/trivy-config.json",
+   "status": "ok",
+   "duplicates": 3,
+   "findings": 14,
+   "blocking": 0,
+   "excepted": 14,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "hadolint": {
+   "gate": "iac",
+   "report": "iac-reports/hadolint.json",
+   "status": "ok",
+   "duplicates": 0,
+   "findings": 0,
+   "blocking": 0,
+   "excepted": 0,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "trivy-image": {
+   "gate": "build",
+   "report": "image-scan-reports/trivy-image.json",
+   "status": "ok",
+   "version": "0.76.2",
+   "duplicates": 0,
+   "findings": 254,
+   "blocking": 0,
+   "excepted": 29,
+   "below_threshold": 225,
+   "expired_exceptions": 0
+  },
+  "zap": {
+   "gate": "dast",
+   "report": "dast-reports/zap.json",
+   "status": "ok",
+   "version": "2.17.0",
+   "duplicates": 1,
+   "findings": 7,
+   "blocking": 0,
+   "excepted": 4,
+   "below_threshold": 3,
+   "expired_exceptions": 0
+  },
+  "zizmor": {
+   "gate": "workflow-lint",
+   "report": "workflow-lint-reports/zizmor.json",
+   "status": "ok",
+   "duplicates": 0,
+   "findings": 0,
+   "blocking": 0,
+   "excepted": 0,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  },
+  "actionlint": {
+   "gate": "workflow-lint",
+   "report": "workflow-lint-reports/actionlint.json",
+   "status": "ok",
+   "duplicates": 0,
+   "findings": 0,
+   "blocking": 0,
+   "excepted": 0,
+   "below_threshold": 0,
+   "expired_exceptions": 0
+  }
+ },
+ "findings": [
+  {
+   "tool": "semgrep",
+   "gate": "sast",
+   "rule": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+   "path": "app/pyproject.toml",
+   "line": 21,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": "HIGH",
+   "cwe": [
+    "CWE-829"
+   ],
+   "gate_key": [
+    "semgrep",
+    "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+    "app/pyproject.toml"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "semgrep",
+   "gate": "sast",
+   "rule": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+   "path": "app/ticketing/templates/login.html",
+   "line": 6,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "WARNING",
+   "confidence": "MEDIUM",
+   "cwe": [
+    "CWE-352"
+   ],
+   "gate_key": [
+    "semgrep",
+    "python.django.security.django-no-csrf-token.django-no-csrf-token",
+    "app/ticketing/templates/login.html"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "bandit",
+   "gate": "sast",
+   "rule": "B108",
+   "path": "app/ticketing/config.py",
+   "line": 24,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": "MEDIUM",
+   "cwe": [
+    "CWE-377"
+   ],
+   "gate_key": [
+    "bandit",
+    "B108",
+    "app/ticketing/config.py"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_35",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 158,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_35",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_252",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 158,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_252",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_338",
+   "path": "infra/terraform/shared/cloudwatch.tf",
+   "line": 44,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_338",
+    "infra/terraform/shared/cloudwatch.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_158",
+   "path": "infra/terraform/shared/cloudwatch.tf",
+   "line": 44,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_158",
+    "infra/terraform/shared/cloudwatch.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_26",
+   "path": "infra/terraform/shared/cloudwatch.tf",
+   "line": 96,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_26",
+    "infra/terraform/shared/cloudwatch.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_297",
+   "path": "infra/terraform/work/cleanup.tf",
+   "line": 85,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_297",
+    "infra/terraform/work/cleanup.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_338",
+   "path": "infra/terraform/work/cloudwatch.tf",
+   "line": 20,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_338",
+    "infra/terraform/work/cloudwatch.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_158",
+   "path": "infra/terraform/work/cloudwatch.tf",
+   "line": 20,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_158",
+    "infra/terraform/work/cloudwatch.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_126",
+   "path": "infra/terraform/work/ec2.tf",
+   "line": 38,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_126",
+    "infra/terraform/work/ec2.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_88",
+   "path": "infra/terraform/work/ec2.tf",
+   "line": 38,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_88",
+    "infra/terraform/work/ec2.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_260",
+   "path": "infra/terraform/work/security.tf",
+   "line": 12,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_260",
+    "infra/terraform/work/security.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_144",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 16,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_144",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_144",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 2,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_144",
+    "infra/terraform/shared/state.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_144",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_144",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV2_AWS_62",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 16,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV2_AWS_62",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV2_AWS_62",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 2,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV2_AWS_62",
+    "infra/terraform/shared/state.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV2_AWS_62",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV2_AWS_62",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV2_AWS_61",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV2_AWS_61",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_145",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 16,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_145",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_145",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 2,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_145",
+    "infra/terraform/shared/state.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_145",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_145",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_18",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 16,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_18",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_18",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 2,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_18",
+    "infra/terraform/shared/state.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_18",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_18",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "checkov",
+   "gate": "iac",
+   "rule": "CKV_AWS_21",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "unknown",
+   "severity_native": null,
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "checkov",
+    "CKV_AWS_21",
+    "infra/terraform/work/storage.tf"
+   ],
+   "result": "failed",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0015",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 158,
+   "package": null,
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0015",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0089",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 16,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0089",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0132",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 52,
+   "package": null,
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0132",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0163",
+   "path": "infra/terraform/shared/cloudtrail.tf",
+   "line": 17,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0163",
+    "infra/terraform/shared/cloudtrail.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0017",
+   "path": "infra/terraform/shared/cloudwatch.tf",
+   "line": 44,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0017",
+    "infra/terraform/shared/cloudwatch.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0095",
+   "path": "infra/terraform/shared/cloudwatch.tf",
+   "line": 96,
+   "package": null,
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0095",
+    "infra/terraform/shared/cloudwatch.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0089",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 2,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0089",
+    "infra/terraform/shared/state.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0132",
+   "path": "infra/terraform/shared/state.tf",
+   "line": 37,
+   "package": null,
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0132",
+    "infra/terraform/shared/state.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0017",
+   "path": "infra/terraform/work/cloudwatch.tf",
+   "line": 20,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0017",
+    "infra/terraform/work/cloudwatch.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0104",
+   "path": "infra/terraform/work/security.tf",
+   "line": 30,
+   "package": null,
+   "severity": "critical",
+   "severity_native": "CRITICAL",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0104",
+    "infra/terraform/work/security.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0104",
+   "path": "infra/terraform/work/security.tf",
+   "line": 39,
+   "package": null,
+   "severity": "critical",
+   "severity_native": "CRITICAL",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0104",
+    "infra/terraform/work/security.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0089",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0089",
+    "infra/terraform/work/storage.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0090",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 3,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0090",
+    "infra/terraform/work/storage.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-config",
+   "gate": "iac",
+   "rule": "AWS-0132",
+   "path": "infra/terraform/work/storage.tf",
+   "line": 27,
+   "package": null,
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-config",
+    "AWS-0132",
+    "infra/terraform/work/storage.tf"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2011-3374",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "apt==3.0.4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-347"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2011-3374",
+    "debian/apt"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0841856-B18BAF",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bash==5.2.37-2+b10",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0841856-B18BAF",
+    "debian/bash"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "bsdutils==1:2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2017-18018",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "coreutils==9.7-3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-362"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2017-18018",
+    "debian/coreutils"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-5278",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "coreutils==9.7-3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-5278",
+    "debian/coreutils"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-56391",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "coreutils==9.7-3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-56391",
+    "debian/coreutils"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-56392",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "coreutils==9.7-3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-122"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-56392",
+    "debian/coreutils"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-102473",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "dash==0.5.12-12",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-1333"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-102473",
+    "debian/dash"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-102474",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "dash==0.5.12-12",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-102474",
+    "debian/dash"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-53910",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "diffutils==1:3.10-4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-53910",
+    "debian/diffutils"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-91094",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "dpkg==1.22.22",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-22"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-91094",
+    "debian/dpkg"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-102010",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-825"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-102010",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114690",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114691",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115455",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115455",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-125709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-125709",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95619",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95619",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115456",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "gcc-14-base==14.2.0-19",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115456",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54369",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libacl1==2.3.2-2+b1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54369",
+    "debian/acl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54370",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libacl1==2.3.2-2+b1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54370",
+    "debian/acl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2011-3374",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libapt-pkg7.0==3.0.4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-347"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2011-3374",
+    "debian/apt"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54371",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libattr1==1:2.5.2-3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54371",
+    "debian/attr"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libblkid1==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-42250",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libbz2-1.0==1.0.8-6",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-42250",
+    "debian/bzip2"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115819",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-193"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115819",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121757",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121757",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-18374",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-18374",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-19499",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-122"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-19499",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-19542",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-19542",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-5435",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-5435",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6238",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6238",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6368",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-908"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6368",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6791",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6791",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-77117",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-77117",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-80489",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-80489",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84243",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-22"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84243",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-8674",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-617"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-8674",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-86805",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-86805",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-89092",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-789"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-89092",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95818",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95818",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2010-4756",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-399"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2010-4756",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2018-20796",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2018-20796",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010022",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010022",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010023",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010023",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010024",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-200"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010024",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010025",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-330"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010025",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-9192",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-9192",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-100290",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-415"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-100290",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-126765",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-415"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-126765",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-97399",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-97399",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121758",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121758",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124024",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc-bin==2.41-12+deb13u4",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124024",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115819",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-193"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115819",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121757",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121757",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-18374",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-18374",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-19499",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-122"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-19499",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-19542",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-19542",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-5435",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-5435",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6238",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6238",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6368",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-908"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6368",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-6791",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-6791",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-77117",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-77117",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-80489",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-80489",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84243",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-22"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84243",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-8674",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-617"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-8674",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-86805",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-86805",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-89092",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-789"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-89092",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95818",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95818",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2010-4756",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-399"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2010-4756",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2018-20796",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2018-20796",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010022",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010022",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010023",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010023",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010024",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-200"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010024",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-1010025",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-330"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-1010025",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2019-9192",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2019-9192",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-100290",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-415"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-100290",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-126765",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-415"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-126765",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-97399",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-97399",
+    "debian/glibc"
+   ],
+   "fixed_version": "2.41-12+deb13u5",
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121758",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121758",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124024",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libc6==2.41-12+deb13u4",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124024",
+    "debian/glibc"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-102010",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-825"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-102010",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114690",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114691",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115455",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115455",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-125709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-125709",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95619",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95619",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115456",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libgcc-s1==14.2.0-19",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115456",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "liblastlog2-2==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libmount1==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-69720",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libncursesw6==6.5+20250216-2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-121",
+    "CWE-120"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-69720",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-6141",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libncursesw6==6.5+20250216-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119",
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-6141",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54411",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libpam-modules==1.7.0-5",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-208"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54411",
+    "debian/pam"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54411",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libpam-modules-bin==1.7.0-5",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-208"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54411",
+    "debian/pam"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54411",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libpam-runtime==1.7.0-5",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-208"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54411",
+    "debian/pam"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-54411",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libpam0g==1.7.0-5",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-208"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-54411",
+    "debian/pam"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-402D17",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-402D17",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-414660",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-414660",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-43231F",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-43231F",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-AE2C66",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-AE2C66",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-ED49F3",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-ED49F3",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-F88C7E",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-F88C7E",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0000000-FCA4C0",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libseccomp2==2.6.0-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0000000-FCA4C0",
+    "debian/libseccomp"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsmartcols1==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119373",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119373",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119374",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119374",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119379",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119379",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119371",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119371",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119372",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119372",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119375",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-908"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119375",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119376",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119376",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119378",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119378",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119591",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-674"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119591",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-50812",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-476"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-50812",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-50813",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-126"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-50813",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2021-45346",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-401"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2021-45346",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-70873",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-244"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-70873",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-119377",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsqlite3-0==3.46.1-7+deb13u2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-863"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-119377",
+    "debian/sqlite3"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107494",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107494",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-401"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124709",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107496",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107496",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121482",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-407",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121482",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-35190",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-35190",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84786",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-476"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84786",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-770",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95690",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95691",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95692",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95692",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107493",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107493",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121481",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121481",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88822",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-457"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88822",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88823",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-325"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88823",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84785",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libssl3t64==3.5.7-1~deb13u3",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84785",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-102010",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-825"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-102010",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114690",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-114691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-114691",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115455",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115455",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-125709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-125709",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95619",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95619",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-115456",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libstdc++6==14.2.0-19",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-115456",
+    "debian/gcc-14"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-16742",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-269",
+    "CWE-347"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-16742",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-15059",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-22",
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-15059",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2013-4392",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2013-4392",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31437",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31437",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31438",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31438",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31439",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libsystemd0==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31439",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-69720",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libtinfo6==6.5+20250216-2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-121",
+    "CWE-120"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-69720",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-6141",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libtinfo6==6.5+20250216-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119",
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-6141",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-16742",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-269",
+    "CWE-347"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-16742",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-15059",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-22",
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-15059",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2013-4392",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2013-4392",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31437",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31437",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31438",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31438",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2023-31439",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libudev1==257.13-1~deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-354"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2023-31439",
+    "debian/systemd"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libuuid1==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124851",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "libzstd1==1.5.7+dfsg-1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124851",
+    "debian/libzstd"
+   ],
+   "fixed_version": "1.5.7+dfsg-1+deb13u1",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login==1:4.16.0-2+really2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2007-5686",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login.defs==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-264"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2007-5686",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2024-56433",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login.defs==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-1188"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2024-56433",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0628843-DBAD28",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login.defs==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0628843-DBAD28",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-135901",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "login.defs==1:4.17.4-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-135901",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "mount==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-69720",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "ncurses-base==6.5+20250216-2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-121",
+    "CWE-120"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-69720",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-6141",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "ncurses-base==6.5+20250216-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119",
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-6141",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-69720",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "ncurses-bin==6.5+20250216-2",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-121",
+    "CWE-120"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-69720",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2025-6141",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "ncurses-bin==6.5+20250216-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-119",
+    "CWE-121"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2025-6141",
+    "debian/ncurses"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107494",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107494",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-401"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124709",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107496",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107496",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121482",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-407",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121482",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-35190",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-35190",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84786",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-476"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84786",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-770",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95690",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95691",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95692",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95692",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107493",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107493",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121481",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121481",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88822",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-457"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88822",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88823",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-325"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88823",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84785",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl==3.5.7-1~deb13u3",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84785",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107494",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107494",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-124709",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-401"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-124709",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107496",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107496",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121482",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-407",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121482",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-35190",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-35190",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84786",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-476"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84786",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95690",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-770",
+    "CWE-400"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95690",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95691",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95691",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-95692",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-95692",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-107493",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-416"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-107493",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-121481",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-190"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-121481",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88822",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-457"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88822",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-88823",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-325"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-88823",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-84785",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "openssl-provider-legacy==3.5.7-1~deb13u3",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [
+    "CWE-770"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-84785",
+    "debian/openssl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2007-5686",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "passwd==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-264"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2007-5686",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2024-56433",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "passwd==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-1188"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2024-56433",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0628843-DBAD28",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "passwd==1:4.17.4-2",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0628843-DBAD28",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-135901",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "passwd==1:4.17.4-2",
+   "severity": "unknown",
+   "severity_native": "UNKNOWN",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-135901",
+    "debian/shadow"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-9538",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "perl-base==5.40.1-6+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-789"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-9538",
+    "debian/perl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-15534",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "perl-base==5.40.1-6+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-125",
+    "CWE-190",
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-15534",
+    "debian/perl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-82560",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "perl-base==5.40.1-6+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-835"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-82560",
+    "debian/perl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2011-4116",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "perl-base==5.40.1-6+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2011-4116",
+    "debian/perl"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0517018-A83CE6",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "sysvinit-utils==3.14-4",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0517018-A83CE6",
+    "debian/sysvinit"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-18477",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "tar==1.35+dfsg-3.1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-18477",
+    "debian/tar"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-18508",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "tar==1.35+dfsg-3.1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-18508",
+    "debian/tar"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-5704",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "tar==1.35+dfsg-3.1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-434"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-5704",
+    "debian/tar"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2005-2541",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "tar==1.35+dfsg-3.1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2005-2541",
+    "debian/tar"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "TEMP-0290435-0B57B5",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "tar==1.35+dfsg-3.1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [],
+   "gate_key": [
+    "trivy-image",
+    "TEMP-0290435-0B57B5",
+    "debian/tar"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-76642",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-390"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-76642",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78408",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-775"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78408",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78409",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-59"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78409",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-78410",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-367"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-78410",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-3184",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-289"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-3184",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2022-0563",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "util-linux==2.41.5-0+deb13u1",
+   "severity": "low",
+   "severity_native": "LOW",
+   "confidence": null,
+   "cwe": [
+    "CWE-209"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2022-0563",
+    "debian/util-linux"
+   ],
+   "fixed_version": null,
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-85091",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "zlib1g==1:1.3.dfsg+really1.3.1-1+b1",
+   "severity": "high",
+   "severity_native": "HIGH",
+   "confidence": null,
+   "cwe": [
+    "CWE-787"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-85091",
+    "debian/zlib"
+   ],
+   "fixed_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "trivy-image",
+   "gate": "build",
+   "rule": "CVE-2026-27171",
+   "path": "/image.tar (debian 13.7)",
+   "line": null,
+   "package": "zlib1g==1:1.3.dfsg+really1.3.1-1+b1",
+   "severity": "medium",
+   "severity_native": "MEDIUM",
+   "confidence": null,
+   "cwe": [
+    "CWE-1284"
+   ],
+   "gate_key": [
+    "trivy-image",
+    "CVE-2026-27171",
+    "debian/zlib"
+   ],
+   "fixed_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10202",
+   "path": "/login",
+   "line": null,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "Medium",
+   "confidence": "Low",
+   "cwe": [
+    "CWE-352"
+   ],
+   "gate_key": [
+    "zap",
+    "10202",
+    "/login"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10055-13",
+   "path": "/docs",
+   "line": null,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "Medium",
+   "confidence": "High",
+   "cwe": [
+    "CWE-693"
+   ],
+   "gate_key": [
+    "zap",
+    "10055-13",
+    "/docs"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10055-5",
+   "path": "/docs",
+   "line": null,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "Medium",
+   "confidence": "High",
+   "cwe": [
+    "CWE-693"
+   ],
+   "gate_key": [
+    "zap",
+    "10055-5",
+    "/docs"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "90003",
+   "path": "/docs",
+   "line": null,
+   "package": null,
+   "severity": "medium",
+   "severity_native": "Medium",
+   "confidence": "High",
+   "cwe": [
+    "CWE-345"
+   ],
+   "gate_key": [
+    "zap",
+    "90003",
+    "/docs"
+   ],
+   "exception": {
+    "owner": "author",
+    "expires": "2027-05-31",
+    "state": "active"
+   },
+   "status": "excepted"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10017",
+   "path": "/docs",
+   "line": null,
+   "package": null,
+   "severity": "low",
+   "severity_native": "Low",
+   "confidence": "Medium",
+   "cwe": [
+    "CWE-829"
+   ],
+   "gate_key": [
+    "zap",
+    "10017",
+    "/docs"
+   ],
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10111",
+   "path": "/api/auth/login",
+   "line": null,
+   "package": null,
+   "severity": "info",
+   "severity_native": "Informational",
+   "confidence": "High",
+   "cwe": [],
+   "gate_key": [
+    "zap",
+    "10111",
+    "/api/auth/login"
+   ],
+   "exception": null,
+   "status": "below_threshold"
+  },
+  {
+   "tool": "zap",
+   "gate": "dast",
+   "rule": "10109",
+   "path": "/docs",
+   "line": null,
+   "package": null,
+   "severity": "info",
+   "severity_native": "Informational",
+   "confidence": "Medium",
+   "cwe": [],
+   "gate_key": [
+    "zap",
+    "10109",
+    "/docs"
+   ],
+   "exception": null,
+   "status": "below_threshold"
+  }
+ ]
+}

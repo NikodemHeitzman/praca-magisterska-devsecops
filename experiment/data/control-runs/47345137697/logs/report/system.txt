@@ -1,0 +1,9 @@
+2026-12-04T13:38:18.0430000Z Job is waiting for a hosted runner to come online.
+2026-12-04T13:38:18.0380000Z Evaluating report.if
+2026-12-04T13:38:18.0380000Z Evaluating: !cancelled()
+2026-12-04T13:38:18.0380000Z Expanded: !false
+2026-12-04T13:38:18.0380000Z Result: true
+2026-12-04T13:38:18.0380000Z Requested labels: ubuntu-24.04
+2026-12-04T13:38:18.0380000Z Job defined at: NikodemHeitzman/praca-magisterska-devsecops/.github/workflows/devsecops-ci.yml@refs/heads/main
+2026-12-04T13:38:18.0380000Z Waiting for a runner to pick up this job...
+2026-12-04T13:38:18.0450000Z Job is about to start running on the hosted runner: GitHub Actions 1000001165

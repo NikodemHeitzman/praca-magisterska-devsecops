@@ -1,0 +1,566 @@
+﻿2026-12-04T13:34:46.6736856Z Current runner version: '2.338.2'
+2026-12-04T13:34:46.6755298Z ##[group]Runner Image Provisioner
+2026-12-04T13:34:46.6756022Z Hosted Compute Agent
+2026-12-04T13:34:46.6756453Z Version: 20261111.635
+2026-12-04T13:34:46.6756875Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T13:34:46.6757415Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T13:34:46.6757912Z Worker ID: {994ec047-1dd2-45c2-811c-d1ed2949e08f}
+2026-12-04T13:34:46.6758420Z Region: us-west-2
+2026-12-04T13:34:46.6758816Z Cloud: AWS
+2026-12-04T13:34:46.6759207Z ##[endgroup]
+2026-12-04T13:34:46.6760092Z ##[group]Operating System
+2026-12-04T13:34:46.6760509Z Ubuntu
+2026-12-04T13:34:46.6760876Z 24.04.5
+2026-12-04T13:34:46.6761244Z LTS
+2026-12-04T13:34:46.6761608Z ##[endgroup]
+2026-12-04T13:34:46.6761996Z ##[group]Runner Image
+2026-12-04T13:34:46.6762435Z Image: ubuntu-24.04
+2026-12-04T13:34:46.6762818Z Version: 20261129.29.1
+2026-12-04T13:34:46.6763999Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T13:34:46.6765077Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T13:34:46.6765897Z ##[endgroup]
+2026-12-04T13:34:46.6766711Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T13:34:46.6768357Z Contents: read
+2026-12-04T13:34:46.6768771Z Metadata: read
+2026-12-04T13:34:46.6769169Z ##[endgroup]
+2026-12-04T13:34:46.6770963Z Secret source: Actions
+2026-12-04T13:34:46.6771659Z Cache mode: write
+2026-12-04T13:34:46.6772151Z Prepare workflow directory
+2026-12-04T13:34:46.7055935Z Prepare all required actions
+2026-12-04T13:34:46.7108478Z Getting action download info
+2026-12-04T13:34:47.0820130Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T13:34:48.9930362Z Download action repository 'astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2' (SHA:68559e99cc807c1eb7e9238fd43a15bba460eec2)
+2026-12-04T13:34:49.4620643Z Complete job name: test
+2026-12-04T13:34:49.5220423Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T13:34:49.5221093Z with:
+2026-12-04T13:34:49.5221386Z   persist-credentials: false
+2026-12-04T13:34:49.5221779Z   repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:49.5224349Z   token: ***
+2026-12-04T13:34:49.5224645Z   ssh-strict: true
+2026-12-04T13:34:49.5224959Z   ssh-user: git
+2026-12-04T13:34:49.5225235Z   clean: true
+2026-12-04T13:34:49.5225524Z   sparse-checkout-cone-mode: true
+2026-12-04T13:34:49.5225854Z   fetch-depth: 1
+2026-12-04T13:34:49.5226143Z   fetch-tags: false
+2026-12-04T13:34:49.5226407Z   show-progress: true
+2026-12-04T13:34:49.5226726Z   lfs: false
+2026-12-04T13:34:49.5226989Z   submodules: false
+2026-12-04T13:34:49.5227262Z   set-safe-directory: true
+2026-12-04T13:34:49.5227595Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:34:49.5228057Z env:
+2026-12-04T13:34:49.5228323Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:49.5228805Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:49.5229513Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:49.5230069Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:49.5230555Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:49.5231239Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:49.5231967Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:49.5232748Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:49.5233431Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:49.5234080Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:49.5234673Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:49.5235284Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:49.5235971Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:49.5236673Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:49.5237154Z ##[endgroup]
+2026-12-04T13:34:52.2554852Z Syncing repository: NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:52.2556276Z ##[group]Getting Git version info
+2026-12-04T13:34:52.2556778Z Working directory is '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:34:52.2557453Z [command]/usr/bin/git version
+2026-12-04T13:34:52.5183373Z git version 2.56.1
+2026-12-04T13:34:52.5198409Z ##[endgroup]
+2026-12-04T13:34:52.5205968Z Temporarily overriding HOME='/home/runner/work/_temp/58d574e0-5021-4b0d-839b-f27191a4adef' before making global git config changes
+2026-12-04T13:34:52.5206708Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:34:52.5211024Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:34:52.5618993Z Deleting the contents of '/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops'
+2026-12-04T13:34:52.5621120Z ##[group]Determining repository object format
+2026-12-04T13:34:52.5622301Z ##[endgroup]
+2026-12-04T13:34:52.5623179Z ##[group]Initializing the repository
+2026-12-04T13:34:52.5626238Z [command]/usr/bin/git init /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:34:52.6564790Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:34:52.6566022Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:34:52.6566842Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:34:52.6567231Z hint: call:
+2026-12-04T13:34:52.6567483Z hint:
+2026-12-04T13:34:52.6567822Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:34:52.6568241Z hint:
+2026-12-04T13:34:52.6568537Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:34:52.6569002Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:34:52.6569359Z hint:
+2026-12-04T13:34:52.6569652Z hint: 	git branch -m <name>
+2026-12-04T13:34:52.6569928Z hint:
+2026-12-04T13:34:52.6570240Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:34:52.6576441Z Initialized empty Git repository in /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/
+2026-12-04T13:34:52.6585611Z [command]/usr/bin/git remote add origin https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:52.6636105Z ##[endgroup]
+2026-12-04T13:34:52.6636858Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:34:52.6639165Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:34:52.6664189Z ##[endgroup]
+2026-12-04T13:34:52.6664778Z ##[group]Setting up auth
+2026-12-04T13:34:52.6665268Z Removing SSH command configuration
+2026-12-04T13:34:52.6668710Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:34:52.6696494Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:34:53.0995321Z Removing HTTP extra header
+2026-12-04T13:34:53.1002594Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:34:53.1029647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:34:53.1177887Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:34:53.1182924Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:34:53.1207668Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:34:53.1359528Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:34:53.1389284Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path /home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.1412297Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.1436024Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.1457840Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.1478274Z ##[endgroup]
+2026-12-04T13:34:53.1478665Z ##[group]Fetching the repository
+2026-12-04T13:34:53.1482616Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4b7fce25e020abac7e35ccb0ba98da3570f4a04d:refs/remotes/origin/main
+2026-12-04T13:34:53.7719909Z From https://github.com/NikodemHeitzman/praca-magisterska-devsecops
+2026-12-04T13:34:53.7720673Z  * [new ref]         4b7fce25e020abac7e35ccb0ba98da3570f4a04d -> origin/main
+2026-12-04T13:34:53.7728220Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T13:34:53.7784223Z   origin/main
+2026-12-04T13:34:53.7789223Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-04T13:34:53.7810010Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:34:53.7811448Z ##[endgroup]
+2026-12-04T13:34:53.7811963Z ##[group]Determining the checkout info
+2026-12-04T13:34:53.7816403Z ##[endgroup]
+2026-12-04T13:34:53.7816831Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:34:53.7870769Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:34:53.7892236Z ##[group]Checking out the ref
+2026-12-04T13:34:53.7896307Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:34:53.8117792Z Switched to a new branch 'main'
+2026-12-04T13:34:53.8127479Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:34:53.8131136Z ##[endgroup]
+2026-12-04T13:34:53.8164159Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:34:53.8184712Z 4b7fce25e020abac7e35ccb0ba98da3570f4a04d
+2026-12-04T13:34:53.8193020Z ##[group]Removing auth
+2026-12-04T13:34:53.8193302Z Removing SSH command configuration
+2026-12-04T13:34:53.8199778Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:34:53.8216825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:34:53.8369769Z Removing HTTP extra header
+2026-12-04T13:34:53.8372688Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:34:53.8396942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:34:53.8547056Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:34:53.8574861Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:34:53.8576904Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:34:53.8577892Z includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:34:53.8578574Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:34:53.8579022Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:34:53.8590528Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path
+2026-12-04T13:34:53.8606132Z /home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.8614628Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5e2abae3\-5cae\-4f90\-818b\-93c950e6bde6\.config
+2026-12-04T13:34:53.8639155Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path
+2026-12-04T13:34:53.8658450Z /home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.8680156Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5e2abae3\-5cae\-4f90\-818b\-93c950e6bde6\.config
+2026-12-04T13:34:53.8687828Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T13:34:53.8705240Z /github/runner_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.8710325Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5e2abae3\-5cae\-4f90\-818b\-93c950e6bde6\.config
+2026-12-04T13:34:53.8733830Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T13:34:53.8750668Z /github/runner_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config
+2026-12-04T13:34:53.8756308Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5e2abae3\-5cae\-4f90\-818b\-93c950e6bde6\.config
+2026-12-04T13:34:53.8780324Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:34:53.8924083Z Removing credentials config '/home/runner/work/_temp/git-credentials-5e2abae3-5cae-4f90-818b-93c950e6bde6.config'
+2026-12-04T13:34:53.8929301Z ##[endgroup]
+2026-12-04T13:34:53.9138806Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-12-04T13:34:53.9139166Z with:
+2026-12-04T13:34:53.9139398Z   version: 0.13.6
+2026-12-04T13:34:53.9139708Z   checksum: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:53.9140061Z   working-directory: app
+2026-12-04T13:34:53.9140296Z   enable-cache: false
+2026-12-04T13:34:53.9140551Z   activate-environment: false
+2026-12-04T13:34:53.9140786Z   no-project: false
+2026-12-04T13:34:53.9142724Z   github-token: ***
+2026-12-04T13:34:53.9143182Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-04T13:34:53.9143880Z   restore-cache: true
+2026-12-04T13:34:53.9144128Z   save-cache: auto
+2026-12-04T13:34:53.9144333Z   prune-cache: false
+2026-12-04T13:34:53.9144533Z   cache-python: false
+2026-12-04T13:34:53.9144786Z   ignore-nothing-to-cache: false
+2026-12-04T13:34:53.9145125Z   ignore-empty-workdir: false
+2026-12-04T13:34:53.9145503Z   download-from-astral-mirror: true
+2026-12-04T13:34:53.9145786Z   add-problem-matchers: true
+2026-12-04T13:34:53.9146022Z   quiet: false
+2026-12-04T13:34:53.9146262Z   resolution-strategy: highest
+2026-12-04T13:34:53.9146530Z env:
+2026-12-04T13:34:53.9146748Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:53.9147064Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:53.9147623Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:53.9148048Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:53.9148430Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:53.9148999Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:53.9149612Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:53.9150211Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:53.9150827Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:53.9151202Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:53.9151519Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:53.9151994Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:53.9152534Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:53.9153094Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:53.9153523Z ##[endgroup]
+2026-12-04T13:34:54.1505424Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-04T13:34:54.2771125Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.6/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-04T13:34:54.5692102Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/8943782b-143a-4ef1-823e-2a97b5881b05 -f /home/runner/work/_temp/523526a6-31cc-4aee-8518-c6d60c8ec9ce
+2026-12-04T13:34:54.8454196Z Added /home/runner/.local/bin to the path
+2026-12-04T13:34:54.8456807Z Added /opt/hostedtoolcache/uv/0.13.6/x86_64 to the path
+2026-12-04T13:34:54.8457355Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:34:54.8457927Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-04T13:34:54.8477846Z Successfully installed uv version 0.13.6
+2026-12-04T13:34:55.0281784Z ##[group]Run sh scripts/ci-env.sh
+2026-12-04T13:34:55.0282135Z [36;1msh scripts/ci-env.sh[0m
+2026-12-04T13:34:55.7317502Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:55.7317867Z env:
+2026-12-04T13:34:55.7318336Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:55.7318693Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:55.7319255Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:55.7319724Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:55.7320118Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:55.7320690Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:55.7321324Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:55.7322085Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:55.7322648Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:55.7323192Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:55.7323523Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:55.7324228Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:55.7325066Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:55.7325770Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:55.7326256Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:34:55.7326574Z ##[endgroup]
+2026-12-04T13:34:55.8011976Z app/.env created with random values
+2026-12-04T13:34:55.8045956Z ##[group]Run docker compose up -d --wait db
+2026-12-04T13:34:55.8046309Z [36;1mdocker compose up -d --wait db[0m
+2026-12-04T13:34:55.8075374Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:34:55.8075654Z env:
+2026-12-04T13:34:55.8075970Z   UV_VERSION: 0.13.6
+2026-12-04T13:34:55.8076357Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:34:55.8076964Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:34:55.8077426Z   SEMGREP_RULESET: p/default
+2026-12-04T13:34:55.8077840Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:34:55.8078477Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:34:55.8079212Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:34:55.8079852Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:34:55.8080463Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:34:55.8080938Z   GH_VERSION: 2.105.0
+2026-12-04T13:34:55.8081249Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:34:55.8081789Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:34:55.8082348Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:34:55.8082946Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:34:55.8083432Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:34:55.8084376Z ##[endgroup]
+2026-12-04T13:35:02.2881024Z  db Pulling 
+2026-12-04T13:35:03.1382631Z  7b229517ed22 Pulling fs layer 
+2026-12-04T13:35:03.1383282Z  9b7e1e6003c9 Pulling fs layer 
+2026-12-04T13:35:03.1383719Z  c636fe474156 Pulling fs layer 
+2026-12-04T13:35:03.1384074Z  8a06bdb27c21 Pulling fs layer 
+2026-12-04T13:35:03.1384404Z  242c5d565900 Pulling fs layer 
+2026-12-04T13:35:03.1384755Z  f0f97016fb12 Pulling fs layer 
+2026-12-04T13:35:03.1385058Z  ca102eb59e0e Pulling fs layer 
+2026-12-04T13:35:03.1385363Z  13930ab5cb14 Pulling fs layer 
+2026-12-04T13:35:03.1385676Z  04d6f1f64405 Pulling fs layer 
+2026-12-04T13:35:03.1385962Z  f0f97016fb12 Waiting 
+2026-12-04T13:35:03.1386221Z  13930ab5cb14 Waiting 
+2026-12-04T13:35:03.1386451Z  04d6f1f64405 Waiting 
+2026-12-04T13:35:03.1386730Z  ca102eb59e0e Waiting 
+2026-12-04T13:35:03.1386985Z  8a06bdb27c21 Waiting 
+2026-12-04T13:35:03.1387291Z  242c5d565900 Waiting 
+2026-12-04T13:35:03.3418282Z  7b229517ed22 Downloading [>                                                  ]  48.49kB/3.853MB
+2026-12-04T13:35:03.3467212Z  9b7e1e6003c9 Downloading [==================================================>]     969B/969B
+2026-12-04T13:35:03.3468048Z  9b7e1e6003c9 Verifying Checksum 
+2026-12-04T13:35:03.3468396Z  9b7e1e6003c9 Download complete 
+2026-12-04T13:35:03.3520096Z  c636fe474156 Downloading [>                                                  ]  15.74kB/900kB
+2026-12-04T13:35:03.3811921Z  c636fe474156 Downloading [==================================================>]    900kB/900kB
+2026-12-04T13:35:03.3812998Z  c636fe474156 Download complete 
+2026-12-04T13:35:03.3814310Z  7b229517ed22 Downloading [==================================================>]  3.853MB/3.853MB
+2026-12-04T13:35:03.3814940Z  7b229517ed22 Verifying Checksum 
+2026-12-04T13:35:03.3815428Z  7b229517ed22 Download complete 
+2026-12-04T13:35:03.4109780Z  7b229517ed22 Extracting [>                                                  ]  65.54kB/3.853MB
+2026-12-04T13:35:03.4671377Z  7b229517ed22 Extracting [==================================================>]  3.853MB/3.853MB
+2026-12-04T13:35:03.4673802Z  7b229517ed22 Extracting [==================================================>]  3.853MB/3.853MB
+2026-12-04T13:35:03.4785401Z  7b229517ed22 Pull complete 
+2026-12-04T13:35:03.5447171Z  9b7e1e6003c9 Extracting [==================================================>]     969B/969B
+2026-12-04T13:35:03.5449376Z  9b7e1e6003c9 Extracting [==================================================>]     969B/969B
+2026-12-04T13:35:03.5504272Z  9b7e1e6003c9 Pull complete 
+2026-12-04T13:35:03.5509034Z  c636fe474156 Extracting [=>                                                 ]  32.77kB/900kB
+2026-12-04T13:35:03.5531053Z  8a06bdb27c21 Downloading [==================================================>]     116B/116B
+2026-12-04T13:35:03.5532828Z  8a06bdb27c21 Verifying Checksum 
+2026-12-04T13:35:03.5533358Z  8a06bdb27c21 Download complete 
+2026-12-04T13:35:03.5613839Z  c636fe474156 Extracting [==================================================>]    900kB/900kB
+2026-12-04T13:35:03.5614936Z  c636fe474156 Extracting [==================================================>]    900kB/900kB
+2026-12-04T13:35:03.5648534Z  c636fe474156 Pull complete 
+2026-12-04T13:35:03.5653740Z  8a06bdb27c21 Extracting [==================================================>]     116B/116B
+2026-12-04T13:35:03.5656751Z  8a06bdb27c21 Extracting [==================================================>]     116B/116B
+2026-12-04T13:35:03.5697882Z  8a06bdb27c21 Pull complete 
+2026-12-04T13:35:03.5884268Z  f0f97016fb12 Downloading [=========>                                         ]  3.501kB/19.01kB
+2026-12-04T13:35:03.5885024Z  f0f97016fb12 Downloading [==================================================>]  19.01kB/19.01kB
+2026-12-04T13:35:03.5885550Z  f0f97016fb12 Verifying Checksum 
+2026-12-04T13:35:03.5885885Z  f0f97016fb12 Download complete 
+2026-12-04T13:35:03.6013095Z  242c5d565900 Downloading [>                                                  ]  529.8kB/115.3MB
+2026-12-04T13:35:03.7032177Z  242c5d565900 Downloading [===========>                                       ]  26.15MB/115.3MB
+2026-12-04T13:35:03.7496440Z  ca102eb59e0e Downloading [==================================================>]     129B/129B
+2026-12-04T13:35:03.7497225Z  ca102eb59e0e Verifying Checksum 
+2026-12-04T13:35:03.7497935Z  ca102eb59e0e Download complete 
+2026-12-04T13:35:03.8036963Z  242c5d565900 Downloading [=====================>                             ]  49.66MB/115.3MB
+2026-12-04T13:35:03.8136729Z  13930ab5cb14 Downloading [============================>                      ]  3.501kB/6.11kB
+2026-12-04T13:35:03.8137806Z  13930ab5cb14 Downloading [==================================================>]   6.11kB/6.11kB
+2026-12-04T13:35:03.8138267Z  13930ab5cb14 Verifying Checksum 
+2026-12-04T13:35:03.8139070Z  13930ab5cb14 Download complete 
+2026-12-04T13:35:03.9051076Z  242c5d565900 Downloading [=================================>                 ]  77.96MB/115.3MB
+2026-12-04T13:35:03.9467785Z  04d6f1f64405 Downloading [==================================================>]     184B/184B
+2026-12-04T13:35:03.9469067Z  04d6f1f64405 Verifying Checksum 
+2026-12-04T13:35:03.9469992Z  04d6f1f64405 Download complete 
+2026-12-04T13:35:04.0090162Z  242c5d565900 Downloading [===============================================>   ]  109.5MB/115.3MB
+2026-12-04T13:35:04.0287421Z  242c5d565900 Verifying Checksum 
+2026-12-04T13:35:04.0288053Z  242c5d565900 Download complete 
+2026-12-04T13:35:04.0359122Z  242c5d565900 Extracting [>                                                  ]  557.1kB/115.3MB
+2026-12-04T13:35:04.1390164Z  242c5d565900 Extracting [====>                                              ]   9.47MB/115.3MB
+2026-12-04T13:35:04.2431396Z  242c5d565900 Extracting [========>                                          ]  20.05MB/115.3MB
+2026-12-04T13:35:04.3432579Z  242c5d565900 Extracting [=============>                                     ]  30.08MB/115.3MB
+2026-12-04T13:35:04.4476956Z  242c5d565900 Extracting [=================>                                 ]  40.67MB/115.3MB
+2026-12-04T13:35:04.5516616Z  242c5d565900 Extracting [======================>                            ]  51.25MB/115.3MB
+2026-12-04T13:35:04.6547991Z  242c5d565900 Extracting [=========================>                         ]  59.05MB/115.3MB
+2026-12-04T13:35:04.7576093Z  242c5d565900 Extracting [=============================>                     ]  68.52MB/115.3MB
+2026-12-04T13:35:04.8620919Z  242c5d565900 Extracting [==================================>                ]   79.1MB/115.3MB
+2026-12-04T13:35:04.9631548Z  242c5d565900 Extracting [====================================>              ]  84.12MB/115.3MB
+2026-12-04T13:35:05.0695536Z  242c5d565900 Extracting [======================================>            ]  88.01MB/115.3MB
+2026-12-04T13:35:05.1735186Z  242c5d565900 Extracting [=========================================>         ]  95.81MB/115.3MB
+2026-12-04T13:35:05.2758371Z  242c5d565900 Extracting [============================================>      ]  102.5MB/115.3MB
+2026-12-04T13:35:05.3813014Z  242c5d565900 Extracting [=================================================> ]  114.2MB/115.3MB
+2026-12-04T13:35:05.3983092Z  242c5d565900 Extracting [==================================================>]  115.3MB/115.3MB
+2026-12-04T13:35:05.4541874Z  242c5d565900 Pull complete 
+2026-12-04T13:35:05.4549032Z  f0f97016fb12 Extracting [==================================================>]  19.01kB/19.01kB
+2026-12-04T13:35:05.4551172Z  f0f97016fb12 Extracting [==================================================>]  19.01kB/19.01kB
+2026-12-04T13:35:05.4585006Z  f0f97016fb12 Pull complete 
+2026-12-04T13:35:05.4590238Z  ca102eb59e0e Extracting [==================================================>]     129B/129B
+2026-12-04T13:35:05.4593735Z  ca102eb59e0e Extracting [==================================================>]     129B/129B
+2026-12-04T13:35:05.4639247Z  ca102eb59e0e Pull complete 
+2026-12-04T13:35:05.4645591Z  13930ab5cb14 Extracting [==================================================>]   6.11kB/6.11kB
+2026-12-04T13:35:05.4646754Z  13930ab5cb14 Extracting [==================================================>]   6.11kB/6.11kB
+2026-12-04T13:35:05.4681535Z  13930ab5cb14 Pull complete 
+2026-12-04T13:35:05.4688017Z  04d6f1f64405 Extracting [==================================================>]     184B/184B
+2026-12-04T13:35:05.4689600Z  04d6f1f64405 Extracting [==================================================>]     184B/184B
+2026-12-04T13:35:05.4718172Z  04d6f1f64405 Pull complete 
+2026-12-04T13:35:05.4760030Z  db Pulled 
+2026-12-04T13:35:05.4786370Z  Network ticketing_default  Creating
+2026-12-04T13:35:05.5019937Z  Network ticketing_default  Created
+2026-12-04T13:35:05.5036091Z  Volume "ticketing_db-data"  Creating
+2026-12-04T13:35:05.5044950Z  Volume "ticketing_db-data"  Created
+2026-12-04T13:35:05.5048295Z  Container ticketing-db-1  Creating
+2026-12-04T13:35:05.6791550Z  Container ticketing-db-1  Created
+2026-12-04T13:35:05.6797783Z  Container ticketing-db-1  Starting
+2026-12-04T13:35:06.8499844Z  Container ticketing-db-1  Started
+2026-12-04T13:35:06.8500465Z  Container ticketing-db-1  Waiting
+2026-12-04T13:35:12.3516926Z  Container ticketing-db-1  Healthy
+2026-12-04T13:35:12.3579404Z ##[group]Run uv sync --locked
+2026-12-04T13:35:12.3579863Z [36;1muv sync --locked[0m
+2026-12-04T13:35:12.3609069Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:35:12.3609345Z env:
+2026-12-04T13:35:12.3609682Z   UV_VERSION: 0.13.6
+2026-12-04T13:35:12.3610035Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:35:12.3610609Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:35:12.3611092Z   SEMGREP_RULESET: p/default
+2026-12-04T13:35:12.3611504Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:35:12.3612112Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:35:12.3612714Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:35:12.3613495Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:35:12.3614249Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:35:12.3614685Z   GH_VERSION: 2.105.0
+2026-12-04T13:35:12.3614988Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:35:12.3615529Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:35:12.3616092Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:35:12.3616707Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:35:12.3617181Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:35:12.3617485Z ##[endgroup]
+2026-12-04T13:35:12.4446189Z Downloading cpython-3.14.10-linux-x86_64-gnu (download) (35.1MiB)
+2026-12-04T13:35:12.9106055Z  Downloaded cpython-3.14.10-linux-x86_64-gnu (download)
+2026-12-04T13:35:13.0454496Z Using CPython 3.14.10
+2026-12-04T13:35:13.0454769Z Creating virtual environment at: .venv
+2026-12-04T13:35:13.0472999Z Resolved 63 packages in 0.66ms
+2026-12-04T13:35:13.1025630Z Downloading pydantic-core (2.1MiB)
+2026-12-04T13:35:13.1027618Z Downloading pygments (1.2MiB)
+2026-12-04T13:35:13.1031825Z Downloading cryptography (4.5MiB)
+2026-12-04T13:35:13.1032754Z Downloading ruff (10.1MiB)
+2026-12-04T13:35:13.1033398Z Downloading moto (6.9MiB)
+2026-12-04T13:35:13.1036622Z Downloading sqlalchemy (4.4MiB)
+2026-12-04T13:35:13.1037040Z Downloading psycopg-binary (5.0MiB)
+2026-12-04T13:35:13.1038667Z Downloading botocore (15.4MiB)
+2026-12-04T13:35:13.2304266Z  Downloaded pygments
+2026-12-04T13:35:13.2454824Z  Downloaded pydantic-core
+2026-12-04T13:35:13.3069978Z  Downloaded cryptography
+2026-12-04T13:35:13.3072100Z  Downloaded sqlalchemy
+2026-12-04T13:35:13.3106146Z  Downloaded psycopg-binary
+2026-12-04T13:35:13.3415315Z  Downloaded ruff
+2026-12-04T13:35:13.3462586Z  Downloaded moto
+2026-12-04T13:35:13.3732801Z  Downloaded botocore
+2026-12-04T13:35:13.3733459Z Prepared 59 packages in 325ms
+2026-12-04T13:35:13.4128075Z Installed 59 packages in 39ms
+2026-12-04T13:35:13.4128400Z  + alembic==1.20.1
+2026-12-04T13:35:13.4128622Z  + annotated-doc==0.0.5
+2026-12-04T13:35:13.4128855Z  + annotated-types==0.8.0
+2026-12-04T13:35:13.4129078Z  + anyio==4.15.1
+2026-12-04T13:35:13.4129276Z  + argon2-cffi==25.1.0
+2026-12-04T13:35:13.4129496Z  + argon2-cffi-bindings==26.1.0
+2026-12-04T13:35:13.4129732Z  + boto3==1.43.122
+2026-12-04T13:35:13.4129927Z  + botocore==1.43.122
+2026-12-04T13:35:13.4130141Z  + certifi==2026.10.23
+2026-12-04T13:35:13.4130350Z  + cffi==2.1.1
+2026-12-04T13:35:13.4130567Z  + charset-normalizer==3.5.2
+2026-12-04T13:35:13.4130792Z  + click==8.5.0
+2026-12-04T13:35:13.4130988Z  + coverage==7.17.0
+2026-12-04T13:35:13.4131202Z  + cryptography==50.0.2
+2026-12-04T13:35:13.4131589Z  + dnspython==2.9.2
+2026-12-04T13:35:13.4131862Z  + email-validator==2.3.0
+2026-12-04T13:35:13.4132037Z  + fastapi==0.162.0
+2026-12-04T13:35:13.4132187Z  + h11==0.16.0
+2026-12-04T13:35:13.4132346Z  + httpcore2==2.16.0
+2026-12-04T13:35:13.4132505Z  + httpx2==2.16.0
+2026-12-04T13:35:13.4132661Z  + idna==3.20
+2026-12-04T13:35:13.4138782Z  + iniconfig==2.3.1
+2026-12-04T13:35:13.4139045Z  + jinja2==3.1.6
+2026-12-04T13:35:13.4139270Z  + jmespath==1.1.0
+2026-12-04T13:35:13.4139474Z  + mako==1.4.3
+2026-12-04T13:35:13.4139687Z  + markupsafe==3.0.4
+2026-12-04T13:35:13.4139894Z  + moto==5.2.5
+2026-12-04T13:35:13.4140108Z  + opentelemetry-api==1.45.2
+2026-12-04T13:35:13.4140361Z  + packaging==26.3
+2026-12-04T13:35:13.4140558Z  + pluggy==1.7.0
+2026-12-04T13:35:13.4140760Z  + psycopg==3.3.6
+2026-12-04T13:35:13.4140970Z  + psycopg-binary==3.3.6
+2026-12-04T13:35:13.4141209Z  + py-partiql-parser==0.6.3
+2026-12-04T13:35:13.4141393Z  + pycparser==3.12
+2026-12-04T13:35:13.4141543Z  + pydantic==2.14.2
+2026-12-04T13:35:13.4141755Z  + pydantic-core==2.50.2
+2026-12-04T13:35:13.4141956Z  + pydantic-settings==2.16.2
+2026-12-04T13:35:13.4142136Z  + pygments==2.21.0
+2026-12-04T13:35:13.4142304Z  + pyjwt==2.15.1
+2026-12-04T13:35:13.4142462Z  + pytest==9.2.0
+2026-12-04T13:35:13.4142620Z  + pytest-cov==7.1.0
+2026-12-04T13:35:13.4142794Z  + python-dateutil==2.9.0.post0
+2026-12-04T13:35:13.4142981Z  + python-dotenv==1.2.4
+2026-12-04T13:35:13.4143165Z  + python-multipart==0.0.32
+2026-12-04T13:35:13.4143339Z  + pyyaml==6.0.3
+2026-12-04T13:35:13.4143496Z  + requests==2.34.2
+2026-12-04T13:35:13.4143967Z  + responses==0.26.3
+2026-12-04T13:35:13.4144195Z  + ruff==0.17.3
+2026-12-04T13:35:13.4144411Z  + s3transfer==0.19.3
+2026-12-04T13:35:13.4144625Z  + six==1.17.0
+2026-12-04T13:35:13.4144846Z  + sqlalchemy==2.1.6
+2026-12-04T13:35:13.4145064Z  + starlette==1.10.0
+2026-12-04T13:35:13.4145300Z  + truststore==0.10.5
+2026-12-04T13:35:13.4145737Z  + typing-extensions==4.16.0
+2026-12-04T13:35:13.4145999Z  + typing-inspection==0.4.4
+2026-12-04T13:35:13.4146265Z  + urllib3==2.8.0
+2026-12-04T13:35:13.4146486Z  + uvicorn==0.54.0
+2026-12-04T13:35:13.4146720Z  + werkzeug==3.1.9
+2026-12-04T13:35:13.4146928Z  + xmltodict==1.0.4
+2026-12-04T13:35:13.4206690Z ##[group]Run uv run --no-sync pytest
+2026-12-04T13:35:13.4206946Z [36;1muv run --no-sync pytest[0m
+2026-12-04T13:35:13.4236264Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:35:13.4236466Z env:
+2026-12-04T13:35:13.4236630Z   UV_VERSION: 0.13.6
+2026-12-04T13:35:13.4236913Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:35:13.4237412Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:35:13.4237827Z   SEMGREP_RULESET: p/default
+2026-12-04T13:35:13.4238161Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:35:13.4238674Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:35:13.4239222Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:35:13.4239839Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:35:13.4240367Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:35:13.4240708Z   GH_VERSION: 2.105.0
+2026-12-04T13:35:13.4240972Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:35:13.4241406Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:35:13.4241909Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:35:13.4242411Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:35:13.4242829Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:35:13.4243181Z ##[endgroup]
+2026-12-04T13:35:17.1035914Z ============================= test session starts ==============================
+2026-12-04T13:35:17.1036525Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+2026-12-04T13:35:17.1037117Z rootdir: /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops/app
+2026-12-04T13:35:17.1037647Z configfile: pyproject.toml
+2026-12-04T13:35:17.1037900Z testpaths: tests
+2026-12-04T13:35:17.1038143Z plugins: cov-7.1.0, anyio-4.15.1
+2026-12-04T13:35:17.1038421Z collected 61 items
+2026-12-04T13:35:17.1038566Z 
+2026-12-04T13:35:19.8558292Z tests/test_attachments.py ...........                                    [ 18%]
+2026-12-04T13:35:21.7531871Z tests/test_auth.py .............                                         [ 39%]
+2026-12-04T13:35:22.6560298Z tests/test_seed.py ...                                                   [ 44%]
+2026-12-04T13:35:23.3591636Z tests/test_system.py ..........                                          [ 60%]
+2026-12-04T13:35:26.9449994Z tests/test_tickets.py ................                                   [ 86%]
+2026-12-04T13:35:29.0595565Z tests/test_users.py ........                                             [100%]
+2026-12-04T13:35:29.0596118Z 
+2026-12-04T13:35:29.0596373Z ================================ tests coverage ================================
+2026-12-04T13:35:29.0597177Z _______________ coverage: platform linux, python 3.14.10-final-0 _______________
+2026-12-04T13:35:29.0597669Z 
+2026-12-04T13:35:29.0597937Z Name                               Stmts   Miss Branch BrPart  Cover   Missing
+2026-12-04T13:35:29.0598635Z ------------------------------------------------------------------------------
+2026-12-04T13:35:29.0599395Z ticketing/__init__.py                  0      0      0      0   100%
+2026-12-04T13:35:29.0600109Z ticketing/config.py                   29      1      2      1    94%   51
+2026-12-04T13:35:29.0600799Z ticketing/db.py                       16      0      0      0   100%
+2026-12-04T13:35:29.0602087Z ticketing/main.py                     32      0      0      0   100%
+2026-12-04T13:35:29.0602820Z ticketing/models.py                   52      0      0      0   100%
+2026-12-04T13:35:29.0603546Z ticketing/routers/__init__.py          0      0      0      0   100%
+2026-12-04T13:35:29.0604556Z ticketing/routers/admin.py            20      0      2      0   100%
+2026-12-04T13:35:29.0605408Z ticketing/routers/attachments.py      58      1     14      1    97%   107
+2026-12-04T13:35:29.0606238Z ticketing/routers/auth.py             35      3      4      0    92%   39-42
+2026-12-04T13:35:29.0607026Z ticketing/routers/health.py           22      0      0      0   100%
+2026-12-04T13:35:29.0607785Z ticketing/routers/pages.py            14      0      0      0   100%
+2026-12-04T13:35:29.0608571Z ticketing/routers/tickets.py          78      1     14      1    98%   81
+2026-12-04T13:35:29.0609350Z ticketing/routers/users.py            22      0      2      0   100%
+2026-12-04T13:35:29.0610101Z ticketing/schemas.py                  41      0      4      0   100%
+2026-12-04T13:35:29.0610834Z ticketing/security.py                 41      0      4      0   100%
+2026-12-04T13:35:29.0611573Z ticketing/seed.py                     69      3     14      1    95%   135-136, 140
+2026-12-04T13:35:29.0612327Z ticketing/storage.py                  19      0      2      0   100%
+2026-12-04T13:35:29.0613045Z ------------------------------------------------------------------------------
+2026-12-04T13:35:29.0613981Z TOTAL                                548      9     62      4    98%
+2026-12-04T13:35:29.0614665Z Required test coverage of 70.0% reached. Total coverage: 97.87%
+2026-12-04T13:35:29.0615362Z ============================= 61 passed in 12.08s ==============================
+2026-12-04T13:35:29.4229562Z ##[group]Run docker compose down --volumes
+2026-12-04T13:35:29.4229846Z [36;1mdocker compose down --volumes[0m
+2026-12-04T13:35:29.4258519Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:35:29.4258887Z env:
+2026-12-04T13:35:29.4259046Z   UV_VERSION: 0.13.6
+2026-12-04T13:35:29.4259319Z   UV_CHECKSUM: f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+2026-12-04T13:35:29.4259810Z   GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+2026-12-04T13:35:29.4260194Z   SEMGREP_RULESET: p/default
+2026-12-04T13:35:29.4260525Z   PYTHON_IMAGE: python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+2026-12-04T13:35:29.4261029Z   TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+2026-12-04T13:35:29.4261620Z   TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1
+2026-12-04T13:35:29.4262195Z   HADOLINT_IMAGE: ghcr.io/hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+2026-12-04T13:35:29.4262756Z   SYFT_IMAGE: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+2026-12-04T13:35:29.4263108Z   GH_VERSION: 2.105.0
+2026-12-04T13:35:29.4263363Z   GH_SHA256: 79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f
+2026-12-04T13:35:29.4263943Z   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+2026-12-04T13:35:29.4264447Z   ACTIONLINT_IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+2026-12-04T13:35:29.4264952Z   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+2026-12-04T13:35:29.4265368Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:35:29.4265612Z ##[endgroup]
+2026-12-04T13:35:29.4870734Z  Container ticketing-db-1  Stopping
+2026-12-04T13:35:29.6232801Z  Container ticketing-db-1  Stopped
+2026-12-04T13:35:29.6233377Z  Container ticketing-db-1  Removing
+2026-12-04T13:35:29.6259454Z  Container ticketing-db-1  Removed
+2026-12-04T13:35:29.6266702Z  Volume ticketing_db-data  Removing
+2026-12-04T13:35:29.6269272Z  Network ticketing_default  Removing
+2026-12-04T13:35:29.6471683Z  Volume ticketing_db-data  Removed
+2026-12-04T13:35:29.7196845Z  Network ticketing_default  Removed
+2026-12-04T13:35:29.7323896Z Post job cleanup.
+2026-12-04T13:35:29.8204197Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-04T13:35:29.8347839Z Post job cleanup.
+2026-12-04T13:35:29.9045717Z [command]/usr/bin/git version
+2026-12-04T13:35:29.9078508Z git version 2.56.1
+2026-12-04T13:35:29.9108499Z Temporarily overriding HOME='/home/runner/work/_temp/3134f085-d29f-40b0-b41e-5616ef83311c' before making global git config changes
+2026-12-04T13:35:29.9109272Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:35:29.9114905Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/praca-magisterska-devsecops/praca-magisterska-devsecops
+2026-12-04T13:35:29.9143784Z Removing SSH command configuration
+2026-12-04T13:35:29.9149295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:35:29.9176528Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:35:29.9377838Z Removing HTTP extra header
+2026-12-04T13:35:29.9378581Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:35:29.9416191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:35:29.9681755Z Removing includeIf entries pointing to credentials config files
+2026-12-04T13:35:29.9690858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:35:29.9732143Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:35:30.0063920Z Cleaning up orphan processes

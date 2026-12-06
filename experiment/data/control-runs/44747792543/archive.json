@@ -1,0 +1,23 @@
+{
+  "archived_at": "2026-12-06T16:33:20Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 44747792543,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/44747792543",
+  "workflow_path": ".github/workflows/baseline-ci.yml",
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "b5769b028156e8cb2dc405089fef38b42df8348b",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "run_created_at": "2026-11-20T13:50:04Z",
+  "artifacts": [],
+  "files": {
+    "logs/0_build.txt": "a84c5e7620db1ba884c84127641bd62299fc3da67cb4804cd6126d03b5da6980",
+    "logs/1_lint.txt": "e29314359cec1afcb07027087160a929a1300185a94b2b3e158ba64cf84ecb2a",
+    "logs/2_test.txt": "6f84bb8f2259a58819f1ae25431a51a43a17dc7bf9189a63387abe95a7d0441a",
+    "logs/build/system.txt": "7e8c69d8b80a3731d5dee17a790318fcc12c91c004093a5d3558ff038473a5ad",
+    "logs/lint/system.txt": "a8e610fe2ec8a7b414d1cbaad44ef0859056ec283eb7f031f2d9862f04f7100a",
+    "logs/test/system.txt": "d7787eba945d48be3d59f039bb2155373ec734e08be5eac396696e68024e6be0",
+    "run.json": "e4b3b70dd63ad63e0b640c61cbd4b23af2a43758ac39446ed62bd9d4b594a67e"
+  }
+}
