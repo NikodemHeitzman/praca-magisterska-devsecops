@@ -46,8 +46,7 @@ DOCS_PATHS = {"/docs", "/redoc"}
 async def security_headers(request: Request, call_next: RequestResponseEndpoint) -> Response:
     response = await call_next(request)
     csp = DOCS_CSP if request.url.path in DOCS_PATHS else APP_CSP
-    response.headers["Content-Security-Policy"] = f"{csp}; frame-ancestors 'none'"
-    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Content-Security-Policy"] = csp
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
