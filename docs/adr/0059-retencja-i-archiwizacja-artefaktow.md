@@ -1,6 +1,6 @@
 # 0059. Retencja śladów potoku: archiwum przebiegów w `experiment/data/`, eksport rekordu wdrożeń przy teardown, GHCR bez czyszczenia
 
-- **Status:** proponowany
+- **Status:** przyjęty
 - **Data:** 2026-12-06
 - **Decydujący:** autor pracy
 - **Powiązane:** [0019](0019-srodowisko-efemeryczne-aws.md), [0027](0027-rejestr-obrazow-ghcr.md), [0033](0033-mechanizm-wdrozenia-pull.md), [0034](0034-automatyczne-sprzatanie-eventbridge-scheduler.md), [0039](0039-skrypt-zbierajacy-czasy-potoku.md), [0040](0040-tag-sha-z-nazwa-galezi.md), [0041](0041-zamrozenie-wariantu-a.md), [0049](0049-sbom-syft.md), [0050](0050-atestacje-i-weryfikacja-przed-wdrozeniem.md), [0054](0054-zamrozenie-wariantu-b.md), [0057](0057-cloudtrail-trail-zdarzen-zarzadczych.md), [0058](0058-cloudwatch-logi-i-alarmy.md), [`docs/audyt.md`](../audyt.md), zadania E08-03, E08-04, E09, E15-08, [dziennik 2026-12-06](../log/2026-12-06.md)
