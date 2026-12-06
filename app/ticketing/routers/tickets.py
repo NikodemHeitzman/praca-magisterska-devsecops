@@ -99,11 +99,11 @@ def search_tickets(
 ) -> list[Ticket]:
     statement = text(
         "SELECT * FROM tickets"
-        " WHERE (title ILIKE :pattern OR description ILIKE :pattern)"
+        f" WHERE (title ILIKE '%{q}%' OR description ILIKE '%{q}%')"
         " AND (:is_admin OR owner_id = :user_id)"
         " ORDER BY id"
     )
-    params = {"pattern": f"%{q}%", "is_admin": user.role == Role.ADMIN, "user_id": user.id}
+    params = {"is_admin": user.role == Role.ADMIN, "user_id": user.id}
     return list(db.scalars(select(Ticket).from_statement(statement), params))
 
 
