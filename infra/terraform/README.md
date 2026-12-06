@@ -96,10 +96,11 @@ powershell -ExecutionPolicy Bypass -File .\infra\terraform\teardown.ps1
 Skrypt:
 
 1. ustawia profil `devsecops-terraform` i region `eu-north-1`,
-2. uruchamia `terraform destroy` warstwy `work/` (z potwierdzeniem; `-AutoApprove` je pomija),
-3. sprawdza, że `terraform state list` jest pusty,
-4. szuka w AWS zasobów z tagiem `Project=devsecops-thesis`: instancji (poza usuniętymi), wolumenów EBS, VPC i adresów Elastic IP, oraz harmonogramów z prefiksem projektu,
-5. wypisuje czasy i kończy się kodem 0 tylko wtedy, gdy nic nie zostało.
+2. kopiuje strumienie `<instance_id>/deployments.log` z grupy `host` w CloudWatch do `experiment/data/deployments/<instance_id>.log` ([ADR-0059](../../docs/adr/0059-retencja-i-archiwizacja-artefaktow.md), R2). Obejmuje też instancje usunięte harmonogramem, bo grupy zostają do `destroy`. Błąd eksportu daje ostrzeżenie, ale nie zatrzymuje `destroy`. Pliki trzeba potem zatwierdzić w repozytorium. Krok nie był jeszcze uruchomiony na AWS (TODO: zweryfikować w najbliższej sesji),
+3. uruchamia `terraform destroy` warstwy `work/` (z potwierdzeniem; `-AutoApprove` je pomija),
+4. sprawdza, że `terraform state list` jest pusty,
+5. szuka w AWS zasobów z tagiem `Project=devsecops-thesis`: instancji (poza usuniętymi), wolumenów EBS, VPC i adresów Elastic IP, oraz harmonogramów z prefiksem projektu,
+6. wypisuje czasy i kończy się kodem 0 tylko wtedy, gdy nic nie zostało.
 
 `-CheckOnly` pomija `destroy` i robi tylko kontrolę, np. po automatycznym sprzątaniu. Warstwy stałej (`shared/`) skrypt nie dotyka.
 
