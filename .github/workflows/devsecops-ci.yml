@@ -594,10 +594,7 @@ jobs:
     needs: [lint, test]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions:
-      contents: read
-      packages: write # used only on push: the login and push steps are skipped for pull requests
-      security-events: write # upload-sarif
+    permissions: write-all
     # Same group as rollback.yml: a publication and a rollback never move the branch tag at once.
     concurrency:
       group: deploy-tag-${{ github.ref_name }}
