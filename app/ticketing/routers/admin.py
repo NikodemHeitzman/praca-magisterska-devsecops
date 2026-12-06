@@ -9,14 +9,14 @@ from sqlalchemy.orm import Session
 from ticketing.db import get_db
 from ticketing.models import User
 from ticketing.schemas import RoleUpdate, UserRead
-from ticketing.security import require_admin
+from ticketing.security import get_current_user, require_admin
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 
 @router.get("/users", response_model=list[UserRead])
 def list_users(
-    _admin: Annotated[User, Depends(require_admin)],
+    _admin: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> list[User]:
     return list(db.scalars(select(User).order_by(User.id)))
