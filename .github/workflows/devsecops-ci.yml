@@ -81,7 +81,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: ${{ env.UV_VERSION }}
           checksum: ${{ env.UV_CHECKSUM }}
@@ -110,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: ${{ env.UV_VERSION }}
           checksum: ${{ env.UV_CHECKSUM }}
@@ -263,7 +263,7 @@ jobs:
 
       - name: Upload SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/gitleaks.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/gitleaks.sarif
           category: gitleaks
@@ -361,14 +361,14 @@ jobs:
 
       - name: Upload Semgrep SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/semgrep.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/semgrep.sarif
           category: semgrep
 
       - name: Upload Bandit SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/bandit.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/bandit.sarif
           category: bandit
@@ -553,21 +553,21 @@ jobs:
 
       - name: Upload Checkov SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/checkov.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/checkov.sarif
           category: checkov
 
       - name: Upload Trivy config SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/trivy-config.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/trivy-config.sarif
           category: trivy-config
 
       - name: Upload hadolint SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/hadolint.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/hadolint.sarif
           category: hadolint
@@ -680,7 +680,7 @@ jobs:
 
       - name: Upload Trivy image SARIF to code scanning
         if: ${{ !cancelled() && hashFiles('reports/trivy-image.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/trivy-image.sarif
           category: trivy-image
