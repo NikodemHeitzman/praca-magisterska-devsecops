@@ -12,9 +12,11 @@ For each run ID, under OUT/<run_id>/:
   run.json                  run object, as returned by the API
   artifacts/<name>.zip      every artifact that has not expired, except --skip
                             (default: image-archive, an intermediate file of 1 day, ADR-0049)
-  logs.zip                  job logs of attempt 1, as returned by the API
+  logs.zip                  job logs of attempt 1, as returned by the API; absent for a run with
+                            conclusion startup_failure, whose logs the API does not have (HTTP 404)
   archive.json              when and what was archived: per artifact its API id, size, expiry,
-                            the API digest of the zip and whether the downloaded zip matched it
+                            the API digest of the zip and whether the downloaded zip matched it;
+                            "logs": archived or unavailable (with the reason)
   SHA256SUMS                sha256 of every other file, in the format of `sha256sum -c`
 
 Usage:
@@ -31,6 +33,7 @@ import io
 import json
 import shutil
 import sys
+import urllib.error
 import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -139,6 +142,24 @@ def write_json(path, data):
                     newline="\n")
 
 
+def fetch_logs(repo, run, token):
+    """Logs zip of attempt 1, or None for a startup_failure run the API has no logs for.
+
+    A run that GitHub rejected before any job started (e.g. an action not pinned to a full SHA,
+    pilot E09-01, GT-16) ends with conclusion startup_failure and the logs endpoint answers 404.
+    Any other error, and a 404 for a run that did start, is still an error.
+    """
+    url = f"{API}/repos/{repo}/actions/runs/{run['id']}/attempts/1/logs"
+    try:
+        return http_get(url, token)
+    except CollectError as e:
+        cause = e.__cause__
+        if (run.get("conclusion") == "startup_failure"
+                and isinstance(cause, urllib.error.HTTPError) and cause.code == 404):
+            return None
+        raise
+
+
 def archive_run(repo, run_id, out, skip, token, force=False):
     dest = out / str(run_id)
     if dest.exists():
@@ -165,9 +186,14 @@ def archive_run(repo, run_id, out, skip, token, force=False):
         (dest / "artifacts" / f"{a['name']}.zip").write_bytes(data)
         records.append(artifact_record(a, "archived", matches))
 
-    logs = http_get(f"{API}/repos/{repo}/actions/runs/{run_id}/attempts/1/logs", token)
-    check_zip(logs, f"logs of run {run_id}")
-    (dest / "logs.zip").write_bytes(logs)
+    logs = fetch_logs(repo, run, token)
+    if logs is None:
+        logs_record = {"status": "unavailable",
+                       "reason": "startup_failure: the API has no logs (HTTP 404)"}
+    else:
+        check_zip(logs, f"logs of run {run_id}")
+        (dest / "logs.zip").write_bytes(logs)
+        logs_record = {"status": "archived"}
 
     manifest = {
         "archived_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -182,6 +208,7 @@ def archive_run(repo, run_id, out, skip, token, force=False):
         "conclusion": run.get("conclusion"),
         "run_created_at": run.get("created_at"),
         "artifacts": sorted(records, key=lambda r: r["name"]),
+        "logs": logs_record,
     }
     write_json(dest / "archive.json", manifest)
     manifest["files"] = write_sums(dest)

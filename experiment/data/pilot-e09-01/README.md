@@ -9,7 +9,7 @@ Dane pilotażowe ([`../../PROTOCOL.md`](../../PROTOCOL.md), P5). **Nie wchodzą 
 | `trials.jsonl` | rekordy prób z `experiment/seed/apply_seed.py` (7 prób) |
 | `runs/<run_id>/` | archiwum przebiegu z `experiment/scripts/archive_run.py` (ADR-0059): `run.json`, `artifacts/*.zip`, `logs.zip`, `archive.json`, `SHA256SUMS` |
 
-Przebieg `48090817432` ma tylko `run.json`: przy błędzie startu (`startup_failure`) API nie ma logów (HTTP 404) i `archive_run.py` kończy się błędem po zapisaniu `run.json`.
+Przebieg `48090817432` (błąd startu, `startup_failure`) nie ma `logs.zip` ani artefaktów: API nie ma logów (HTTP 404). Pierwsza archiwizacja zapisała tylko `run.json`, bo `archive_run.py` kończył się wtedy błędem. Po poprawce skryptu (PROTOCOL, sekcja 7, poprawka 4) dopisano `archive.json` (`"logs": {"status": "unavailable"}`) i `SHA256SUMS`; `run.json` z pierwszej archiwizacji zostaje, bo ponowne pobranie nie ma już pola `pull_requests` (PR zamknięty, gałąź próby usunięta).
 
 ## Przebiegi
 

@@ -162,6 +162,8 @@ Miejsce DAST rozstrzygnięto w E03-05 (decyzja autora z 2026-10-13): OWASP ZAP w
 
 Analiza reguł z E02-10 (`docs/narzedzia.md`, p. 4) pokazała, że rejestr Semgrep i Bandit nie mają reguł dla GT-06 i GT-14, a ZAP baseline nie odróżnia GT-14 od zwykłego błędu 500. Wariant B ma więc reguły własne Semgrep dla tych dwóch pozycji (pole `regula_wlasna`). Blokują one tak samo jak reguły z rejestru (decyzja autora z 2026-10-20). H1 rozstrzyga wynik z regułami własnymi (pułap 85%). Wynik bez nich podajemy opisowo: pułap wynosi 75%, bo ZAP nie jest oczekiwanym detektorem GT-14 (decyzja autora z 2026-10-28, E03-07; `docs/metodyka.md`, p. 4.3).
 
+**Zmiana po pilotażu E09-01 (decyzja autora D8 z 2026-12-08).** Ustawienie repozytorium wymagające przypięcia akcji do SHA odrzuca workflow z GT-16 przed startem w obu wariantach, więc GT-16 dostaje klasę „zablokowana przez platformę (K8)” i jest poza porównaniem potoków ([`PROTOCOL.md`](PROTOCOL.md), p. 3.3). Mianownik M1, M3 i H1 wynosi 19, a pułap H1 **16/19 = 84%** (bez reguł własnych 14/19 = 74%). Próg 80% bez zmian, więc H1 wymaga 16/19: zatrzymania wszystkich pozycji w zasięgu narzędzi. Katalog i prognozy pozycji bez zmian; skrypt `validate_ground_truth.py` liczy pułap na całym katalogu (17/20).
+
 Skład katalogu ustalono 2026-10-09, **przed** decyzją o miejscu DAST, i nie dopasowujemy go do progu H1, żeby nie dobierać podatności pod narzędzia (zagrożenie trafności wewnętrznej TW1, `docs/metodyka.md`, p. 4.5).
 
 ### Bezpieczeństwo eksperymentu

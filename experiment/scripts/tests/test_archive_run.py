@@ -8,8 +8,10 @@ import io
 import sys
 import tempfile
 import unittest
+import urllib.error
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -81,6 +83,35 @@ class SumsTest(unittest.TestCase):
             self.assertEqual(sorted(archive_run.verify_sums(root)),
                              ["changed: run.json", "missing: artifacts/sbom.zip",
                               "not listed: extra.txt"])
+
+
+def http_error(code):
+    def raise_error(url, token):
+        try:
+            raise urllib.error.HTTPError(url, code, "error", None, None)
+        except urllib.error.HTTPError as e:
+            raise archive_run.CollectError(f"GET {url}: HTTP {code}") from e
+    return raise_error
+
+
+class LogsTest(unittest.TestCase):
+    def run_logs(self, conclusion, getter):
+        with mock.patch.object(archive_run, "http_get", getter):
+            return archive_run.fetch_logs("o/r", {"id": 1, "conclusion": conclusion}, "t")
+
+    def test_startup_failure_without_logs(self):
+        self.assertIsNone(self.run_logs("startup_failure", http_error(404)))
+
+    def test_404_of_a_started_run_is_an_error(self):
+        with self.assertRaises(archive_run.CollectError):
+            self.run_logs("failure", http_error(404))
+
+    def test_other_error_of_startup_failure_is_an_error(self):
+        with self.assertRaises(archive_run.CollectError):
+            self.run_logs("startup_failure", http_error(500))
+
+    def test_logs_returned(self):
+        self.assertEqual(self.run_logs("success", lambda url, token: b"zip"), b"zip")
 
 
 if __name__ == "__main__":
