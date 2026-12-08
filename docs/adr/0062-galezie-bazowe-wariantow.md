@@ -1,6 +1,6 @@
 # 0062. Gałęzie bazowe wariantów eksperymentu
 
-- **Status:** proponowany
+- **Status:** przyjęty (2026-12-08)
 - **Data:** 2026-12-08
 - **Decydujący:** autor pracy
 - **Powiązane:** E09-01, ADR-0041, ADR-0043, ADR-0054, ADR-0055, `experiment/PROTOCOL.md` (sekcja 0 zasada 3, P1, P3, K2, K8), `experiment/seed/README.md` (sekcja „Gałęzie bazowe”), `docs/log/2026-12-08.md` (sesja 4)
