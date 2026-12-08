@@ -10,6 +10,7 @@ Katalog `experiment/` zawiera dane i skrypty eksperymentu porównawczego wariant
 | [`scripts/collect_timings.py`](scripts/collect_timings.py) | czasy przebiegów, jobów i kroków z GitHub API (M4, M5) | E06-04 |
 | [`scripts/watch_jobs.py`](scripts/watch_jobs.py) | obserwacja jobów przebiegu na żywo: kiedy job pojawia się w każdym stanie (pilotaż P5, znaczenie `created_at`) | E06-04 |
 | [`scripts/archive_run.py`](scripts/archive_run.py) | archiwum artefaktów i logów jobów przebiegu w `data/` (retencja GitHuba: 90 dni) | E08-03 |
+| [`scripts/run_timing_series.py`](scripts/run_timing_series.py) | seria czasowa: puste commity, jeden przebieg naraz, przeplatanie A/B, `manifest.csv` dla `collect_timings.py` (PROTOCOL 2.2) | E09-01 |
 | `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów; [`data/control-runs/`](data/control-runs/): przebiegi kontrolne tagów `pipeline-*`; `data/deployments/`: rekordy wdrożeń z `teardown.ps1` | E09, E06-04, E08-03 |
 
 ## Czasy potoku
