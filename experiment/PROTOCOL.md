@@ -67,8 +67,9 @@ Struktura plików (ustalona w pilotażu E09-01, wzór: [`data/pilot-e09-01/`](da
 | `experiment/data/<seria>/trials.jsonl` | seria skuteczności: jeden rekord na próbę (wariant, pozycja, gałąź, `base_sha`, `head_sha`, numer PR, czas) | `experiment/seed/apply_seed.py --series <seria>` |
 | `experiment/data/<seria>/runs/<run_id>/` | archiwum przebiegu: `run.json`, `artifacts/*.zip`, `logs.zip`, `archive.json`, `SHA256SUMS` ([ADR-0059](../docs/adr/0059-retencja-i-archiwizacja-artefaktow.md)) | [`scripts/archive_run.py`](scripts/archive_run.py) |
 | `experiment/data/<seria>/manifest.csv`, `runs.csv`, `jobs.csv`, `steps.csv`, `raw/` | seria czasowa: lista przebiegów i odpowiedzi API z czasami jobów i kroków (wzór: `data/pilot-e06-04/`) | [`scripts/collect_timings.py`](scripts/collect_timings.py) |
+| `experiment/data/<seria>/audit/<etap>/` | audyt po wdrożeniu (sekcja 4): `audit.json`, `r1.csv`, `aws.json`, `zap/`, `trivy/`, `SHA256SUMS` | [`scripts/audit.py`](scripts/audit.py) |
 
-Nazwę serii podaje parametr `--series`; nazwy serii właściwych ustalamy przy ich starcie (TODO: E09-02…E09-04). Raporty narzędzi wariantu B (`findings.json` w artefakcie `findings-report`) są w archiwum przebiegu, więc nie kopiujemy ich osobno. Archiwizujemy przebieg zaraz po jego zakończeniu, bo GitHub usuwa artefakty i logi po 90 dniach, a pole `pull_requests` w `run.json` po zamknięciu PR i usunięciu gałęzi próby (obserwacja z pilotażu). Przebieg zakończony `startup_failure` nie ma logów (HTTP 404): `archive.json` zapisuje wtedy `"logs": {"status": "unavailable"}`.
+Nazwę serii podaje parametr `--series`. Nazwy serii właściwych (decyzja autora D2 z E09-02, 2026-12-08): seria skuteczności `eff-v1`, wspólna dla A i B; seria czasowa `time-pr-v1`, `time-main-a-v1` i `time-main-b-v1`. Wyniki audytu (sekcja 4) trafiają do `experiment/data/eff-v1/audit/<etap>/`, a zestawienia dla wariantów do `experiment/results/A/` i `experiment/results/B/` (D4). Raporty narzędzi wariantu B (`findings.json` w artefakcie `findings-report`) są w archiwum przebiegu, więc nie kopiujemy ich osobno. Archiwizujemy przebieg zaraz po jego zakończeniu, bo GitHub usuwa artefakty i logi po 90 dniach, a pole `pull_requests` w `run.json` po zamknięciu PR i usunięciu gałęzi próby (obserwacja z pilotażu). Przebieg zakończony `startup_failure` nie ma logów (HTTP 404): `archive.json` zapisuje wtedy `"logs": {"status": "unavailable"}`.
 
 ### P5. Pilotaż
 
@@ -224,6 +225,11 @@ Jedno okno w AWS, kolejno:
 
 Za każdym razem ten sam skrypt audytu, uruchamiany z komputera autora (sekcja 6, zabezpieczenie 2).
 
+Realizacja (decyzje autora z E09-02, 2026-12-08):
+
+- **Kolejność (D3).** Seria main (2.4) idzie w tym samym oknie przed wersjami zbiorczymi, bo wymaga czystych gałęzi bazowych, a wersja zbiorcza zostaje na gałęzi po scaleniu. Okno: `apply` → seria main A (wdrożona czysta wersja A jest tłem audytu, krok 2) → scalenie wersji zbiorczej A, audyt A → przełączenie na B → seria main B → scalenie wersji zbiorczej B, audyt B → usunięcie środowiska. Odrzucone: audyt przed serią czasową i revert wersji zbiorczych (dwa okna AWS, historia gałęzi bazowych z revertem).
+- **Pozycje IaC (D6).** Potok wdraża tylko obraz, więc GT-10 i GT-11 trafiają na środowisko przez `terraform apply` warstwy `work/` z gałęzi bazowej po scaleniu wersji zbiorczej. GT-11 wymienia przy tym instancję. Odrzucone: uznanie pozycji IaC za obecne po samym scaleniu, jak pozycji workflow.
+
 ### 4.3. Dwie role audytu
 
 | Rola | Pytanie | Techniki | Metryka |
@@ -250,6 +256,8 @@ Najpierw skrypt sprawdza, czy na środowisku działa obraz o digeście zbudowany
 
 **Pozycje workflow** nie istnieją na działającym serwerze. Dla nich „dotarła na produkcję” oznacza: została scalona do gałęzi bazowej, więc działa w potoku, który wdraża produkcję (decyzja autora z 2026-10-13). Dzięki temu M3 obejmuje wszystkie pozycje poza porównaniem K8, czyli 19, spójnie z H1 i M1 (3.4; do 2026-12-08: 20).
 
+Sprawdzenia wykonuje [`scripts/audit.py`](scripts/audit.py) (E09-02). Konkretne żądania i warunki wyniku są w [`README.md`](README.md), „Audyt po wdrożeniu”. Dla pozycji z łatką w pliku (GT-03, GT-06, GT-15, GT-17) „obecna” oznacza, że plik zawiera wszystkie linie dodane przez łatkę, których nie ma w wersji czystej. Konta testowe (decyzja D7): na każdym etapie dwa nowe konta zarejestrowane przez API, z losowymi hasłami trzymanymi tylko w pamięci, zamiast kont `alice` i `bob` (odstępstwo od `docs/app-spec.md`, p. 6). Dzięki temu skrypt nie potrzebuje haseł z instancji ani dostępu przez SSM. Przed audytem AWS skrypt sprawdzono lokalnie na stosie compose (D8): czysta wersja dała 17 × „nieobecna”, a wersja ze wszystkimi łatkami aplikacyjnymi, GT-02 i łatkami workflow 17 × „obecna” (GT-10 i GT-11 bez AWS: „nie da się potwierdzić”; GT-16: K8).
+
 ### 4.5. Wynik i porównanie
 
 - Każde sprawdzenie daje: **obecna**, **nieobecna** albo **nie da się potwierdzić** (z przyczyną).
@@ -261,7 +269,8 @@ Najpierw skrypt sprawdza, czy na środowisku działa obraz o digeście zbudowany
 
 - **E04-01:** dwa konta testowe z fikcyjnymi danymi i zasobem każdego z nich; powtarzalny sposób wywołania nieobsłużonego wyjątku (bez tego GT-14 dostaje wynik „nie da się potwierdzić”).
 - **E05:** uprawnienia tylko do odczytu konfiguracji grupy zabezpieczeń i magazynu dla audytu; dostęp do rejestru obrazów w celu pobrania obrazu po digeście.
-- **E09:** skrypt audytu i format zapisu wyników w `experiment/data/`.
+- **E09:** skrypt audytu i format zapisu wyników w `experiment/data/`. Zrobione w E09-02: `scripts/audit.py`, wynik w `experiment/data/<seria>/audit/<etap>/` (P4).
+- **E05, realizacja:** sprawdzenia AWS korzystają z profilu użytkownika `terraform` (`ec2:Describe*` w regionie projektu), bez osobnej roli audytu. Obraz jest pobierany po digeście z publicznego pakietu GHCR.
 
 ## 5. Zmienne kontrolowane
 
@@ -298,7 +307,7 @@ Zmienną niezależną jest wariant potoku (A albo B), a zmiennymi zależnymi met
 Wariant A celowo wdraża do AWS aplikację z podatnościami, które da się wykorzystać, a repozytorium jest publiczne. Obowiązują zabezpieczenia (decyzja autora z 2026-10-13, potwierdzają wymagania z [`README.md`](README.md)):
 
 1. **Krótkie życie środowiska.** Środowisko istnieje tylko w oknie wdrożenia i audytu (utworzenie, wdrożenie, audyt, usunięcie). Konto ma alert budżetowy. Aplikacja nie zawiera prawdziwych danych, a sekrety w katalogu są fikcyjne.
-2. **Dostęp tylko z adresu autora.** Port aplikacji jest dostępny wyłącznie z publicznego adresu IP autora. Audyt uruchamiamy z komputera autora, nie z runnera GitHub.
+2. **Dostęp tylko z adresu autora.** Port aplikacji jest dostępny wyłącznie z publicznego adresu IP autora. Audyt uruchamiamy z komputera autora, nie z runnera GitHub. Realizacja (decyzja autora D5 z E09-02, 2026-12-08): do E09-01 reguła wejścia na port 80 była otwarta dla `0.0.0.0/0`. Ogranicza ją zmienna Terraform `app_ingress_cidr`, w sesjach eksperymentu (seria main i audyt) ustawiana na adres autora `/32`. Wartość domyślna `0.0.0.0/0` zostaje, żeby skan IaC czystej wersji dawał te same zgłoszenia co przed serią. Skrypt audytu przerywa pracę, jeśli port 80 jest otwarty dla `0.0.0.0/0`. Zmiana trafia też na obie gałęzie bazowe przed serią (taki sam commit w A i B, kontekst łatki GT-10 bez zmian).
 3. **Brak logowania na instancję.** Instancja nie ma klucza SSH ani logowania hasłem, więc otwarty port 22 (GT-10) jest mierzalny, ale nie daje dostępu.
 4. **Workflow odporny na nadużycie.** Brak wyzwalacza `pull_request_target`. Pull requesty eksperymentu pochodzą tylko z gałęzi tego repozytorium. Uruchomienie workflow dla zewnętrznych kontrybutorów wymaga zgody (ustawienie repozytorium). Rola AWS (OIDC) pozwala wdrażać tylko z gałęzi `exp/variant-*`, nie z pull requestów.
 5. **Fikcyjny sekret GT-02 zostaje w raportach.** Wartość z łatki GT-02 trafia do raportów Bandita (`bandit.json`, `bandit.sarif` w artefakcie `sast-reports`, fragment kodu przy zgłoszeniu), a przez SARIF także do code scanning repozytorium; Gitleaks działa z `--redact`. Wartość jest fikcyjna i i tak publiczna w commicie PR próby, więc archiwum zostaje bez zmian (decyzja autora D9 z 2026-12-08, [ADR-0056](../docs/adr/0056-latka-gt02-generowana-skryptem.md)). Opis w ograniczeniach (5.3).
