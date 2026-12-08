@@ -1,0 +1,7 @@
+run_id,variant,trigger,seq,role,job_id,job_name,conclusion,counted,created_at,started_at,completed_at,queue_s,duration_s,runner_name,labels,runner_version,runner_image,runner_image_version,runner_cloud,runner_region
+48136631196,A,main,0,warmup,147726793899,test,success,True,2026-12-08T18:59:01Z,2026-12-08T18:59:03Z,2026-12-08T18:59:41Z,2,38,GitHub Actions 1000001590,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,Azure,eastus
+48136631196,A,main,0,warmup,147726794358,lint,success,True,2026-12-08T18:59:01Z,2026-12-08T18:59:03Z,2026-12-08T18:59:20Z,2,17,GitHub Actions 1000001591,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,AWS,us-west-2
+48136631196,A,main,0,warmup,147727256046,build,success,True,2026-12-08T18:59:41Z,2026-12-08T18:59:43Z,2026-12-08T19:00:30Z,2,47,GitHub Actions 1000001592,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,Azure,eastus
+48137070984,A,main,1,measure,147728315721,test,success,True,2026-12-08T19:01:12Z,2026-12-08T19:01:15Z,2026-12-08T19:02:05Z,3,50,GitHub Actions 1000001593,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,AWS,us-west-2
+48137070984,A,main,1,measure,147728316161,lint,success,True,2026-12-08T19:01:12Z,2026-12-08T19:01:14Z,2026-12-08T19:01:23Z,2,9,GitHub Actions 1000001594,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,Azure,northcentralus
+48137070984,A,main,1,measure,147728941634,build,success,True,2026-12-08T19:02:05Z,2026-12-08T19:02:08Z,2026-12-08T19:02:42Z,3,34,GitHub Actions 1000001595,ubuntu-24.04,2.338.2,ubuntu-24.04,20261129.29.1,AWS,us-west-2

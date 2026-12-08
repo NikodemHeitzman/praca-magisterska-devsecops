@@ -1,0 +1,3 @@
+run_id,variant,trigger,seq,role,event,head_branch,head_sha,run_attempt,conclusion,jobs_counted,first_job_created_at,first_job_started_at,last_job_completed_at,t_wait_s,t_exec_s,first_job_queue_s
+48136631196,A,main,0,warmup,push,exp/variant-a,a3d52d7414da0f23b9f18d2fca21754c472a877c,1,success,3,2026-12-08T18:59:01Z,2026-12-08T18:59:03Z,2026-12-08T19:00:30Z,89,87,2
+48137070984,A,main,1,measure,push,exp/variant-a,6dd24703fcc437561e3d24d1e1d1809b9ef9bbd9,1,success,3,2026-12-08T19:01:12Z,2026-12-08T19:01:14Z,2026-12-08T19:02:42Z,90,88,2

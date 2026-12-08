@@ -1,0 +1,104 @@
+# check-host.sh, AWS CloudShell (eu-north-1), Owner, 2026-12-08, instance i-09e37acbd9d721acb (deploy_branch exp/variant-a)
+# Output pasted by the author; the CloudShell prompt lines are omitted.
+instance: i-09e37acbd9d721acb
+command: d02dfa0a-8337-4e81-9b76-432e750879f6
+status: Success
+
+=== cloud-init ===
+status: done
+extended_status: done
+boot_status_code: enabled-by-generator
+last_update: Thu, 01 Jan 1970 00:00:50 +0000
+detail: DataSourceEc2Local
+errors: []
+recoverable_errors: {}
+Finished stage: (init-local) 02.88600 seconds
+Finished stage: (init-network) 01.78300 seconds
+Finished stage: (modules-config) 00.09200 seconds
+|`->config-scripts_user ran successfully and took 34.176 seconds (duration: 34.176s) @11.67900s +35.73200s
+Finished stage: (modules-final) 35.92300 seconds
+Total Time: 40.68400 seconds
+
+=== first run (cloud-init-output.log) ===
+harden: changed: installed docker.io docker-compose-v2
+harden: changed: /etc/docker/daemon.json
+harden: changed: user app created
+harden: changed: user app added to docker group
+harden: changed: ssh.socket stopped and masked
+harden: changed: ssh.service stopped and masked
+harden: changed: /etc/apt/apt.conf.d/52devsecops-unattended-upgrades
+harden: changed: /opt/app/.env generated
+harden: changed: /etc/ticketing/deploy.conf
+harden: changed: /usr/local/bin/ticketing-deploy
+harden: changed: /usr/local/bin/ticketing-verify
+harden: changed: /etc/systemd/system/ticketing-deploy.service
+harden: changed: /etc/systemd/system/ticketing-deploy.timer
+harden: changed: ticketing-deploy.timer enabled and started
+harden: changed: amazon-cloudwatch-agent 1.300075.0b2061 installed
+harden: changed: /opt/aws/amazon-cloudwatch-agent/etc/devsecops-thesis.json
+harden: done, 16 change(s)
+
+=== second run ===
+harden: done, 0 change(s)
+second run seconds: 0
+
+=== packages ===
+containerd 2.2.1-0ubuntu1~24.04.4
+docker-compose-v2 2.40.3+ds1-0ubuntu1~24.04.1
+docker.io 29.1.3-0ubuntu3~24.04.2
+runc 1.3.4-0ubuntu1~24.04.1
+unattended-upgrades 2.9.1+nmu4ubuntu1
+docker server 29.1.3
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+
+=== docker daemon ===
+{
+  "log-driver": "awslogs",
+  "log-opts": {
+    "awslogs-region": "eu-north-1",
+    "awslogs-group": "/devsecops-thesis/containers",
+    "awslogs-create-group": "false",
+    "tag": "{{.Name}}",
+    "mode": "non-blocking",
+    "max-buffer-size": "4m"
+  },
+  "no-new-privileges": true
+}
+enabled
+active
+
+=== service user ===
+uid=999(app) gid=988(app) groups=988(app),113(docker)
+/opt/app app:app 750
+app:x:999:988::/opt/app:/usr/sbin/nologin
+
+=== ssh ===
+ssh.socket: masked / inactive
+ssh.service: masked / inactive
+no listener on :22
+
+=== unattended-upgrades ===
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+Unattended-Upgrade::Allowed-Origins "";
+Unattended-Upgrade::Allowed-Origins:: "${distro_id}:${distro_codename}";
+Unattended-Upgrade::Allowed-Origins:: "${distro_id}:${distro_codename}-security";
+Unattended-Upgrade::Allowed-Origins:: "${distro_id}ESMApps:${distro_codename}-apps-security";
+Unattended-Upgrade::Allowed-Origins:: "${distro_id}ESM:${distro_codename}-infra-security";
+Unattended-Upgrade::Automatic-Reboot "false";
+enabled
+enabled
+
+=== firewall ===
+Status: inactive
+
+=== ssm agent ===
+Service                            Startup  Current  Notes
+amazon-ssm-agent.amazon-ssm-agent  enabled  active   -
+
+=== listeners ===
+LISTEN 0      4096         0.0.0.0:80    0.0.0.0:* users:(("docker-proxy",pid=6085,fd=7))
+LISTEN 0      4096      127.0.0.54:53    0.0.0.0:* users:(("systemd-resolve",pid=342,fd=17))
+LISTEN 0      4096       127.0.0.1:38211 0.0.0.0:* users:(("containerd",pid=1512,fd=12))
+LISTEN 0      4096   127.0.0.53%lo:53    0.0.0.0:* users:(("systemd-resolve",pid=342,fd=15))
+LISTEN 0      4096            [::]:80       [::]:* users:(("docker-proxy",pid=6091,fd=7))
