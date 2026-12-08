@@ -21,6 +21,7 @@ Zmiana ustawienia: najpierw zmiana pliku w `infra/github/` w PR, po scaleniu `ap
 |---|---|---|---|---|---|
 | Ruleset `main` | PR wymagany (0 zatwierdzeń), wymagane checki `lint`, `test`, `build`, `workflow-lint`, `secrets` (od E07-03), `sast` (od E07-04), `sca` (od E07-05), `iac` (od E07-06), `sbom` (od E07-08), `dast` (od E07-10) z GitHub Actions; `image-scan` (E07-07) usunięty w E07-09, bo skan obrazu jest krokiem joba `build` (ADR-0050); `attest` i `verify` nie są wymagane, bo biegną tylko na pushu, blokada force push i usunięcia, bez obejść | brak | `rulesets/main.json` | B02 | H1–H3, H11 |
 | Ruleset `exp-variant-b` | jak `main`, a do tego obejście dla roli admina (`always`) i `do_not_enforce_on_create` | brak | `rulesets/variant-b.json` | B02 | H1, H3, H13 |
+| Ruleset `exp-variant-a` | jak `exp-variant-b`, ale wymagane tylko checki `lint`, `test`, `build`, czyli joby, które ma wariant A (od E09-01, 2026-12-08) | brak | `rulesets/variant-a.json` | (K8) | ADR-0062 |
 | Ruleset `tags` | wszystkie tagi: zakaz usunięcia, force push i przesunięcia | brak | `rulesets/tags.json` | (odtwarzalność) | H11 |
 | Secret scanning i push protection | włączone | włączone | `settings.sh` | B03 | ADR-0042 |
 | Secret scanning: wzorce spoza dostawców (*non-provider patterns*) | wyłączone: niedostępne dla repozytorium na koncie osobistym (`PATCH` zwraca 200, stan zostaje `disabled`, 2026-11-24); poza `settings.sh` | wyłączone | — | B03 | ADR-0044, S6 (niewykonalne) |
