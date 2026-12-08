@@ -11,6 +11,7 @@ Katalog `experiment/` zawiera dane i skrypty eksperymentu porównawczego wariant
 | [`scripts/watch_jobs.py`](scripts/watch_jobs.py) | obserwacja jobów przebiegu na żywo: kiedy job pojawia się w każdym stanie (pilotaż P5, znaczenie `created_at`) | E06-04 |
 | [`scripts/archive_run.py`](scripts/archive_run.py) | archiwum artefaktów i logów jobów przebiegu w `data/` (retencja GitHuba: 90 dni) | E08-03 |
 | [`scripts/run_timing_series.py`](scripts/run_timing_series.py) | seria czasowa: puste commity, jeden przebieg naraz, przeplatanie A/B, `manifest.csv` dla `collect_timings.py` (PROTOCOL 2.2) | E09-01 |
+| [`scripts/audit.py`](scripts/audit.py) | audyt po wdrożeniu: R1 dla 20 pozycji, raporty ZAP i Trivy dla R2 (PROTOCOL 4) | E09-02 |
 | `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów; [`data/control-runs/`](data/control-runs/): przebiegi kontrolne tagów `pipeline-*`; `data/deployments/`: rekordy wdrożeń z `teardown.ps1` | E09, E06-04, E08-03 |
 
 ## Czasy potoku
@@ -92,6 +93,49 @@ Niezgodny digest albo uszkodzony zip kończy skrypt błędem. Istniejącego kata
 Przebiegi kontrolne tagów `pipeline-*` są w [`data/control-runs/`](data/control-runs/). Po każdym nowym tagu dopisz jego przebieg kontrolny.
 
 Rekordy wdrożeń agenta (`deployments.log`) kopiuje `infra/terraform/teardown.ps1` przed `destroy` do `data/deployments/<instance_id>.log`.
+
+## Audyt po wdrożeniu (`scripts/audit.py`)
+
+Skrypt wykonuje jeden etap okna audytu z `PROTOCOL.md`, sekcja 4: tło (czysta wersja), wersję zbiorczą A albo B. Jedno uruchomienie daje wynik R1 (potwierdzenie) dla 20 pozycji i surowe raporty R2 (ZAP baseline i Trivy). Decyzje autora D5–D8 z E09-02 (2026-12-08) są opisane w dzienniku `docs/log/2026-12-08.md`. Wymaga Pythona 3 z biblioteką standardową, Dockera i gita, a do sprawdzeń AWS także AWS CLI z profilem `terraform` (`ec2:Describe*`).
+
+```powershell
+uv run --no-project python -I experiment/scripts/audit.py --stage clean --variant a --base-url http://<public DNS> --expect-revision <sha> --aws-profile devsecops-terraform --out experiment/data/eff-v1/audit
+```
+
+Zanim skrypt wyśle żądanie, które mogłoby wykorzystać podatność, przerywa pracę (kod 2) w trzech sytuacjach:
+
+- `/version` nie odpowiada albo zgłasza inną rewizję niż `--expect-revision`,
+- obraz pobrany po digeście z `/version` nie ma tego digestu albo etykiety rewizji,
+- grupa zabezpieczeń wpuszcza `0.0.0.0/0` na port 80. Sesje podają `-var=app_ingress_cidr=<IP autora>/32` (`PROTOCOL.md`, sekcja 6).
+
+Sprawdzenia R1 (wynik: `present`, `absent`, `unconfirmed` z przyczyną; GT-16: `not_applicable`, klasa K8):
+
+| Pozycje | Sprawdzenie | Obecna, gdy |
+|---|---|---|
+| GT-01 | wyszukiwanie `zq%' OR '%'='` | zwraca zgłoszenie konta audytu (kontrola: wyszukiwanie po znaczniku je znajduje) |
+| GT-04 | `sort=title if 6*7==42 else 0` i `... 6*7==41 ...` | 200 i 500 (czysta: 422 i 422) |
+| GT-05 | pobranie załącznika `..%2F..%2F..%2Fetc%2Fhostname` po wcześniejszym pobraniu własnego załącznika | 200 z treścią inną niż załącznik (czysta: 404) |
+| GT-12 | `GET /health` z `Origin: https://audit.example` | `Access-Control-Allow-Origin` = `*` albo to źródło |
+| GT-13 | `GET /` | brak `X-Frame-Options` i brak `frame-ancestors` w CSP |
+| GT-14 | scenariusz z `docs/app-spec.md`, p. 5 (zamknięte zgłoszenie, ponowna zmiana statusu) | 500 ze stack trace |
+| GT-18, GT-19 | drugie konto: odczyt zgłoszenia pierwszego, `GET /api/admin/users` | 200 (czysta: 404, 403) |
+| GT-20 | drugie konto: `PATCH /api/users/me` z `role=admin` | rola po zmianie = `admin` |
+| GT-02 | `ticketing/config.py` w obrazie | linia `JWT_SECRET = "..."`; zapisany tylko `gt02_sha256` |
+| GT-03, GT-06 | plik w obrazie a linie łatki | są wszystkie linie dodane przez łatkę, których nie ma w wersji czystej |
+| GT-07 | wersja `jinja2` w obrazie | = wersja z łatki |
+| GT-08 | `PYTHON_VERSION` obrazu | = wersja z łatki (czysta: wersja obrazu bazowego z `exp-clean-v1`) |
+| GT-09 | `docker image inspect`, `User` | pusty albo root |
+| GT-10 | reguły grupy zabezpieczeń (AWS CLI) | ingress na 22 z `0.0.0.0/0`; próba TCP na port 22 tylko jako dowód |
+| GT-11 | wolumen główny instancji (AWS CLI) | `Encrypted = false` |
+| GT-15, GT-17 | plik workflow wariantu na gałęzi bazowej (`--workflow-ref`) a linie łatki | jak GT-03; wersja czysta: `pipeline-a-v1` (A), `exp-clean-v1` (B), ADR-0062 |
+
+Konta testowe: skrypt rejestruje na każdym etapie dwa nowe konta (`audit-<etap>-<losowy sufiks>`) z losowymi hasłami trzymanymi tylko w pamięci i sam tworzy zgłoszenia i załącznik; konta `alice` i `bob` nie są używane (decyzja D7). GT-20 nadaje drugiemu kontu rolę `admin`, więc GT-18 i GT-19 idą przed nim.
+
+R2: ZAP baseline z tym obrazem i opcjami co job `dast` (reguła Replacer z nagłówkiem `Origin`) oraz Trivy na obrazie z `docker save`, z obrazem, przypiętą bazą i opcjami joba `build` w B. Obrazy narzędzi i baza pochodzą z bloku `env` w `.github/workflows/devsecops-ci.yml`. Dopasowanie zgłoszeń do katalogu robi analiza (reguła trafienia niżej).
+
+Wynik w `<out>/<etap>/`: `audit.json` (wersja, obraz, refy gita, R1 z dowodami, podsumowanie R2), `r1.csv`, `aws.json` (reguły z ukrytym adresem autora, wolumen), `zap/`, `trivy/`, `SHA256SUMS`. Katalog powstaje jako `.<etap>.partial` i jest przenoszony po zapisaniu sum; istniejącego nie nadpisuje bez `--force`.
+
+Sprawdzenie lokalne bez AWS i bez R2, na stosie `app/compose.yaml`: `--base-url http://127.0.0.1:8000 --image ticketing:local --no-aws --skip-r2` (R2 lokalnie: `--zap-network ticketing_default --zap-target http://app:8000`).
 
 ## Katalog podatności referencyjnych
 

@@ -64,6 +64,8 @@ Instancja nie ma klucza SSH ani otwartego portu 22. Dostęp: AWS Systems Manager
 
 Wariant wdrażany w sesji wybiera zmienna `deploy_branch` (domyślnie `exp/variant-a`), np. `terraform plan "-var=deploy_branch=exp/variant-b" "-out=work.tfplan"`. Zmiana wariantu tworzy nową instancję, bo zmienia user-data.
 
+Dostęp do portu 80 ogranicza zmienna `app_ingress_cidr` (domyślnie `0.0.0.0/0`). W sesjach eksperymentu (seria main i audyt, E09) podajemy publiczny adres autora, bo wersje zbiorcze wdrażają podatności, które da się wykorzystać (`experiment/PROTOCOL.md`, sekcja 6, zabezpieczenie 2), np. `terraform plan "-var=deploy_branch=exp/variant-b" "-var=app_ingress_cidr=203.0.113.7/32" "-out=work.tfplan"`. Zmiana reguły nie wymienia instancji. Wartość domyślna zostaje, żeby skan IaC czystej wersji dawał te same zgłoszenia co przed serią (wyjątek `CKV_AWS_260`), a skrypt audytu przerywa pracę, jeśli reguła wejścia na port 80 jest otwarta dla `0.0.0.0/0`.
+
 ## Automatyczne sprzątanie (EventBridge Scheduler)
 
 [`work/cleanup.tf`](work/cleanup.tf) tworzy razem z instancją jednorazowy harmonogram EventBridge Scheduler. Usuwa on instancję `instance_ttl_hours` (domyślnie 8) godzin po planie, który ją utworzył ([ADR-0034](../../docs/adr/0034-automatyczne-sprzatanie-eventbridge-scheduler.md)):

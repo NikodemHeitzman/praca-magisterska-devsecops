@@ -15,7 +15,7 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
-  cidr_ipv4         = "0.0.0.0/0"
+  cidr_ipv4         = var.app_ingress_cidr
 }
 
 # Outbound traffic the host needs: Ubuntu mirrors (HTTP), SSM, ghcr.io and S3 (HTTPS).
