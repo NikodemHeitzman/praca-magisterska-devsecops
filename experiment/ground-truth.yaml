@@ -289,7 +289,12 @@ pozycje:
       etap PR: Semgrep python.fastapi.security.wildcard-cors (p/python, p/default) obejmuje postać
       add_middleware. ZAP 10098 zobaczy Access-Control-Allow-Origin: * tylko przy żądaniu z nagłówkiem Origin
       i allow_credentials=False; ZAP działa bez dodawania nagłówka Origin (decyzja autora z 2026-10-20), więc
-      wykrycie przez ZAP to hipoteza do sprawdzenia w pilotażu (E02-10, docs/narzedzia.md, p. 4.1)
+      wykrycie przez ZAP to hipoteza do sprawdzenia w pilotażu (E02-10, docs/narzedzia.md, p. 4.1).
+      ERRATA 2026-12-08 (decyzja autora D4, pilotaż E09-01; docs/log/2026-12-08.md): zdanie o ZAP bez nagłówka
+      Origin jest nieaktualne od decyzji autora z 2026-11-16 (PROTOCOL.md, P2): ZAP baseline ma regułę Replacer,
+      która dodaje Origin do żądań, więc reguła 10098 ocenia odpowiedź CORS. Prognoza (oczekiwany_detektor,
+      pewnosc_detekcji) bez zmian. W pilotażu wariant B zablokował GT-12 przez Semgrep wildcard-cors i ZAP 10098
+      w obu powtórzeniach
 
   - id: GT-13
     tytul: Brak ochrony przed osadzaniem w ramkach (clickjacking)
