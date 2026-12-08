@@ -96,7 +96,7 @@ powershell -ExecutionPolicy Bypass -File .\infra\terraform\teardown.ps1
 Skrypt:
 
 1. ustawia profil `devsecops-terraform` i region `eu-north-1`,
-2. kopiuje strumienie `<instance_id>/deployments.log` z grupy `host` w CloudWatch do `experiment/data/deployments/<instance_id>.log` ([ADR-0059](../../docs/adr/0059-retencja-i-archiwizacja-artefaktow.md), R2). Obejmuje też instancje usunięte harmonogramem, bo grupy zostają do `destroy`. Błąd eksportu daje ostrzeżenie, ale nie zatrzymuje `destroy`. Pliki trzeba potem zatwierdzić w repozytorium. Krok nie był jeszcze uruchomiony na AWS (TODO: zweryfikować w najbliższej sesji),
+2. kopiuje strumienie `<instance_id>/deployments.log` z grupy `host` w CloudWatch do `experiment/data/deployments/<instance_id>.log` ([ADR-0059](../../docs/adr/0059-retencja-i-archiwizacja-artefaktow.md), R2). Obejmuje też instancje usunięte harmonogramem, bo grupy zostają do `destroy`. Błąd eksportu daje ostrzeżenie, ale nie zatrzymuje `destroy`. Pliki trzeba potem zatwierdzić w repozytorium. Pierwsze uruchomienie na AWS: pilotaż E09-01, 2026-12-08, po 3 rekordy z dwóch instancji (A i B; [`experiment/data/pilot-e09-01/`](../../experiment/data/pilot-e09-01/README.md)),
 3. uruchamia `terraform destroy` warstwy `work/` (z potwierdzeniem; `-AutoApprove` je pomija),
 4. sprawdza, że `terraform state list` jest pusty,
 5. szuka w AWS zasobów z tagiem `Project=devsecops-thesis`: instancji (poza usuniętymi), wolumenów EBS, VPC i adresów Elastic IP, oraz harmonogramów z prefiksem projektu,

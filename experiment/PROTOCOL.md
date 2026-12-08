@@ -110,7 +110,7 @@ Skrypt wywołujący: [`scripts/run_timing_series.py`](scripts/run_timing_series.
 3. zapisuje udane przebiegi w `manifest.csv`, czyli w formacie wejściowym `collect_timings.py` (rola `warmup` z `seq` 0, rola `measure` z `seq` 1–20), a każdy krok (wypchnięcie, wynik) w `series.jsonl`,
 4. przebieg zakończony inaczej niż `success`, commit bez przebiegu albo niepotwierdzone wdrożenie zatrzymuje serię (2.3, zasada 5). Skrypt nie powtarza przebiegu sam: po wyjaśnieniu przyczyny autor uruchamia go ponownie z `--retry`, a nieudany przebieg zostaje w `series.jsonl` i w dzienniku.
 
-Pusty commit powstaje z drzewa wierzchołka gałęzi na `origin` (`git commit-tree`), więc ma to samo drzewo co gałąź bazowa i nie zmienia lokalnej kopii repozytorium. Gałąź pomiarowa serii PR to `exp/timing-<seria>-<v>`; pull request z niej nie jest scalany, a po serii zamykamy go i usuwamy gałąź. Seria main obejmuje jeden wariant na wywołanie, bo agent wdrożenia śledzi jedną gałąź (2.4). Przerwany skrypt wznawia serię po ponownym uruchomieniu z tymi samymi argumentami. Test na przebiegach main: sesja AWS pilotażu E09-01 (TODO).
+Pusty commit powstaje z drzewa wierzchołka gałęzi na `origin` (`git commit-tree`), więc ma to samo drzewo co gałąź bazowa i nie zmienia lokalnej kopii repozytorium. Gałąź pomiarowa serii PR to `exp/timing-<seria>-<v>`; pull request z niej nie jest scalany, a po serii zamykamy go i usuwamy gałąź. Seria main obejmuje jeden wariant na wywołanie, bo agent wdrożenia śledzi jedną gałąź (2.4). Przerwany skrypt wznawia serię po ponownym uruchomieniu z tymi samymi argumentami. Test na przebiegach main w sesji AWS pilotażu E09-01 (2026-12-08): rozgrzewka i 1 pomiar na wariant, wszystkie `success`, wdrożenie potwierdzone ([`data/pilot-e09-01/`](data/pilot-e09-01/README.md)).
 
 ### 2.3. Zasady pomiaru
 
@@ -126,7 +126,16 @@ Pusty commit powstaje z drzewa wierzchołka gałęzi na `origin` (`git commit-tr
 - Czas wdrożenia zależy też od AWS. Ten składnik jest wspólny dla obu wariantów, więc nie zmienia narzutu M5 liczonego jako różnica median. Czas kroków skanerów pokazuje rozbicie M5.
 - Oba warianty wdrażają do jednego środowiska, serie A i B wykonujemy kolejno (decyzja autora z 2026-11-16).
 
-Czas trwania całej serii: TODO, po sesji AWS pilotażu E09-01 (przebiegi main A i B). Punkt odniesienia z prób pilotażowych PR (zegar ścienny przebiegu, nie pomiar M4): A ok. 73 s, B 234–263 s ([`data/pilot-e09-01/`](data/pilot-e09-01/README.md)).
+Czas trwania całej serii (szacunek z pojedynczych przebiegów pilotażu E09-01, bez zapasu na powtórzenia i kolejkę GitHub; [`data/pilot-e09-01/`](data/pilot-e09-01/README.md)):
+
+| Część | Slot w pilotażu | Sloty | Szacunek |
+| :--- | :--- | ---: | ---: |
+| main A (z wdrożeniem) | 124–139 s od wypchnięcia do potwierdzenia wdrożenia | 21 | ok. 45–50 min |
+| main B (z wdrożeniem) | 265–283 s | 21 | ok. 95–100 min |
+| środowisko AWS: `apply`, przełączenie A → B, `teardown` | `apply` 29 s + pierwsze wdrożenie 75 s; przełączenie 58 s + 88 s; teardown 46 s | – | ok. 5 min |
+| PR A i B naprzemiennie (bez AWS) | przebieg PR: A ok. 73 s, B 234–263 s (zegar ścienny prób pilotażowych) plus do 15 s odpytywania API na przebieg | 42 | ok. 2 h |
+
+Seria main zajmuje więc jedno okno AWS około 2,5 h, czyli mniej niż czas życia instancji (8 h, ADR-0034); seria PR nie wymaga AWS. Razem ok. 4,5 h.
 
 ## 3. Seria skuteczności
 
@@ -308,7 +317,7 @@ Pilotaż z 2026-12-08 (P5, dane: [`data/pilot-e09-01/`](data/pilot-e09-01/README
 | 4 | `archive_run.py` kończył się błędem przy `startup_failure` (brak logów, HTTP 404) | skrypt zapisuje `"logs": {"status": "unavailable"}` w `archive.json` i kończy się powodzeniem; inne błędy pobierania logów nadal przerywają archiwizację; archiwum przebiegu 48090817432 uzupełnione | P4, `scripts/archive_run.py` |
 | 5 | brak ustalonej struktury danych | `experiment/data/<seria>/` z `trials.jsonl`, `runs/<run_id>/` i plikami serii czasowej | P4 |
 | 6 | ponowna archiwizacja przebiegu po zamknięciu PR traci pole `pull_requests` w `run.json` | archiwizacja zaraz po zakończeniu przebiegu | P4 |
-| 7 | brak skryptu serii czasowej i szacunku czasu serii | wymagania skryptu z pilotażu i skrypt `scripts/run_timing_series.py` (D14); test na przebiegach main i czas serii po sesji AWS pilotażu (TODO) | 2.2, 2.4 |
+| 7 | brak skryptu serii czasowej i szacunku czasu serii | wymagania skryptu z pilotażu i skrypt `scripts/run_timing_series.py` (D14), przetestowany na przebiegach main w sesji AWS pilotażu; szacunek czasu serii (ok. 4,5 h, w tym okno AWS ok. 2,5 h) | 2.2, 2.4 |
 | 8 | ZAP baseline z regułą Replacer wysyła nagłówek `Origin` (P2, 2026-11-16), a opis GT-12 w katalogu tego nie uwzględniał; B blokuje GT-12 przez ZAP 10098 w obu powtórzeniach | errata opisu GT-12 bez zmiany prognozy (D4) | `ground-truth.yaml`, GT-12, `uzasadnienie` |
 | 9 | ZAP 10098 przy GT-12: ta sama klasa wyniku w obu powtórzeniach, różny zbiór ścieżek (3 i 4 rekordy blokujące) | bez zmian procedury; wynik powtarzalny na poziomie klasy próby (TN5), różnice ścieżek opisujemy w 5.3 | P5 |
 | 10 | limit czasu `build` 15 min w A i 20 min w B | opis przy K2 | 5.1, K2 |

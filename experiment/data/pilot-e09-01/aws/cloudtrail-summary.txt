@@ -1,0 +1,19 @@
+# CloudTrail, pilot E09-01 (2026-12-08): events read from the CloudWatch group /devsecops-thesis/cloudtrail
+# with the IAM user terraform; account ID and session names removed (public repository).
+
+## Owner (AWS Builder ID) activity: ConsoleLogin, CloudShell, SSM
+2026-12-08T19:08:35Z cloudshell.amazonaws.com CreateSession region=eu-north-1 identity=AssumedRole:AccountFullAccessRole MFAUsed=None ConsoleLogin=None
+2026-12-08T19:08:35Z cloudshell.amazonaws.com CreateSession region=eu-north-1 identity=AssumedRole:AccountFullAccessRole MFAUsed=None ConsoleLogin=None
+2026-12-08T19:08:50Z ssm.amazonaws.com SendCommand region=eu-north-1 identity=AssumedRole:AccountFullAccessRole MFAUsed=None ConsoleLogin=None
+2026-12-08T19:08:20Z signin.amazonaws.com ConsoleLogin region=us-east-1 identity=AssumedRole:AccountFullAccessRole MFAUsed=No ConsoleLogin=Success
+
+## Volume: 346 events delivered to CloudWatch Logs between 2026-12-08T16:08:51Z and 2026-12-08T19:09:51Z
+  191 IAMUser:terraform
+   78 AWSService
+   25 AssumedRole:AccountFullAccessRole
+   23 AssumedRole:AWSServiceRoleForResourceExplorer
+   23 AssumedRole:devsecops-thesis-instance
+    3 none
+    1 AssumedRole:aws:ec2-infrastructure
+    1 AssumedRole:aws:ec2-instance
+    1 AssumedRole:devsecops-thesis-flow-logs

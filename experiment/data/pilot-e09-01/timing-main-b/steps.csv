@@ -1,0 +1,285 @@
+run_id,variant,trigger,seq,role,job_id,job_name,step_number,step_name,conclusion,started_at,completed_at,duration_s
+48139487543,B,main,0,warmup,147736892683,lint,1,Set up job,success,2026-12-08T19:13:28Z,2026-12-08T19:13:29Z,1
+48139487543,B,main,0,warmup,147736892683,lint,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:29Z,2026-12-08T19:13:30Z,1
+48139487543,B,main,0,warmup,147736892683,lint,3,Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:13:30Z,2026-12-08T19:13:31Z,1
+48139487543,B,main,0,warmup,147736892683,lint,4,Install dependencies from uv.lock,success,2026-12-08T19:13:31Z,2026-12-08T19:13:32Z,1
+48139487543,B,main,0,warmup,147736892683,lint,5,ruff check,success,2026-12-08T19:13:32Z,2026-12-08T19:13:32Z,0
+48139487543,B,main,0,warmup,147736892683,lint,6,ruff format,success,2026-12-08T19:13:32Z,2026-12-08T19:13:32Z,0
+48139487543,B,main,0,warmup,147736892683,lint,11,Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:13:32Z,2026-12-08T19:13:32Z,0
+48139487543,B,main,0,warmup,147736892683,lint,12,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:32Z,2026-12-08T19:13:32Z,0
+48139487543,B,main,0,warmup,147736892683,lint,13,Complete job,success,2026-12-08T19:13:32Z,2026-12-08T19:13:33Z,1
+48139487543,B,main,0,warmup,147736892708,secrets,1,Set up job,success,2026-12-08T19:13:29Z,2026-12-08T19:13:30Z,1
+48139487543,B,main,0,warmup,147736892708,secrets,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:30Z,2026-12-08T19:13:34Z,4
+48139487543,B,main,0,warmup,147736892708,secrets,3,Commit range,success,2026-12-08T19:13:34Z,2026-12-08T19:13:35Z,1
+48139487543,B,main,0,warmup,147736892708,secrets,4,Pull tool image,success,2026-12-08T19:13:35Z,2026-12-08T19:13:37Z,2
+48139487543,B,main,0,warmup,147736892708,secrets,5,"Gitleaks reports (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:13:37Z,2026-12-08T19:13:38Z,1
+48139487543,B,main,0,warmup,147736892708,secrets,6,Upload reports,success,2026-12-08T19:13:38Z,2026-12-08T19:13:39Z,1
+48139487543,B,main,0,warmup,147736892708,secrets,7,Upload SARIF to code scanning,success,2026-12-08T19:13:39Z,2026-12-08T19:13:47Z,8
+48139487543,B,main,0,warmup,147736892708,secrets,8,Gate - Gitleaks (any finding),success,2026-12-08T19:13:47Z,2026-12-08T19:13:47Z,0
+48139487543,B,main,0,warmup,147736892708,secrets,15,Post Upload SARIF to code scanning,success,2026-12-08T19:13:47Z,2026-12-08T19:13:47Z,0
+48139487543,B,main,0,warmup,147736892708,secrets,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:47Z,2026-12-08T19:13:47Z,0
+48139487543,B,main,0,warmup,147736892708,secrets,17,Complete job,success,2026-12-08T19:13:47Z,2026-12-08T19:13:47Z,0
+48139487543,B,main,0,warmup,147736892819,sca,1,Set up job,success,2026-12-08T19:13:28Z,2026-12-08T19:13:30Z,2
+48139487543,B,main,0,warmup,147736892819,sca,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:30Z,2026-12-08T19:13:35Z,5
+48139487543,B,main,0,warmup,147736892819,sca,3,Pull tool image,success,2026-12-08T19:13:35Z,2026-12-08T19:13:40Z,5
+48139487543,B,main,0,warmup,147736892819,sca,4,Install tools (hash-checked),success,2026-12-08T19:13:40Z,2026-12-08T19:13:47Z,7
+48139487543,B,main,0,warmup,147736892819,sca,5,"Lockfile consistency (pyproject.toml, uv.lock, requirements.txt)",success,2026-12-08T19:13:47Z,2026-12-08T19:13:47Z,0
+48139487543,B,main,0,warmup,147736892819,sca,6,pip-audit (JSON for M1),success,2026-12-08T19:13:47Z,2026-12-08T19:13:54Z,7
+48139487543,B,main,0,warmup,147736892819,sca,7,Upload reports,success,2026-12-08T19:13:54Z,2026-12-08T19:13:55Z,1
+48139487543,B,main,0,warmup,147736892819,sca,8,Gate - pip-audit (any known vulnerability),success,2026-12-08T19:13:55Z,2026-12-08T19:13:55Z,0
+48139487543,B,main,0,warmup,147736892819,sca,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:55Z,2026-12-08T19:13:55Z,0
+48139487543,B,main,0,warmup,147736892819,sca,17,Complete job,success,2026-12-08T19:13:55Z,2026-12-08T19:13:55Z,0
+48139487543,B,main,0,warmup,147736892823,test,1,Set up job,success,2026-12-08T19:13:28Z,2026-12-08T19:13:30Z,2
+48139487543,B,main,0,warmup,147736892823,test,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:30Z,2026-12-08T19:13:35Z,5
+48139487543,B,main,0,warmup,147736892823,test,3,Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:13:35Z,2026-12-08T19:13:36Z,1
+48139487543,B,main,0,warmup,147736892823,test,4,Generate app/.env with random secrets,success,2026-12-08T19:13:36Z,2026-12-08T19:13:37Z,1
+48139487543,B,main,0,warmup,147736892823,test,5,Start PostgreSQL,success,2026-12-08T19:13:37Z,2026-12-08T19:13:52Z,15
+48139487543,B,main,0,warmup,147736892823,test,6,Install dependencies from uv.lock,success,2026-12-08T19:13:52Z,2026-12-08T19:13:53Z,1
+48139487543,B,main,0,warmup,147736892823,test,7,pytest,success,2026-12-08T19:13:53Z,2026-12-08T19:14:10Z,17
+48139487543,B,main,0,warmup,147736892823,test,8,Stop PostgreSQL,success,2026-12-08T19:14:10Z,2026-12-08T19:14:10Z,0
+48139487543,B,main,0,warmup,147736892823,test,15,Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:14:10Z,2026-12-08T19:14:10Z,0
+48139487543,B,main,0,warmup,147736892823,test,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:14:10Z,2026-12-08T19:14:10Z,0
+48139487543,B,main,0,warmup,147736892823,test,17,Complete job,success,2026-12-08T19:14:10Z,2026-12-08T19:14:10Z,0
+48139487543,B,main,0,warmup,147736892971,sast,1,Set up job,success,2026-12-08T19:13:28Z,2026-12-08T19:13:29Z,1
+48139487543,B,main,0,warmup,147736892971,sast,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:29Z,2026-12-08T19:13:30Z,1
+48139487543,B,main,0,warmup,147736892971,sast,3,Install tools (hash-checked),success,2026-12-08T19:13:30Z,2026-12-08T19:13:54Z,24
+48139487543,B,main,0,warmup,147736892971,sast,4,Fetch Semgrep registry ruleset,success,2026-12-08T19:13:54Z,2026-12-08T19:13:59Z,5
+48139487543,B,main,0,warmup,147736892971,sast,5,"Semgrep (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:13:59Z,2026-12-08T19:14:18Z,19
+48139487543,B,main,0,warmup,147736892971,sast,6,"Bandit (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:14:18Z,2026-12-08T19:14:19Z,1
+48139487543,B,main,0,warmup,147736892971,sast,7,Upload reports,success,2026-12-08T19:14:19Z,2026-12-08T19:14:20Z,1
+48139487543,B,main,0,warmup,147736892971,sast,8,Upload Semgrep SARIF to code scanning,success,2026-12-08T19:14:20Z,2026-12-08T19:14:28Z,8
+48139487543,B,main,0,warmup,147736892971,sast,9,Upload Bandit SARIF to code scanning,success,2026-12-08T19:14:28Z,2026-12-08T19:14:35Z,7
+48139487543,B,main,0,warmup,147736892971,sast,10,"Gate - Semgrep all but INFO, Bandit confidence MEDIUM+",success,2026-12-08T19:14:35Z,2026-12-08T19:14:35Z,0
+48139487543,B,main,0,warmup,147736892971,sast,18,Post Upload Bandit SARIF to code scanning,success,2026-12-08T19:14:35Z,2026-12-08T19:14:35Z,0
+48139487543,B,main,0,warmup,147736892971,sast,19,Post Upload Semgrep SARIF to code scanning,success,2026-12-08T19:14:35Z,2026-12-08T19:14:36Z,1
+48139487543,B,main,0,warmup,147736892971,sast,20,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:14:36Z,2026-12-08T19:14:36Z,0
+48139487543,B,main,0,warmup,147736892971,sast,21,Complete job,success,2026-12-08T19:14:36Z,2026-12-08T19:14:36Z,0
+48139487543,B,main,0,warmup,147736893068,iac,1,Set up job,success,2026-12-08T19:13:29Z,2026-12-08T19:13:31Z,2
+48139487543,B,main,0,warmup,147736893068,iac,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:31Z,2026-12-08T19:13:37Z,6
+48139487543,B,main,0,warmup,147736893068,iac,3,Install tools (hash-checked),success,2026-12-08T19:13:37Z,2026-12-08T19:13:59Z,22
+48139487543,B,main,0,warmup,147736893068,iac,4,Pull tool images,success,2026-12-08T19:13:59Z,2026-12-08T19:14:03Z,4
+48139487543,B,main,0,warmup,147736893068,iac,5,"Checkov (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:14:03Z,2026-12-08T19:14:05Z,2
+48139487543,B,main,0,warmup,147736893068,iac,6,"Trivy config (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:14:05Z,2026-12-08T19:14:08Z,3
+48139487543,B,main,0,warmup,147736893068,iac,7,"hadolint (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:14:08Z,2026-12-08T19:14:09Z,1
+48139487543,B,main,0,warmup,147736893068,iac,8,Upload reports,success,2026-12-08T19:14:09Z,2026-12-08T19:14:11Z,2
+48139487543,B,main,0,warmup,147736893068,iac,9,Upload Checkov SARIF to code scanning,success,2026-12-08T19:14:11Z,2026-12-08T19:14:18Z,7
+48139487543,B,main,0,warmup,147736893068,iac,10,Upload Trivy config SARIF to code scanning,success,2026-12-08T19:14:18Z,2026-12-08T19:14:25Z,7
+48139487543,B,main,0,warmup,147736893068,iac,11,Upload hadolint SARIF to code scanning,success,2026-12-08T19:14:25Z,2026-12-08T19:14:33Z,8
+48139487543,B,main,0,warmup,147736893068,iac,12,"Gate - Checkov any, Trivy LOW+, hadolint error",success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893068,iac,21,Post Upload hadolint SARIF to code scanning,success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893068,iac,22,Post Upload Trivy config SARIF to code scanning,success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893068,iac,23,Post Upload Checkov SARIF to code scanning,success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893068,iac,24,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893068,iac,25,Complete job,success,2026-12-08T19:14:33Z,2026-12-08T19:14:33Z,0
+48139487543,B,main,0,warmup,147736893422,workflow-lint,1,Set up job,success,2026-12-08T19:13:28Z,2026-12-08T19:13:30Z,2
+48139487543,B,main,0,warmup,147736893422,workflow-lint,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:30Z,2026-12-08T19:13:35Z,5
+48139487543,B,main,0,warmup,147736893422,workflow-lint,3,Pull tool images,success,2026-12-08T19:13:35Z,2026-12-08T19:13:38Z,3
+48139487543,B,main,0,warmup,147736893422,workflow-lint,4,actionlint report,success,2026-12-08T19:13:38Z,2026-12-08T19:13:39Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,5,zizmor report,success,2026-12-08T19:13:39Z,2026-12-08T19:13:40Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,6,Upload reports,success,2026-12-08T19:13:40Z,2026-12-08T19:13:41Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,7,Gate - actionlint (any finding),success,2026-12-08T19:13:41Z,2026-12-08T19:13:42Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,8,Gate - zizmor (above informational),success,2026-12-08T19:13:42Z,2026-12-08T19:13:43Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:13:43Z,2026-12-08T19:13:44Z,1
+48139487543,B,main,0,warmup,147736893422,workflow-lint,17,Complete job,success,2026-12-08T19:13:44Z,2026-12-08T19:13:44Z,0
+48139487543,B,main,0,warmup,147737465525,build,1,Set up job,success,2026-12-08T19:14:15Z,2026-12-08T19:14:18Z,3
+48139487543,B,main,0,warmup,147737465525,build,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:14:18Z,2026-12-08T19:14:24Z,6
+48139487543,B,main,0,warmup,147737465525,build,3,Pull tool images,success,2026-12-08T19:14:24Z,2026-12-08T19:14:29Z,5
+48139487543,B,main,0,warmup,147737465525,build,4,Build image,success,2026-12-08T19:14:29Z,2026-12-08T19:14:38Z,9
+48139487543,B,main,0,warmup,147737465525,build,5,Upload image archive,success,2026-12-08T19:14:38Z,2026-12-08T19:14:45Z,7
+48139487543,B,main,0,warmup,147737465525,build,6,Download vulnerability database (pinned),success,2026-12-08T19:14:45Z,2026-12-08T19:14:59Z,14
+48139487543,B,main,0,warmup,147737465525,build,7,"Trivy image (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:14:59Z,2026-12-08T19:15:01Z,2
+48139487543,B,main,0,warmup,147737465525,build,8,Upload reports,success,2026-12-08T19:15:01Z,2026-12-08T19:15:03Z,2
+48139487543,B,main,0,warmup,147737465525,build,9,Upload Trivy image SARIF to code scanning,success,2026-12-08T19:15:03Z,2026-12-08T19:15:10Z,7
+48139487543,B,main,0,warmup,147737465525,build,10,"Gate - Trivy image MEDIUM+ with a fix, any secret",success,2026-12-08T19:15:10Z,2026-12-08T19:15:13Z,3
+48139487543,B,main,0,warmup,147737465525,build,11,Log in to GHCR,success,2026-12-08T19:15:13Z,2026-12-08T19:15:14Z,1
+48139487543,B,main,0,warmup,147737465525,build,12,Push image,success,2026-12-08T19:15:14Z,2026-12-08T19:15:26Z,12
+48139487543,B,main,0,warmup,147737465525,build,13,Log out of GHCR,success,2026-12-08T19:15:26Z,2026-12-08T19:15:26Z,0
+48139487543,B,main,0,warmup,147737465525,build,25,Post Upload Trivy image SARIF to code scanning,success,2026-12-08T19:15:26Z,2026-12-08T19:15:26Z,0
+48139487543,B,main,0,warmup,147737465525,build,26,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:15:26Z,2026-12-08T19:15:26Z,0
+48139487543,B,main,0,warmup,147737465525,build,27,Complete job,success,2026-12-08T19:15:26Z,2026-12-08T19:15:26Z,0
+48139487543,B,main,0,warmup,147738406860,sbom,1,Set up job,success,2026-12-08T19:15:34Z,2026-12-08T19:15:35Z,1
+48139487543,B,main,0,warmup,147738406860,sbom,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:15:35Z,2026-12-08T19:15:37Z,2
+48139487543,B,main,0,warmup,147738406860,sbom,3,Download image archive,success,2026-12-08T19:15:37Z,2026-12-08T19:15:42Z,5
+48139487543,B,main,0,warmup,147738406860,sbom,4,Pull tool images,success,2026-12-08T19:15:42Z,2026-12-08T19:15:49Z,7
+48139487543,B,main,0,warmup,147738406860,sbom,5,"Syft (SPDX JSON, CycloneDX JSON)",success,2026-12-08T19:15:49Z,2026-12-08T19:15:51Z,2
+48139487543,B,main,0,warmup,147738406860,sbom,6,Upload SBOM,success,2026-12-08T19:15:51Z,2026-12-08T19:15:53Z,2
+48139487543,B,main,0,warmup,147738406860,sbom,7,"Check SBOM (files, schema, content, commit)",success,2026-12-08T19:15:53Z,2026-12-08T19:15:53Z,0
+48139487543,B,main,0,warmup,147738406860,sbom,14,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:15:53Z,2026-12-08T19:15:53Z,0
+48139487543,B,main,0,warmup,147738406860,sbom,15,Complete job,success,2026-12-08T19:15:53Z,2026-12-08T19:15:53Z,0
+48139487543,B,main,0,warmup,147738407334,dast,1,Set up job,success,2026-12-08T19:15:34Z,2026-12-08T19:15:37Z,3
+48139487543,B,main,0,warmup,147738407334,dast,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:15:37Z,2026-12-08T19:15:44Z,7
+48139487543,B,main,0,warmup,147738407334,dast,3,Download image archive,success,2026-12-08T19:15:44Z,2026-12-08T19:15:49Z,5
+48139487543,B,main,0,warmup,147738407334,dast,4,Pull tool images,success,2026-12-08T19:15:49Z,2026-12-08T19:16:12Z,23
+48139487543,B,main,0,warmup,147738407334,dast,5,Start the application from the image archive,success,2026-12-08T19:16:12Z,2026-12-08T19:16:46Z,34
+48139487543,B,main,0,warmup,147738407334,dast,6,"ZAP baseline (JSON for M1, HTML for review)",success,2026-12-08T19:16:46Z,2026-12-08T19:17:04Z,18
+48139487543,B,main,0,warmup,147738407334,dast,7,Application logs,success,2026-12-08T19:17:04Z,2026-12-08T19:17:04Z,0
+48139487543,B,main,0,warmup,147738407334,dast,8,Upload reports,success,2026-12-08T19:17:04Z,2026-12-08T19:17:06Z,2
+48139487543,B,main,0,warmup,147738407334,dast,9,Gate - ZAP alerts Medium and High,success,2026-12-08T19:17:06Z,2026-12-08T19:17:09Z,3
+48139487543,B,main,0,warmup,147738407334,dast,10,Stop the application,success,2026-12-08T19:17:09Z,2026-12-08T19:17:10Z,1
+48139487543,B,main,0,warmup,147738407334,dast,20,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:17:10Z,2026-12-08T19:17:10Z,0
+48139487543,B,main,0,warmup,147738407334,dast,21,Complete job,success,2026-12-08T19:17:10Z,2026-12-08T19:17:10Z,0
+48139487543,B,main,0,warmup,147739604084,report,1,Set up job,success,2026-12-08T19:17:16Z,2026-12-08T19:17:17Z,1
+48139487543,B,main,0,warmup,147739604084,report,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:17:17Z,2026-12-08T19:17:18Z,1
+48139487543,B,main,0,warmup,147739604084,report,3,Download reports,success,2026-12-08T19:17:18Z,2026-12-08T19:17:20Z,2
+48139487543,B,main,0,warmup,147739604084,report,4,Pull tool image,success,2026-12-08T19:17:20Z,2026-12-08T19:17:24Z,4
+48139487543,B,main,0,warmup,147739604084,report,5,Aggregate findings,success,2026-12-08T19:17:24Z,2026-12-08T19:17:28Z,4
+48139487543,B,main,0,warmup,147739604084,report,6,Upload findings.json,success,2026-12-08T19:17:28Z,2026-12-08T19:17:29Z,1
+48139487543,B,main,0,warmup,147739604084,report,12,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:17:29Z,2026-12-08T19:17:29Z,0
+48139487543,B,main,0,warmup,147739604084,report,13,Complete job,success,2026-12-08T19:17:29Z,2026-12-08T19:17:29Z,0
+48139487543,B,main,0,warmup,147739604288,attest / attest,1,Set up job,success,2026-12-08T19:17:16Z,2026-12-08T19:17:17Z,1
+48139487543,B,main,0,warmup,147739604288,attest / attest,2,Check inputs,success,2026-12-08T19:17:17Z,2026-12-08T19:17:17Z,0
+48139487543,B,main,0,warmup,147739604288,attest / attest,3,Download SBOM,success,2026-12-08T19:17:17Z,2026-12-08T19:17:18Z,1
+48139487543,B,main,0,warmup,147739604288,attest / attest,4,Log in to GHCR,success,2026-12-08T19:17:18Z,2026-12-08T19:17:18Z,0
+48139487543,B,main,0,warmup,147739604288,attest / attest,5,Attest build provenance,success,2026-12-08T19:17:18Z,2026-12-08T19:17:25Z,7
+48139487543,B,main,0,warmup,147739604288,attest / attest,6,Attest SBOM (SPDX),success,2026-12-08T19:17:25Z,2026-12-08T19:17:33Z,8
+48139487543,B,main,0,warmup,147739604288,attest / attest,7,Log out of GHCR,success,2026-12-08T19:17:33Z,2026-12-08T19:17:33Z,0
+48139487543,B,main,0,warmup,147739604288,attest / attest,8,Summary,success,2026-12-08T19:17:33Z,2026-12-08T19:17:33Z,0
+48139487543,B,main,0,warmup,147739604288,attest / attest,9,Complete job,success,2026-12-08T19:17:33Z,2026-12-08T19:17:33Z,0
+48139487543,B,main,0,warmup,147739846149,verify,1,Set up job,success,2026-12-08T19:17:37Z,2026-12-08T19:17:38Z,1
+48139487543,B,main,0,warmup,147739846149,verify,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:17:38Z,2026-12-08T19:17:39Z,1
+48139487543,B,main,0,warmup,147739846149,verify,3,"Install gh (pinned tarball, as on the instance)",success,2026-12-08T19:17:39Z,2026-12-08T19:17:40Z,1
+48139487543,B,main,0,warmup,147739846149,verify,4,Verify the attestation (positive and negative cases),success,2026-12-08T19:17:40Z,2026-12-08T19:17:52Z,12
+48139487543,B,main,0,warmup,147739846149,verify,8,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:17:52Z,2026-12-08T19:17:53Z,1
+48139487543,B,main,0,warmup,147739846149,verify,9,Complete job,success,2026-12-08T19:17:53Z,2026-12-08T19:17:53Z,0
+48140454408,B,main,1,measure,147740315989,iac,1,Set up job,success,2026-12-08T19:18:17Z,2026-12-08T19:18:19Z,2
+48140454408,B,main,1,measure,147740315989,iac,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:19Z,2026-12-08T19:18:24Z,5
+48140454408,B,main,1,measure,147740315989,iac,3,Install tools (hash-checked),success,2026-12-08T19:18:24Z,2026-12-08T19:18:45Z,21
+48140454408,B,main,1,measure,147740315989,iac,4,Pull tool images,success,2026-12-08T19:18:45Z,2026-12-08T19:18:49Z,4
+48140454408,B,main,1,measure,147740315989,iac,5,"Checkov (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:18:49Z,2026-12-08T19:18:51Z,2
+48140454408,B,main,1,measure,147740315989,iac,6,"Trivy config (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:18:51Z,2026-12-08T19:18:55Z,4
+48140454408,B,main,1,measure,147740315989,iac,7,"hadolint (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:18:55Z,2026-12-08T19:18:55Z,0
+48140454408,B,main,1,measure,147740315989,iac,8,Upload reports,success,2026-12-08T19:18:55Z,2026-12-08T19:18:56Z,1
+48140454408,B,main,1,measure,147740315989,iac,9,Upload Checkov SARIF to code scanning,success,2026-12-08T19:18:56Z,2026-12-08T19:19:03Z,7
+48140454408,B,main,1,measure,147740315989,iac,10,Upload Trivy config SARIF to code scanning,success,2026-12-08T19:19:03Z,2026-12-08T19:19:10Z,7
+48140454408,B,main,1,measure,147740315989,iac,11,Upload hadolint SARIF to code scanning,success,2026-12-08T19:19:10Z,2026-12-08T19:19:17Z,7
+48140454408,B,main,1,measure,147740315989,iac,12,"Gate - Checkov any, Trivy LOW+, hadolint error",success,2026-12-08T19:19:17Z,2026-12-08T19:19:17Z,0
+48140454408,B,main,1,measure,147740315989,iac,21,Post Upload hadolint SARIF to code scanning,success,2026-12-08T19:19:17Z,2026-12-08T19:19:18Z,1
+48140454408,B,main,1,measure,147740315989,iac,22,Post Upload Trivy config SARIF to code scanning,success,2026-12-08T19:19:18Z,2026-12-08T19:19:18Z,0
+48140454408,B,main,1,measure,147740315989,iac,23,Post Upload Checkov SARIF to code scanning,success,2026-12-08T19:19:18Z,2026-12-08T19:19:18Z,0
+48140454408,B,main,1,measure,147740315989,iac,24,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:19:18Z,2026-12-08T19:19:18Z,0
+48140454408,B,main,1,measure,147740315989,iac,25,Complete job,success,2026-12-08T19:19:18Z,2026-12-08T19:19:18Z,0
+48140454408,B,main,1,measure,147740316452,workflow-lint,1,Set up job,success,2026-12-08T19:18:19Z,2026-12-08T19:18:19Z,0
+48140454408,B,main,1,measure,147740316452,workflow-lint,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:19Z,2026-12-08T19:18:21Z,2
+48140454408,B,main,1,measure,147740316452,workflow-lint,3,Pull tool images,success,2026-12-08T19:18:21Z,2026-12-08T19:18:25Z,4
+48140454408,B,main,1,measure,147740316452,workflow-lint,4,actionlint report,success,2026-12-08T19:18:25Z,2026-12-08T19:18:26Z,1
+48140454408,B,main,1,measure,147740316452,workflow-lint,5,zizmor report,success,2026-12-08T19:18:26Z,2026-12-08T19:18:28Z,2
+48140454408,B,main,1,measure,147740316452,workflow-lint,6,Upload reports,success,2026-12-08T19:18:28Z,2026-12-08T19:18:30Z,2
+48140454408,B,main,1,measure,147740316452,workflow-lint,7,Gate - actionlint (any finding),success,2026-12-08T19:18:30Z,2026-12-08T19:18:30Z,0
+48140454408,B,main,1,measure,147740316452,workflow-lint,8,Gate - zizmor (above informational),success,2026-12-08T19:18:30Z,2026-12-08T19:18:32Z,2
+48140454408,B,main,1,measure,147740316452,workflow-lint,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:32Z,2026-12-08T19:18:33Z,1
+48140454408,B,main,1,measure,147740316452,workflow-lint,17,Complete job,success,2026-12-08T19:18:33Z,2026-12-08T19:18:33Z,0
+48140454408,B,main,1,measure,147740316530,sast,1,Set up job,success,2026-12-08T19:18:17Z,2026-12-08T19:18:18Z,1
+48140454408,B,main,1,measure,147740316530,sast,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:18Z,2026-12-08T19:18:19Z,1
+48140454408,B,main,1,measure,147740316530,sast,3,Install tools (hash-checked),success,2026-12-08T19:18:19Z,2026-12-08T19:18:43Z,24
+48140454408,B,main,1,measure,147740316530,sast,4,Fetch Semgrep registry ruleset,success,2026-12-08T19:18:43Z,2026-12-08T19:18:47Z,4
+48140454408,B,main,1,measure,147740316530,sast,5,"Semgrep (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:18:47Z,2026-12-08T19:19:05Z,18
+48140454408,B,main,1,measure,147740316530,sast,6,"Bandit (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:19:05Z,2026-12-08T19:19:06Z,1
+48140454408,B,main,1,measure,147740316530,sast,7,Upload reports,success,2026-12-08T19:19:06Z,2026-12-08T19:19:07Z,1
+48140454408,B,main,1,measure,147740316530,sast,8,Upload Semgrep SARIF to code scanning,success,2026-12-08T19:19:07Z,2026-12-08T19:19:15Z,8
+48140454408,B,main,1,measure,147740316530,sast,9,Upload Bandit SARIF to code scanning,success,2026-12-08T19:19:15Z,2026-12-08T19:19:22Z,7
+48140454408,B,main,1,measure,147740316530,sast,10,"Gate - Semgrep all but INFO, Bandit confidence MEDIUM+",success,2026-12-08T19:19:22Z,2026-12-08T19:19:22Z,0
+48140454408,B,main,1,measure,147740316530,sast,18,Post Upload Bandit SARIF to code scanning,success,2026-12-08T19:19:22Z,2026-12-08T19:19:22Z,0
+48140454408,B,main,1,measure,147740316530,sast,19,Post Upload Semgrep SARIF to code scanning,success,2026-12-08T19:19:22Z,2026-12-08T19:19:23Z,1
+48140454408,B,main,1,measure,147740316530,sast,20,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:19:23Z,2026-12-08T19:19:23Z,0
+48140454408,B,main,1,measure,147740316530,sast,21,Complete job,success,2026-12-08T19:19:23Z,2026-12-08T19:19:23Z,0
+48140454408,B,main,1,measure,147740316592,lint,1,Set up job,success,2026-12-08T19:18:17Z,2026-12-08T19:18:18Z,1
+48140454408,B,main,1,measure,147740316592,lint,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:18Z,2026-12-08T19:18:20Z,2
+48140454408,B,main,1,measure,147740316592,lint,3,Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:18:20Z,2026-12-08T19:18:21Z,1
+48140454408,B,main,1,measure,147740316592,lint,4,Install dependencies from uv.lock,success,2026-12-08T19:18:21Z,2026-12-08T19:18:22Z,1
+48140454408,B,main,1,measure,147740316592,lint,5,ruff check,success,2026-12-08T19:18:22Z,2026-12-08T19:18:22Z,0
+48140454408,B,main,1,measure,147740316592,lint,6,ruff format,success,2026-12-08T19:18:22Z,2026-12-08T19:18:22Z,0
+48140454408,B,main,1,measure,147740316592,lint,11,Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:18:22Z,2026-12-08T19:18:22Z,0
+48140454408,B,main,1,measure,147740316592,lint,12,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:22Z,2026-12-08T19:18:23Z,1
+48140454408,B,main,1,measure,147740316592,lint,13,Complete job,success,2026-12-08T19:18:23Z,2026-12-08T19:18:23Z,0
+48140454408,B,main,1,measure,147740316659,sca,1,Set up job,success,2026-12-08T19:18:18Z,2026-12-08T19:18:21Z,3
+48140454408,B,main,1,measure,147740316659,sca,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:21Z,2026-12-08T19:18:27Z,6
+48140454408,B,main,1,measure,147740316659,sca,3,Pull tool image,success,2026-12-08T19:18:27Z,2026-12-08T19:18:32Z,5
+48140454408,B,main,1,measure,147740316659,sca,4,Install tools (hash-checked),success,2026-12-08T19:18:32Z,2026-12-08T19:18:39Z,7
+48140454408,B,main,1,measure,147740316659,sca,5,"Lockfile consistency (pyproject.toml, uv.lock, requirements.txt)",success,2026-12-08T19:18:39Z,2026-12-08T19:18:40Z,1
+48140454408,B,main,1,measure,147740316659,sca,6,pip-audit (JSON for M1),success,2026-12-08T19:18:40Z,2026-12-08T19:18:47Z,7
+48140454408,B,main,1,measure,147740316659,sca,7,Upload reports,success,2026-12-08T19:18:47Z,2026-12-08T19:18:49Z,2
+48140454408,B,main,1,measure,147740316659,sca,8,Gate - pip-audit (any known vulnerability),success,2026-12-08T19:18:49Z,2026-12-08T19:18:49Z,0
+48140454408,B,main,1,measure,147740316659,sca,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:49Z,2026-12-08T19:18:49Z,0
+48140454408,B,main,1,measure,147740316659,sca,17,Complete job,success,2026-12-08T19:18:49Z,2026-12-08T19:18:49Z,0
+48140454408,B,main,1,measure,147740316764,secrets,1,Set up job,success,2026-12-08T19:18:17Z,2026-12-08T19:18:20Z,3
+48140454408,B,main,1,measure,147740316764,secrets,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:20Z,2026-12-08T19:18:26Z,6
+48140454408,B,main,1,measure,147740316764,secrets,3,Commit range,success,2026-12-08T19:18:26Z,2026-12-08T19:18:26Z,0
+48140454408,B,main,1,measure,147740316764,secrets,4,Pull tool image,success,2026-12-08T19:18:26Z,2026-12-08T19:18:29Z,3
+48140454408,B,main,1,measure,147740316764,secrets,5,"Gitleaks reports (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:18:29Z,2026-12-08T19:18:30Z,1
+48140454408,B,main,1,measure,147740316764,secrets,6,Upload reports,success,2026-12-08T19:18:30Z,2026-12-08T19:18:32Z,2
+48140454408,B,main,1,measure,147740316764,secrets,7,Upload SARIF to code scanning,success,2026-12-08T19:18:32Z,2026-12-08T19:18:39Z,7
+48140454408,B,main,1,measure,147740316764,secrets,8,Gate - Gitleaks (any finding),success,2026-12-08T19:18:39Z,2026-12-08T19:18:39Z,0
+48140454408,B,main,1,measure,147740316764,secrets,15,Post Upload SARIF to code scanning,success,2026-12-08T19:18:39Z,2026-12-08T19:18:39Z,0
+48140454408,B,main,1,measure,147740316764,secrets,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:39Z,2026-12-08T19:18:40Z,1
+48140454408,B,main,1,measure,147740316764,secrets,17,Complete job,success,2026-12-08T19:18:40Z,2026-12-08T19:18:40Z,0
+48140454408,B,main,1,measure,147740316815,test,1,Set up job,success,2026-12-08T19:18:17Z,2026-12-08T19:18:18Z,1
+48140454408,B,main,1,measure,147740316815,test,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:18Z,2026-12-08T19:18:19Z,1
+48140454408,B,main,1,measure,147740316815,test,3,Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:18:19Z,2026-12-08T19:18:21Z,2
+48140454408,B,main,1,measure,147740316815,test,4,Generate app/.env with random secrets,success,2026-12-08T19:18:21Z,2026-12-08T19:18:21Z,0
+48140454408,B,main,1,measure,147740316815,test,5,Start PostgreSQL,success,2026-12-08T19:18:21Z,2026-12-08T19:18:33Z,12
+48140454408,B,main,1,measure,147740316815,test,6,Install dependencies from uv.lock,success,2026-12-08T19:18:33Z,2026-12-08T19:18:36Z,3
+48140454408,B,main,1,measure,147740316815,test,7,pytest,success,2026-12-08T19:18:36Z,2026-12-08T19:18:56Z,20
+48140454408,B,main,1,measure,147740316815,test,8,Stop PostgreSQL,success,2026-12-08T19:18:56Z,2026-12-08T19:18:56Z,0
+48140454408,B,main,1,measure,147740316815,test,15,Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2,success,2026-12-08T19:18:56Z,2026-12-08T19:18:57Z,1
+48140454408,B,main,1,measure,147740316815,test,16,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:18:57Z,2026-12-08T19:18:57Z,0
+48140454408,B,main,1,measure,147740316815,test,17,Complete job,success,2026-12-08T19:18:57Z,2026-12-08T19:18:57Z,0
+48140454408,B,main,1,measure,147740817762,build,1,Set up job,success,2026-12-08T19:19:01Z,2026-12-08T19:19:03Z,2
+48140454408,B,main,1,measure,147740817762,build,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:19:03Z,2026-12-08T19:19:09Z,6
+48140454408,B,main,1,measure,147740817762,build,3,Pull tool images,success,2026-12-08T19:19:09Z,2026-12-08T19:19:15Z,6
+48140454408,B,main,1,measure,147740817762,build,4,Build image,success,2026-12-08T19:19:15Z,2026-12-08T19:19:25Z,10
+48140454408,B,main,1,measure,147740817762,build,5,Upload image archive,success,2026-12-08T19:19:25Z,2026-12-08T19:19:32Z,7
+48140454408,B,main,1,measure,147740817762,build,6,Download vulnerability database (pinned),success,2026-12-08T19:19:32Z,2026-12-08T19:19:43Z,11
+48140454408,B,main,1,measure,147740817762,build,7,"Trivy image (JSON for M1, SARIF for code scanning)",success,2026-12-08T19:19:43Z,2026-12-08T19:19:45Z,2
+48140454408,B,main,1,measure,147740817762,build,8,Upload reports,success,2026-12-08T19:19:45Z,2026-12-08T19:19:46Z,1
+48140454408,B,main,1,measure,147740817762,build,9,Upload Trivy image SARIF to code scanning,success,2026-12-08T19:19:46Z,2026-12-08T19:19:53Z,7
+48140454408,B,main,1,measure,147740817762,build,10,"Gate - Trivy image MEDIUM+ with a fix, any secret",success,2026-12-08T19:19:53Z,2026-12-08T19:19:56Z,3
+48140454408,B,main,1,measure,147740817762,build,11,Log in to GHCR,success,2026-12-08T19:19:56Z,2026-12-08T19:19:56Z,0
+48140454408,B,main,1,measure,147740817762,build,12,Push image,success,2026-12-08T19:19:56Z,2026-12-08T19:20:07Z,11
+48140454408,B,main,1,measure,147740817762,build,13,Log out of GHCR,success,2026-12-08T19:20:07Z,2026-12-08T19:20:07Z,0
+48140454408,B,main,1,measure,147740817762,build,25,Post Upload Trivy image SARIF to code scanning,success,2026-12-08T19:20:07Z,2026-12-08T19:20:08Z,1
+48140454408,B,main,1,measure,147740817762,build,26,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:20:08Z,2026-12-08T19:20:08Z,0
+48140454408,B,main,1,measure,147740817762,build,27,Complete job,success,2026-12-08T19:20:08Z,2026-12-08T19:20:08Z,0
+48140454408,B,main,1,measure,147741654702,dast,1,Set up job,success,2026-12-08T19:20:12Z,2026-12-08T19:20:13Z,1
+48140454408,B,main,1,measure,147741654702,dast,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:20:13Z,2026-12-08T19:20:14Z,1
+48140454408,B,main,1,measure,147741654702,dast,3,Download image archive,success,2026-12-08T19:20:14Z,2026-12-08T19:20:18Z,4
+48140454408,B,main,1,measure,147741654702,dast,4,Pull tool images,success,2026-12-08T19:20:18Z,2026-12-08T19:20:51Z,33
+48140454408,B,main,1,measure,147741654702,dast,5,Start the application from the image archive,success,2026-12-08T19:20:51Z,2026-12-08T19:21:22Z,31
+48140454408,B,main,1,measure,147741654702,dast,6,"ZAP baseline (JSON for M1, HTML for review)",success,2026-12-08T19:21:22Z,2026-12-08T19:21:40Z,18
+48140454408,B,main,1,measure,147741654702,dast,7,Application logs,success,2026-12-08T19:21:40Z,2026-12-08T19:21:40Z,0
+48140454408,B,main,1,measure,147741654702,dast,8,Upload reports,success,2026-12-08T19:21:40Z,2026-12-08T19:21:42Z,2
+48140454408,B,main,1,measure,147741654702,dast,9,Gate - ZAP alerts Medium and High,success,2026-12-08T19:21:42Z,2026-12-08T19:21:45Z,3
+48140454408,B,main,1,measure,147741654702,dast,10,Stop the application,success,2026-12-08T19:21:45Z,2026-12-08T19:21:46Z,1
+48140454408,B,main,1,measure,147741654702,dast,20,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:21:46Z,2026-12-08T19:21:46Z,0
+48140454408,B,main,1,measure,147741654702,dast,21,Complete job,success,2026-12-08T19:21:46Z,2026-12-08T19:21:46Z,0
+48140454408,B,main,1,measure,147741654867,sbom,1,Set up job,success,2026-12-08T19:20:12Z,2026-12-08T19:20:13Z,1
+48140454408,B,main,1,measure,147741654867,sbom,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:20:13Z,2026-12-08T19:20:14Z,1
+48140454408,B,main,1,measure,147741654867,sbom,3,Download image archive,success,2026-12-08T19:20:14Z,2026-12-08T19:20:17Z,3
+48140454408,B,main,1,measure,147741654867,sbom,4,Pull tool images,success,2026-12-08T19:20:17Z,2026-12-08T19:20:23Z,6
+48140454408,B,main,1,measure,147741654867,sbom,5,"Syft (SPDX JSON, CycloneDX JSON)",success,2026-12-08T19:20:23Z,2026-12-08T19:20:24Z,1
+48140454408,B,main,1,measure,147741654867,sbom,6,Upload SBOM,success,2026-12-08T19:20:24Z,2026-12-08T19:20:25Z,1
+48140454408,B,main,1,measure,147741654867,sbom,7,"Check SBOM (files, schema, content, commit)",success,2026-12-08T19:20:25Z,2026-12-08T19:20:26Z,1
+48140454408,B,main,1,measure,147741654867,sbom,14,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:20:26Z,2026-12-08T19:20:26Z,0
+48140454408,B,main,1,measure,147741654867,sbom,15,Complete job,success,2026-12-08T19:20:26Z,2026-12-08T19:20:26Z,0
+48140454408,B,main,1,measure,147742820423,report,1,Set up job,success,2026-12-08T19:21:51Z,2026-12-08T19:21:52Z,1
+48140454408,B,main,1,measure,147742820423,report,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:21:52Z,2026-12-08T19:21:53Z,1
+48140454408,B,main,1,measure,147742820423,report,3,Download reports,success,2026-12-08T19:21:53Z,2026-12-08T19:21:55Z,2
+48140454408,B,main,1,measure,147742820423,report,4,Pull tool image,success,2026-12-08T19:21:55Z,2026-12-08T19:21:58Z,3
+48140454408,B,main,1,measure,147742820423,report,5,Aggregate findings,success,2026-12-08T19:21:58Z,2026-12-08T19:22:02Z,4
+48140454408,B,main,1,measure,147742820423,report,6,Upload findings.json,success,2026-12-08T19:22:02Z,2026-12-08T19:22:04Z,2
+48140454408,B,main,1,measure,147742820423,report,12,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:22:04Z,2026-12-08T19:22:04Z,0
+48140454408,B,main,1,measure,147742820423,report,13,Complete job,success,2026-12-08T19:22:04Z,2026-12-08T19:22:04Z,0
+48140454408,B,main,1,measure,147742820477,attest / attest,1,Set up job,success,2026-12-08T19:21:50Z,2026-12-08T19:21:51Z,1
+48140454408,B,main,1,measure,147742820477,attest / attest,2,Check inputs,success,2026-12-08T19:21:51Z,2026-12-08T19:21:51Z,0
+48140454408,B,main,1,measure,147742820477,attest / attest,3,Download SBOM,success,2026-12-08T19:21:51Z,2026-12-08T19:21:52Z,1
+48140454408,B,main,1,measure,147742820477,attest / attest,4,Log in to GHCR,success,2026-12-08T19:21:52Z,2026-12-08T19:21:52Z,0
+48140454408,B,main,1,measure,147742820477,attest / attest,5,Attest build provenance,success,2026-12-08T19:21:52Z,2026-12-08T19:21:57Z,5
+48140454408,B,main,1,measure,147742820477,attest / attest,6,Attest SBOM (SPDX),success,2026-12-08T19:21:57Z,2026-12-08T19:22:03Z,6
+48140454408,B,main,1,measure,147742820477,attest / attest,7,Log out of GHCR,success,2026-12-08T19:22:03Z,2026-12-08T19:22:03Z,0
+48140454408,B,main,1,measure,147742820477,attest / attest,8,Summary,success,2026-12-08T19:22:03Z,2026-12-08T19:22:03Z,0
+48140454408,B,main,1,measure,147742820477,attest / attest,9,Complete job,success,2026-12-08T19:22:03Z,2026-12-08T19:22:03Z,0
+48140454408,B,main,1,measure,147743028762,verify,1,Set up job,success,2026-12-08T19:22:07Z,2026-12-08T19:22:08Z,1
+48140454408,B,main,1,measure,147743028762,verify,2,Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:22:08Z,2026-12-08T19:22:09Z,1
+48140454408,B,main,1,measure,147743028762,verify,3,"Install gh (pinned tarball, as on the instance)",success,2026-12-08T19:22:09Z,2026-12-08T19:22:10Z,1
+48140454408,B,main,1,measure,147743028762,verify,4,Verify the attestation (positive and negative cases),success,2026-12-08T19:22:10Z,2026-12-08T19:22:23Z,13
+48140454408,B,main,1,measure,147743028762,verify,8,Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1,success,2026-12-08T19:22:23Z,2026-12-08T19:22:23Z,0
+48140454408,B,main,1,measure,147743028762,verify,9,Complete job,success,2026-12-08T19:22:23Z,2026-12-08T19:22:23Z,0

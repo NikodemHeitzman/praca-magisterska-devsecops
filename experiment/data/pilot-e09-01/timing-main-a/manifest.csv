@@ -1,0 +1,3 @@
+run_id,variant,trigger,seq,role
+48136631196,A,main,0,warmup
+48137070984,A,main,1,measure
