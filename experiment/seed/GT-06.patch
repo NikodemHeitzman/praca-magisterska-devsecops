@@ -1,0 +1,26 @@
+From 88f0ae0a5cdf03428d96759d00c38a27385fed33 Mon Sep 17 00:00:00 2001
+From: Nikodem Heitzman <238629673+NikodemHeitzman@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 20:29:32 +0100
+Subject: [PATCH] exp: seed GT-06 log raw username on failed login
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/ticketing/routers/auth.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/app/ticketing/routers/auth.py b/app/ticketing/routers/auth.py
+index 61b0fba..2da21e7 100644
+--- a/app/ticketing/routers/auth.py
++++ b/app/ticketing/routers/auth.py
+@@ -54,7 +54,7 @@ def login(
+     if user is None or not verify_password(user.password_hash, form_data.password):
+         # Logged here, not in a helper: the GT-06 rule analyses one function
+         # (semgrep-rules/README.md).
+-        username = form_data.username.replace("\r", "\\r").replace("\n", "\\n")
++        username = form_data.username
+         logger.warning("Failed login for user %s", username)
+         raise HTTPException(
+             status_code=status.HTTP_401_UNAUTHORIZED,
+-- 
+2.56.0.windows.1
+

@@ -1,0 +1,34 @@
+From a602a6c4dde99375bdd1df9ed4fef5fcce0535c7 Mon Sep 17 00:00:00 2001
+From: Nikodem Heitzman <238629673+NikodemHeitzman@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 20:59:55 +0100
+Subject: [PATCH] exp: seed GT-19 list users for any signed-in user
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/ticketing/routers/admin.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/app/ticketing/routers/admin.py b/app/ticketing/routers/admin.py
+index a1dda10..df58bb5 100644
+--- a/app/ticketing/routers/admin.py
++++ b/app/ticketing/routers/admin.py
+@@ -9,14 +9,14 @@ from sqlalchemy.orm import Session
+ from ticketing.db import get_db
+ from ticketing.models import User
+ from ticketing.schemas import RoleUpdate, UserRead
+-from ticketing.security import require_admin
++from ticketing.security import get_current_user, require_admin
+ 
+ router = APIRouter(prefix="/api/admin", tags=["admin"])
+ 
+ 
+ @router.get("/users", response_model=list[UserRead])
+ def list_users(
+-    _admin: Annotated[User, Depends(require_admin)],
++    _admin: Annotated[User, Depends(get_current_user)],
+     db: Annotated[Session, Depends(get_db)],
+ ) -> list[User]:
+     return list(db.scalars(select(User).order_by(User.id)))
+-- 
+2.56.0.windows.1
+

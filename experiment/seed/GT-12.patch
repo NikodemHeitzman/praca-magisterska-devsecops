@@ -1,0 +1,26 @@
+From c8df659c9bbef3656af990214c2d29255336a855 Mon Sep 17 00:00:00 2001
+From: Nikodem Heitzman <238629673+NikodemHeitzman@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 20:30:59 +0100
+Subject: [PATCH] exp: seed GT-12 allow any CORS origin
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/ticketing/main.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/app/ticketing/main.py b/app/ticketing/main.py
+index 1c3117f..63d1873 100644
+--- a/app/ticketing/main.py
++++ b/app/ticketing/main.py
+@@ -26,7 +26,7 @@ app = FastAPI(title="Ticketing", version="0.1.0")
+ # matches this form only. Bearer tokens, no cookies, so no credentials.
+ app.add_middleware(
+     CORSMiddleware,
+-    allow_origins=settings.cors_origins,
++    allow_origins=["*"],
+     allow_credentials=False,
+     allow_methods=["GET", "POST", "PATCH", "DELETE"],
+     allow_headers=["Authorization", "Content-Type"],
+-- 
+2.56.0.windows.1
+
