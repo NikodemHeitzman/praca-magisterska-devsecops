@@ -87,7 +87,7 @@ Wymagania:
 - Docker Desktop (sprawdzenie `GT-02` Gitleaksem),
 - bez `--dry-run`: zalogowany GitHub CLI (`gh auth status`).
 
-Gałęzie bazowe `exp/variant-a` i `exp/variant-b` powstają z czystej wersji aplikacji oznaczonej tagiem `exp-clean-v1` połączonej z definicją potoku odpowiedniego wariantu (`pipeline-a-v1` dla wariantu A oraz `pipeline-b-v2` dla wariantu B). Gałęzie bazowe nie zawierają katalogu `experiment/seed/`: usuwa go osobny commit, taki sam w obu wariantach ([ADR-0055](../../docs/adr/0055-format-latek-katalogu.md)). Szczegółowa procedura przygotowania gałęzi bazowych przed serią zostanie opisana w zadaniu E09-01.
+Gałęzie bazowe `exp/variant-a` i `exp/variant-b` powstają z czystej wersji aplikacji oznaczonej tagiem `exp-clean-v1` połączonej z definicją potoku odpowiedniego wariantu (`pipeline-a-v1` dla wariantu A oraz `pipeline-b-v2` dla wariantu B). Gałęzie bazowe nie zawierają katalogu `experiment/seed/`: usuwa go osobny commit, taki sam w obu wariantach ([ADR-0055](../../docs/adr/0055-format-latek-katalogu.md)). Procedura: sekcja [Gałęzie bazowe](#gałęzie-bazowe).
 
 Próba na sucho (gałęzie prób tylko lokalnie, bez push i PR):
 
@@ -121,6 +121,44 @@ Co robi skrypt dla każdej pozycji:
 Pola rekordu: `series`, `variant`, `item`, `branch`, `base_sha`, `head_sha`, `pr_number`, `created_utc`, `patch_sha256` (skrót użytego pliku łatki; dla `GT-02` `null`), `secret_sha256` (tylko `GT-02`).
 
 **Zamknięcie próby (`PROTOCOL`, 3.1):** po zakończeniu wszystkich przebiegów CI i zebraniu wyników do danych serii pull request zamyka się **bez scalania** wraz z usunięciem gałęzi zdalnej i lokalnej (`gh pr close <nr> --delete-branch`). Dla pojedynczych prób pilotażowych wykonuje się to ręcznie, a dla pełnych serii zbiorczo skryptem zbierającym wyniki w E09.
+
+## Gałęzie bazowe
+
+Decyzje autora z 2026-12-08 ([ADR-0062](../../docs/adr/0062-galezie-bazowe-wariantow.md)). Obie gałęzie powstają z tagu `exp-clean-v1`:
+
+- **wspólny commit**: `exp-clean-v1` bez `experiment/seed/`; jeden obiekt commita, z którego wychodzą oba warianty,
+- **`exp/variant-b`** = wspólny commit (`.github/` w `exp-clean-v1` jest identyczny z `pipeline-b-v2`),
+- **`exp/variant-a`** = wspólny commit + commit, który zastępuje cały katalog `.github/` jego stanem z `pipeline-a-v1`.
+
+Polecenia (Git Bash, z katalogu repozytorium). Commity powstają na tymczasowym indeksie, bez zmian w drzewie roboczym, więc konwersja końców linii (`core.autocrlf`) nie zmienia plików:
+
+```bash
+export MSYS_NO_PATHCONV=1   # Git Bash: bez tego 'gałąź:ścieżka' jest zamieniane na ścieżkę Windows
+export GIT_INDEX_FILE=$(mktemp -u)
+git read-tree exp-clean-v1
+git rm --cached -r -q experiment/seed
+c1=$(git commit-tree "$(git write-tree)" -p 'exp-clean-v1^{commit}' \
+  -m "exp: remove seed patches from experiment base branches (E09-01)")
+git rm --cached -r -q .github
+git read-tree --prefix=.github/ 'pipeline-a-v1:.github'
+c2=$(git commit-tree "$(git write-tree)" -p "$c1" \
+  -m "exp: variant A .github/ from pipeline-a-v1 (E09-01)")
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+git branch exp/variant-b "$c1"
+git branch exp/variant-a "$c2"
+```
+
+Kontrole przed wypchnięciem (każda para musi mieć ten sam identyfikator drzewa, a diff musi być pusty):
+
+```bash
+git rev-parse exp/variant-a:.github pipeline-a-v1:.github
+git rev-parse exp/variant-b:.github pipeline-b-v2:.github
+git rev-parse exp/variant-a:app exp/variant-b:app exp-clean-v1:app
+git diff --stat exp/variant-a exp/variant-b -- . ':!.github'
+git diff --name-only exp-clean-v1 exp/variant-b | grep -v '^experiment/seed/'
+```
+
+Gałęzie utworzone 2026-12-08: wspólny commit `b8f236a` (`exp/variant-b`), `exp/variant-a` = `dc5ed74`. Przy odtworzeniu identyfikatory commitów będą inne (data, autor commita), a identyfikatory drzew te same. Ochrona gałęzi: rulesety `exp-variant-a` i `exp-variant-b` w [`infra/github/rulesets/`](../../infra/github/rulesets/) ([`docs/ustawienia-github.md`](../../docs/ustawienia-github.md)). Wypchnięcie gałęzi bazowej uruchamia potok wariantu na pushu (budowa i publikacja obrazu pod tagiem gałęzi); te przebiegi są przebiegami kontrolnymi pilotażu, nie danymi serii.
 
 ## Odtworzenie i sprawdzenie plików łatek
 
@@ -160,4 +198,4 @@ Procedura składania wersji zbiorczej:
 ## Uwagi
 
 - PR Dependabota `#61` (`app/Dockerfile`) i `#40` (`devsecops-ci.yml`) zmieniają pliki, na których stoją łatki `GT-08`, `GT-09` i `GT-15-b`–`GT-17-b`. Decyzja autora (2026-12-08): nie scalać do końca serii.
-- Ustawienia repozytorium `sha_pinning_required` i `allowed_actions: selected` działają w obu wariantach, więc workflow `GT-16` zablokuje platforma także w A. Sposób liczenia: E09-01.
+- Ustawienia repozytorium `sha_pinning_required` i `allowed_actions: selected` działają w obu wariantach, więc workflow `GT-16` zablokuje platforma także w A. Decyzja autora z 2026-12-08 (E09-01, D2): wynik zapisujemy jako osobną klasę „zablokowana przez platformę (K8)” w A i B; skuteczność B oceniamy po decyzji bramki `workflow-lint`; ostateczną regułę liczenia zapisujemy w `PROTOCOL.md` po obserwacji w pilotażu, przed serią właściwą.
