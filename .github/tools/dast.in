@@ -1,6 +1,0 @@
-# Tools of the dast job (E07-10, ADR-0051), installed in python:3.14-slim (PYTHON_IMAGE).
-# ZAP runs from its image; only the gate script needs a package: PyYAML (it reads
-# .github/gate-exceptions.yaml).
-# Compiled into dast.txt with hashes:
-#   uv pip compile dast.in -o dast.txt --generate-hashes --python-version 3.14 --python-platform linux --exclude-newer <7 days ago>
-pyyaml
