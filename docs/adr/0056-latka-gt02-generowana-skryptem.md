@@ -1,7 +1,7 @@
 # 0056. Łatka GT-02 generowana przez skrypt nakładania, bez pliku `.patch` z sekretem w repozytorium, skrót SHA-256 wartości w danych
 
 - **Status:** przyjęty
-- **Data:** 2026-12-01
+- **Data:** 2026-12-01; uzupełnienie konsekwencji 2026-12-08 (decyzje autora o skrypcie)
 - **Decydujący:** autor pracy, po rekomendacji agenta
 - **Powiązane:** [0055](0055-format-latek-katalogu.md) (zastępuje ją w części dotyczącej GT-02), [0044](0044-skanowanie-sekretow.md) (Gitleaks), [0052](0052-polityka-wyjatkow-bramek.md) (wyjątki), [0054](0054-zamrozenie-wariantu-b.md) (`pipeline-b-v1`), [0004](0004-publiczne-repozytorium.md), zadanie E04-04, `experiment/ground-truth.yaml` (GT-02), `experiment/PROTOCOL.md` (P3, P4, 3.1, 4.1), [dziennik 2026-12-01](../log/2026-12-01.md)
 
@@ -58,14 +58,20 @@ Skrypt i opis postaci łatki przygotowuje autor (E04-04, ADR-0055).
 - (+) `main` i `experiment/data/` nie zawierają wartości sekretu, nawet fikcyjnej.
 - (−) GT-02 jest jedyną pozycją bez pliku `.patch`. Opis w `experiment/seed/` musi być na tyle dokładny, żeby skrypt wytworzył tę samą postać co w katalogu (przypisanie, nie pole klasy ustawień z adnotacją typu; ADR-0044, `ground-truth.yaml`).
 - (−) Wartość różni się między seriami (np. pilotaż a seria właściwa). Postać zmiany jest ta sama.
-- (−) Wartość trafia do repozytorium na czas próby: gałęzie prób GT-02 i ich pull requesty zawierają commit z sekretem. Gałąź próby jest usuwana po próbie (PROTOCOL 3.1), ale GitHub zachowuje commity zamkniętych pull requestów (`refs/pull/<N>/head`). TODO: zweryfikować w dokumentacji GitHub, czy i jak długo commit pozostaje dostępny.
+- (−) Wartość trafia do repozytorium na czas próby: gałęzie prób GT-02 i ich pull requesty zawierają commit z sekretem. Gałąź próby jest usuwana po próbie (PROTOCOL 3.1), ale commit nadal jest dostępny. Według dokumentacji GitHub o usuwaniu danych wrażliwych z repozytorium taki commit pozostaje osiągalny przez pull requesty, które się do niego odwołują, i przez skrót commita. Referencje `refs/pull/` są tylko do odczytu, więc właściciel nie usunie ich zwykłym `git push`. Pomaga tylko zgłoszenie do GitHub Support, a Support pomaga wyłącznie wtedy, gdy ryzyka nie da się ograniczyć rotacją danych uwierzytelniających. Dokumentacja nie podaje okresu przechowywania. Kopie zostają też w forkach i klonach. Wniosek dla eksperymentu: wartość GT-02 trzeba traktować jako ujawnioną na stałe. Jest to dopuszczalne, bo wartość jest fikcyjna, nie działa w żadnym środowisku i każda seria ma nową.
 - (−) Wersja zbiorcza A obejmuje wszystkie pozycje, które przeszły potok A (PROTOCOL 4.1), więc GT-02 zostanie scalona do `exp/variant-a` i zostanie w historii tej gałęzi. Wartość jest fikcyjna i nie jest używana poza eksperymentem.
 - (−) Bez gałęzi `seed/GT-02` z wartością sekretu przegląd łatki GT-02 odbywa się na opisie postaci i na gałęzi próby.
-- Do ustalenia przy skrypcie (rekomendacje agenta, bez decyzji autora): skrypt generuje jedną wartość na serię i nakłada ją na obie gałęzie bazowe; sprawdza Gitleaksem z obrazu potoku, że wygenerowana wartość daje zgłoszenie (entropia, brak słów ze stopwords), i przy braku zgłoszenia generuje nową; zapisuje skrót SHA-256 w danych próby (format: E09). TODO: zweryfikować przy skrypcie (E04-04).
+- Skrypt nakładania (`experiment/seed/apply_seed.py`, E04-04). Rekomendacje agenta przyjęte przez autora 2026-12-08:
+  - **Jedna wartość na serię.** Skrypt generuje wartość przy pierwszej próbie GT-02 w serii (`secrets.token_urlsafe(30)`, około 40 znaków). Zapisuje ją poza repozytorium, w pliku stanu `gt02-<seria>.secret` (Windows: `%LOCALAPPDATA%\devsecops-thesis-seed\`, inne systemy: `$XDG_STATE_HOME` albo `~/.local/state`). Przy próbie drugiego wariantu tej samej serii używa tej samej wartości. Zmiana ma postać z katalogu: na końcu `app/ticketing/config.py` dwie puste linie i przypisanie `JWT_SECRET = "<wartość>"`.
+  - **Sprawdzenie Gitleaksem.** Przed zapisaniem wartości skrypt skanuje linię z przypisaniem Gitleaksem z obrazu `GITLEAKS_IMAGE` z workflow na `main` (`gitleaks dir`, przez Dockera). Gdy obrazu nie ma, używa lokalnego `gitleaks`. Wartość, której Gitleaks nie zgłasza, odrzuca i losuje nową, najwyżej 25 razy. Gdy nie ma ani Dockera, ani lokalnego Gitleaksa, skrypt zapisuje wartość bez sprawdzenia i wypisuje komunikat `[INFO]`. To odstępstwo od rekomendacji, więc serię właściwą uruchamia się z Dockerem. Sprawdzenie z Dockerem przetestowano 2026-12-08 (bez lokalnego `gitleaks`), w tymczasowym klonie:
+    - wartość z `token_urlsafe(30)` dostaje zgłoszenie, a wartości słabe (`changeme` i 40 razy `a`) nie, więc skrypt by je odrzucił;
+    - Gitleaks w trybie `git`, z parametrami jak w bramce `secrets`, zgłasza 1 wyciek w zakresie `exp/variant-b..exp/trial-b-GT-02` (kod 2), a w zakresie próby GT-01 nic.
+  - **Format zapisu: `trials.jsonl`.** Każda próba dopisuje rekord JSON do `experiment/data/<seria>/trials.jsonl` (przy `--dry-run` do `trials-dry-run.jsonl`, którego się nie commituje). Rekord GT-02 zawiera pole `secret_sha256`, a rekordy pozostałych pozycji pole `patch_sha256`. Takie same `secret_sha256` w rekordach A i B jednej serii potwierdzają, że oba warianty dostały tę samą wartość.
 - ADR-0055 obowiązuje dla pozostałych pozycji. Jego status: „przyjęty; GT-02 zastąpiony przez 0056”.
 
 ## Źródła
 
 - Materiał wewnętrzny: `experiment/ground-truth.yaml` (GT-02), `experiment/PROTOCOL.md` (P3, P4, 3.1, 4.1), `.github/workflows/devsecops-ci.yml` (job `secrets`, stan z `pipeline-b-v1`), ADR-0044, ADR-0054, ADR-0055.
 - Sprawdzenie lokalne 2026-12-01: Gitleaks 8.30.1 (obraz `GITLEAKS_IMAGE` z `devsecops-ci.yml`), `gitleaks dir` na łatce z `test/e07-03-gt02-negative` wyeksportowanej przez `git format-patch`: 1 zgłoszenie `generic-api-key`. Kopia łatki i raport usunięte po sprawdzeniu.
-- Źródeł zewnętrznych nie użyto.
+- Uzupełnienie 2026-12-08: `experiment/seed/apply_seed.py`, próba na sucho w tymczasowym klonie ([dziennik 2026-12-08](../log/2026-12-08.md)).
+- GitHub Docs, „Removing sensitive data from a repository”, sekcje „About sensitive data exposure”, „Side effects of rewriting history” i „Fully removing the data from GitHub”: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository (dostęp 2026-12-08; strona nie podaje daty aktualizacji).
