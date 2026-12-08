@@ -58,6 +58,21 @@ variable "root_volume_size" {
   default     = 20
 }
 
+# Who may reach the app on port 80. The experiment sessions pass the author's address
+# (-var=app_ingress_cidr=<IP>/32), because the aggregate versions deploy exploitable items
+# (experiment/PROTOCOL.md, section 6, safeguard 2). The default keeps the IaC scan of the clean
+# tree as it was before the series (CKV_AWS_260 exception in .github/gate-exceptions.yaml).
+variable "app_ingress_cidr" {
+  description = "IPv4 CIDR allowed to reach the app on port 80; the author's /32 during experiment sessions."
+  type        = string
+  default     = "0.0.0.0/0"
+
+  validation {
+    condition     = can(cidrhost(var.app_ingress_cidr, 0)) && !strcontains(var.app_ingress_cidr, ":")
+    error_message = "app_ingress_cidr must be an IPv4 CIDR, e.g. 203.0.113.7/32."
+  }
+}
+
 # Deployment in the pull model (docs/adr/0033-mechanizm-wdrozenia-pull.md).
 variable "deploy_branch" {
   description = "Base branch of the experiment variant whose GHCR tag the instance follows; one variant per session (experiment/PROTOCOL.md)."
