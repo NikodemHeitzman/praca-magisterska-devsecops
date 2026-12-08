@@ -21,11 +21,13 @@ Token: GH_TOKEN or GITHUB_TOKEN, otherwise `gh auth token`. Standard library onl
 
 import argparse
 import csv
+import http.client
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -118,12 +120,31 @@ def build_request(url, token):
     return req
 
 
-def http_get(url, token):
-    try:
-        with urllib.request.urlopen(build_request(url, token), timeout=60) as resp:
-            return resp.read()
-    except urllib.error.HTTPError as e:
-        raise CollectError(f"GET {url}: HTTP {e.code}") from e
+# Network failures worth another try: a connection cut mid-download (http.client.IncompleteRead
+# while reading logs.zip, pilot E09-01), a reset or timeout, and server-side HTTP errors.
+# A 4xx answer is final. HTTPError is a URLError, so it is handled first.
+TRANSIENT_ERRORS = (http.client.HTTPException, ConnectionError, TimeoutError, urllib.error.URLError)
+RETRY_HTTP_CODES = {500, 502, 503, 504}
+ATTEMPTS = 3
+
+
+def http_get(url, token, attempts=ATTEMPTS, sleep=time.sleep):
+    """GET with up to `attempts` tries for transient failures (waits 2 s, then 4 s)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(build_request(url, token), timeout=60) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_HTTP_CODES or attempt == attempts:
+                raise CollectError(f"GET {url}: HTTP {e.code}") from e
+            reason = f"HTTP {e.code}"
+        except TRANSIENT_ERRORS as e:
+            if attempt == attempts:
+                why = f"{type(e).__name__} after {attempts} attempt(s)"
+                raise CollectError(f"GET {url}: {why}") from e
+            reason = type(e).__name__
+        print(f"GET {url}: {reason}, retrying ({attempt}/{attempts})", file=sys.stderr)
+        sleep(2 ** attempt)
 
 
 def fetch_run(repo, run_id, token):

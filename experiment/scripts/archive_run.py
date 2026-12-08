@@ -24,6 +24,9 @@ Usage:
          [--skip NAME ...] [--force]
   python experiment/scripts/archive_run.py RUN_ID [RUN_ID ...] --out DIR --verify   # no network
 
+The run is written to OUT/.<run_id>.partial/ and moved to OUT/<run_id>/ only when complete;
+a failed run leaves nothing behind. Transient network errors are retried (collect_timings.http_get).
+
 Token: GH_TOKEN or GITHUB_TOKEN, otherwise `gh auth token`. Standard library only.
 """
 
@@ -161,12 +164,29 @@ def fetch_logs(repo, run, token):
 
 
 def archive_run(repo, run_id, out, skip, token, force=False):
+    """Archive one run into OUT/<run_id>/ all at once: the files are written to a hidden
+    OUT/.<run_id>.partial/ and moved into place only after SHA256SUMS, so a failed download
+    leaves no incomplete directory (pilot E09-01), and --force keeps the old archive until the
+    new one is complete."""
     dest = out / str(run_id)
+    if dest.exists() and not force:
+        raise ArchiveError(f"{dest} exists; use --force to archive the run again")
+    partial = out / f".{run_id}.partial"
+    if partial.exists():
+        shutil.rmtree(partial)
+    partial.mkdir(parents=True)
+    try:
+        manifest = build_archive(repo, run_id, partial, skip, token)
+    except BaseException:
+        shutil.rmtree(partial, ignore_errors=True)
+        raise
     if dest.exists():
-        if not force:
-            raise ArchiveError(f"{dest} exists; use --force to archive the run again")
         shutil.rmtree(dest)
-    dest.mkdir(parents=True)
+    partial.rename(dest)
+    return manifest
+
+
+def build_archive(repo, run_id, dest, skip, token):
 
     run = json.loads(http_get(f"{API}/repos/{repo}/actions/runs/{run_id}", token))
     if run.get("status") != "completed":

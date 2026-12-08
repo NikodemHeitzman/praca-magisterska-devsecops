@@ -323,3 +323,4 @@ Pilotaż z 2026-12-08 (P5, dane: [`data/pilot-e09-01/`](data/pilot-e09-01/README
 | 10 | limit czasu `build` 15 min w A i 20 min w B | opis przy K2 | 5.1, K2 |
 | 11 | wartość GT-02 w raportach Bandita i code scanning | archiwum bez zmian (D9), opis w ograniczeniach | 6, zabezpieczenie 5 |
 | 12 | bramka `secrets` zablokowała PR z danymi pilotażu (Gitleaks na polu ze skrótem SHA-256) | pole `gt02_sha256` w rekordach prób, bez wyjątku w bramce (D10) | `seed/apply_seed.py` |
+| 13 | zerwane połączenie przy pobieraniu `logs.zip` (sesja AWS) przerwało `archive_run.py` tracebackiem i zostawiło niepełny katalog przebiegu | ponawianie do 3 razy przy zerwanym połączeniu, przekroczonym czasie i HTTP 5xx (wspólne `http_get`, też w `collect_timings.py`); archiwum przez katalog tymczasowy, przenoszone po zapisaniu sum | P4, `scripts/archive_run.py`, `scripts/collect_timings.py` |
