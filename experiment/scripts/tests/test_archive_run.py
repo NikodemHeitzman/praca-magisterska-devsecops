@@ -5,6 +5,7 @@ Run: uv run --no-project --with pyyaml python -m unittest discover -s experiment
 
 import hashlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -112,6 +113,56 @@ class LogsTest(unittest.TestCase):
 
     def test_logs_returned(self):
         self.assertEqual(self.run_logs("success", lambda url, token: b"zip"), b"zip")
+
+
+class AtomicArchiveTest(unittest.TestCase):
+    """A failed download leaves no directory; --force keeps the old archive until it succeeds."""
+
+    RUN = {"id": 7, "status": "completed", "conclusion": "success", "html_url": "u"}
+
+    def getter(self, logs_fail):
+        def get(url, token):
+            if url.endswith("/actions/runs/7"):
+                return json.dumps(self.RUN).encode()
+            if "/artifacts?" in url:
+                return json.dumps({"total_count": 1, "artifacts": [artifact("sbom")]}).encode()
+            if url.endswith("/artifacts/1/zip"):
+                return make_zip({"sbom.json": "{}"})
+            if url.endswith("/logs"):
+                if logs_fail:
+                    raise archive_run.CollectError("GET logs: IncompleteRead after 3 attempt(s)")
+                return make_zip({"1_lint.txt": "log"})
+            raise AssertionError(url)
+        return get
+
+    def archive(self, out, logs_fail=False, force=False):
+        with mock.patch.object(archive_run, "http_get", self.getter(logs_fail)):
+            return archive_run.archive_run("o/r", 7, out, set(), "t", force)
+
+    def test_complete_archive_is_moved_into_place(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            m = self.archive(out)
+            self.assertEqual(m["files"], 4)  # run.json, sbom.zip, logs.zip, archive.json
+            self.assertEqual(archive_run.verify_sums(out / "7"), [])
+            self.assertEqual([p.name for p in out.iterdir()], ["7"])
+
+    def test_failed_download_leaves_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            with self.assertRaises(archive_run.CollectError):
+                self.archive(out, logs_fail=True)
+            self.assertEqual(list(out.iterdir()), [])
+
+    def test_force_keeps_old_archive_when_new_one_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self.archive(out)
+            before = (out / "7" / "SHA256SUMS").read_text(encoding="utf-8")
+            with self.assertRaises(archive_run.CollectError):
+                self.archive(out, logs_fail=True, force=True)
+            self.assertEqual((out / "7" / "SHA256SUMS").read_text(encoding="utf-8"), before)
+            self.assertEqual([p.name for p in out.iterdir()], ["7"])
 
 
 if __name__ == "__main__":

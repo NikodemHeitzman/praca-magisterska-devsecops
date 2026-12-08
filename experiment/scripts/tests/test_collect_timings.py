@@ -7,11 +7,15 @@ Run: python -m unittest discover -s experiment/scripts/tests
 """
 
 import copy
+import http.client
+import io
 import json
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -150,6 +154,60 @@ class FromRaw(unittest.TestCase):
             runs = (out / "runs.csv").read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(runs), 2)
             self.assertIn(",75,74,1", runs[1])
+
+
+class Response(io.BytesIO):
+    """urlopen() result: a context manager whose read() returns the body."""
+
+
+def urlopen_sequence(*outcomes):
+    """A fake urlopen: each call raises the next exception or returns the next body."""
+    calls = []
+
+    def fake(req, timeout):
+        outcome = outcomes[len(calls)]
+        calls.append(req.full_url)
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return Response(outcome)
+    return fake, calls
+
+
+def http_error(code):
+    return urllib.error.HTTPError("https://api.github.com/x", code, "error", {}, io.BytesIO())
+
+
+class HttpGetTest(unittest.TestCase):
+    def get(self, *outcomes, attempts=3):
+        fake, calls = urlopen_sequence(*outcomes)
+        waits = []
+        with (mock.patch.object(ct.urllib.request, "urlopen", fake),
+              mock.patch("sys.stderr", io.StringIO())):
+            try:
+                body = ct.http_get("https://api.github.com/x", "t", attempts, waits.append)
+                return body, calls, waits
+            except ct.CollectError as e:
+                return e, calls, waits
+
+    def test_retries_a_cut_connection(self):
+        body, calls, waits = self.get(http.client.IncompleteRead(b"part"), b"zip")
+        self.assertEqual((body, len(calls), waits), (b"zip", 2, [2]))
+
+    def test_retries_server_errors_and_resets(self):
+        body, calls, waits = self.get(http_error(502), ConnectionResetError(), b"ok")
+        self.assertEqual((body, len(calls), waits), (b"ok", 3, [2, 4]))
+
+    def test_gives_up_after_the_last_attempt(self):
+        err, calls, _ = self.get(TimeoutError(), TimeoutError(), TimeoutError())
+        self.assertIsInstance(err, ct.CollectError)
+        self.assertIn("TimeoutError after 3 attempt(s)", str(err))
+        self.assertEqual(len(calls), 3)
+
+    def test_client_errors_are_not_retried(self):
+        err, calls, waits = self.get(http_error(404), b"never")
+        self.assertIsInstance(err, ct.CollectError)
+        self.assertIsInstance(err.__cause__, urllib.error.HTTPError)
+        self.assertEqual((len(calls), waits), (1, []))
 
 
 if __name__ == "__main__":

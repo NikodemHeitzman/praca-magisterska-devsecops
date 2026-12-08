@@ -87,7 +87,7 @@ Dla każdego przebiegu w `<katalog>/<run-id>/`:
 | `archive.json` | chwila archiwizacji, commit, gałąź, zdarzenie; dla każdego artefaktu id, rozmiar, termin wygaśnięcia, digest zipa z API i wynik porównania |
 | `SHA256SUMS` | SHA-256 pozostałych plików (format `sha256sum -c`) |
 
-Niezgodny digest albo uszkodzony zip kończy skrypt błędem. Istniejącego katalogu przebiegu skrypt nie nadpisuje bez `--force`. Wygasłe artefakty trafiają do `archive.json` ze statusem `expired`. Zipy nie są rozpakowane, bo zrzut reguł Semgrepa i sumy przy nazwach z `secrets` dawały fałszywe alarmy Gitleaks na `main` (ADR-0059, R6); Gitleaks pomija pliki binarne. Kontrola sum bez sieci: `archive_run.py <run-id> ... --out <katalog> --verify`.
+Niezgodny digest albo uszkodzony zip kończy skrypt błędem. Istniejącego katalogu przebiegu skrypt nie nadpisuje bez `--force`. Archiwum powstaje w ukrytym katalogu `.<run_id>.partial` i trafia na miejsce dopiero po zapisaniu `SHA256SUMS`, więc przerwana archiwizacja nie zostawia niepełnego katalogu, a `--force` zachowuje stare archiwum, dopóki nowe nie jest kompletne. Zerwane połączenie, przekroczony czas i błędy HTTP 5xx skrypt ponawia do 3 razy (`collect_timings.http_get`, wspólne dla obu skryptów); błędy 4xx nie są ponawiane. Wygasłe artefakty trafiają do `archive.json` ze statusem `expired`. Zipy nie są rozpakowane, bo zrzut reguł Semgrepa i sumy przy nazwach z `secrets` dawały fałszywe alarmy Gitleaks na `main` (ADR-0059, R6); Gitleaks pomija pliki binarne. Kontrola sum bez sieci: `archive_run.py <run-id> ... --out <katalog> --verify`.
 
 Przebiegi kontrolne tagów `pipeline-*` są w [`data/control-runs/`](data/control-runs/). Po każdym nowym tagu dopisz jego przebieg kontrolny.
 
