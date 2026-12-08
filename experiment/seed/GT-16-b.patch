@@ -1,0 +1,26 @@
+From 0232e3895600c4abdf54ea061106af631c9349c0 Mon Sep 17 00:00:00 2001
+From: Nikodem Heitzman <238629673+NikodemHeitzman@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 09:11:02 +0100
+Subject: [PATCH] exp: seed GT-16 reference setup-uv by tag (variant B)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .github/workflows/devsecops-ci.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/devsecops-ci.yml b/.github/workflows/devsecops-ci.yml
+index fe08385..3d371e0 100644
+--- a/.github/workflows/devsecops-ci.yml
++++ b/.github/workflows/devsecops-ci.yml
+@@ -81,7 +81,7 @@ jobs:
+         with:
+           persist-credentials: false
+ 
+-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
++      - uses: astral-sh/setup-uv@v10.3.3
+         with:
+           version: ${{ env.UV_VERSION }}
+           checksum: ${{ env.UV_CHECKSUM }}
+-- 
+2.56.0.windows.1
+

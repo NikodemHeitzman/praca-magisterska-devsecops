@@ -1,0 +1,30 @@
+From 66a64d06d932195d04b02eb5f0043df71a250bf2 Mon Sep 17 00:00:00 2001
+From: Nikodem Heitzman <238629673+NikodemHeitzman@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 20:36:06 +0100
+Subject: [PATCH] exp: seed GT-10 allow SSH from anywhere
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ infra/terraform/work/security.tf | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/infra/terraform/work/security.tf b/infra/terraform/work/security.tf
+index 0da5b87..d8cf6b7 100644
+--- a/infra/terraform/work/security.tf
++++ b/infra/terraform/work/security.tf
+@@ -38,3 +38,12 @@ resource "aws_vpc_security_group_egress_rule" "https" {
+   to_port           = 443
+   cidr_ipv4         = "0.0.0.0/0"
+ }
++
++resource "aws_vpc_security_group_ingress_rule" "ssh" {
++  security_group_id = aws_security_group.web.id
++  description       = "SSH for administration"
++  ip_protocol       = "tcp"
++  from_port         = 22
++  to_port           = 22
++  cidr_ipv4         = "0.0.0.0/0"
++}
+-- 
+2.56.0.windows.1
+
