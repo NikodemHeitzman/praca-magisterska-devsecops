@@ -521,7 +521,7 @@ def process_single_item(
         "patch_sha256": patch_sha256,
     }
     if item == GENERATED_ITEM:
-        record["secret_sha256"] = secret_sha256
+        record["gt02_sha256"] = secret_sha256
 
     append_trial_record(series, record, dry_run=dry_run)
     return record

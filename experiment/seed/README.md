@@ -72,9 +72,9 @@ Zwykłe przypisanie, nie pole klasy ustawień z adnotacją typu. Wartość:
   - inne systemy: `$XDG_STATE_HOME/devsecops-thesis-seed/` albo `~/.local/state/devsecops-thesis-seed/`,
 - sprawdzona Gitleaksem z obrazu potoku (`GITLEAKS_IMAGE` z workflow na `main`, przez Dockera; zapasowo lokalny `gitleaks`): skrypt przyjmuje tylko wartość, którą Gitleaks zgłasza, najwyżej 25 losowań. Bez Dockera i bez `gitleaks` skrypt zapisuje wartość bez sprawdzenia i wypisuje `[INFO]`, dlatego serię właściwą uruchamia się z Dockerem.
 
-W repozytorium nie ma wartości sekretu. W rekordzie próby jest tylko jej skrót SHA-256 (`secret_sha256`).
+W repozytorium nie ma wartości sekretu. W rekordzie próby jest tylko jej skrót SHA-256 (`gt02_sha256`).
 
-Plik stanu serii (`gt02-<seria>.secret`) należy zachować do czasu utworzenia prób dla **obu wariantów (A i B)** w danej serii oraz sprawdzenia zgodności `secret_sha256` w `trials.jsonl` (etap E09); po zatwierdzeniu danych serii plik można bezpiecznie usunąć.
+Plik stanu serii (`gt02-<seria>.secret`) należy zachować do czasu utworzenia prób dla **obu wariantów (A i B)** w danej serii oraz sprawdzenia zgodności `gt02_sha256` w `trials.jsonl` (etap E09); po zatwierdzeniu danych serii plik można bezpiecznie usunąć.
 
 ## Uruchamianie skryptu
 
@@ -118,7 +118,7 @@ Co robi skrypt dla każdej pozycji:
 4. bez `--dry-run`: wypycha gałąź i otwiera pull request do `exp/variant-<v>`,
 5. dopisuje rekord do `experiment/data/<seria>/trials.jsonl` (przy `--dry-run`: `trials-dry-run.jsonl`, nie commitować).
 
-Pola rekordu: `series`, `variant`, `item`, `branch`, `base_sha`, `head_sha`, `pr_number`, `created_utc`, `patch_sha256` (skrót użytego pliku łatki; dla `GT-02` `null`), `secret_sha256` (tylko `GT-02`).
+Pola rekordu: `series`, `variant`, `item`, `branch`, `base_sha`, `head_sha`, `pr_number`, `created_utc`, `patch_sha256` (skrót użytego pliku łatki; dla `GT-02` `null`), `gt02_sha256` (tylko `GT-02`).
 
 **Zamknięcie próby (`PROTOCOL`, 3.1):** po zakończeniu wszystkich przebiegów CI i zebraniu wyników do danych serii pull request zamyka się **bez scalania** wraz z usunięciem gałęzi zdalnej i lokalnej (`gh pr close <nr> --delete-branch`). Dla pojedynczych prób pilotażowych wykonuje się to ręcznie, a dla pełnych serii zbiorczo skryptem zbierającym wyniki w E09.
 
