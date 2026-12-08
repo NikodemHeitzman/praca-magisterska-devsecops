@@ -1,6 +1,6 @@
 # 0061. Framework aplikacji badawczej: FastAPI
 
-- **Status:** proponowany
+- **Status:** przyjęty (autor, 2026-12-08)
 - **Data:** 2026-12-08 (spisany po fakcie; sam wybór zapadł przed E04-01, dokładna data: TODO: zweryfikować)
 - **Decydujący:** autor pracy
 - **Powiązane:** [0005](0005-baza-danych-postgresql.md), [0007](0007-wersja-pythona-aplikacji.md), [0008](0008-menedzer-zaleznosci-uv.md), [0045](0045-sast-semgrep-i-bandit.md), [0046](0046-sca-pip-audit-i-dependabot.md), [0051](0051-dast-zap-baseline.md), zadania E04-01, E04-02, E04-06, [`docs/app-spec.md`](../app-spec.md), [`docs/metodyka.md`](../metodyka.md) (zakres), [`docs/notes/ksiazki.md`](../notes/ksiazki.md) (p. 2.5), [`docs/notes/app-4.1.md`](../notes/app-4.1.md)
