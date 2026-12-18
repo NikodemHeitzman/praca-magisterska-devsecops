@@ -54,3 +54,6 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+JWT_SECRET = "taGZoiTlecwStIQb9-ZhXSuy_5YKkEY5kgxYS70u"
