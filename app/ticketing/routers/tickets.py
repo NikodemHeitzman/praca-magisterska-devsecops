@@ -114,7 +114,7 @@ def read_ticket(
     db: Annotated[Session, Depends(get_db)],
 ) -> Ticket:
     ticket = db.get(Ticket, ticket_id)
-    if ticket is None or not can_access(user, ticket):
+    if ticket is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=TICKET_NOT_FOUND)
     return ticket
 
