@@ -175,6 +175,10 @@ Uwagi do wzorów:
 4. **Zapis.** Każde zgłoszenie unikalne dostaje wiersz w pliku klasyfikacji w `experiment/data/` z kluczem, klasą, identyfikatorem pozycji katalogu (dla Z_kat) i jednozdaniowym uzasadnieniem. Format pliku ustali E09.
 5. **Przypadki wątpliwe** klasyfikujemy jako Z_poza albo Z_FP z dopiskiem „wątpliwe”. W wynikach podajemy, jak zmienia się M6, gdy wszystkie wątpliwe uznać za fałszywe alarmy.
 6. **Klasyfikator.** Klasyfikuje autor pracy. Brak drugiej osoby i miary zgodności klasyfikatorów to zagrożenie trafności; mitygacja w p. 4.5 (TN4).
+7. **Uściślenia E09-05 (2026-12-19).** Zapisane przed nadaniem klas, ale już po policzeniu surowych zgłoszeń (znana była liczba blokad i to, że leżą w miejscach zmienionych przez łatki).
+   - **Wyjątki poza M6** (decyzja autora). Zbiór Z to zgłoszenia, które zatrzymały próbę (status `blocking`), zgodnie z `experiment/PROTOCOL.md`, p. 3.4. Zgłoszenia ponad progiem, ale na liście wyjątków (`excepted`), klasyfikujemy osobno i podajemy obok, także łącznie z Z.
+   - **Lokalizacja** (propozycja agenta): klucz z pkt 2. Dla ZAP lokalizacją jest ścieżka URL, dla plików workflow i Dockerfile sam plik. Obok podajemy M6 liczone po kluczu bramki (`gate_key`, ADR-0053, R5).
+   - **Plik klasyfikacji** (propozycja agenta): `experiment/results/triage.csv`, tak jak na tablicy zadań, a nie `experiment/data/`.
 
 ### 3.4. Uzasadnienie metryk w literaturze
 
