@@ -1,0 +1,17 @@
+{
+  "archived_at": "2026-12-18T13:44:32Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 50307584880,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50307584880",
+  "workflow_path": ".github/workflows/baseline-ci.yml",
+  "event": "pull_request",
+  "head_branch": "exp/trial-a-GT-02",
+  "head_sha": "c70455822efdb4c5c336ef71e680366608a4a054",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "run_created_at": "2026-12-18T13:43:07Z",
+  "artifacts": [],
+  "logs": {
+    "status": "archived"
+  }
+}

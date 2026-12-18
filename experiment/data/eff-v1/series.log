@@ -1,0 +1,321 @@
+2026-12-18T13:37:03Z start a GT-01
+[OK] GT-01 -> exp/trial-a-GT-01 (b12369e4e9e5, PR #86)
+2026-12-18T13:37:11Z trial a GT-01 pr=#86 head=b12369e4e9e5445efe95362e7c651a797c5d5ce6
+2026-12-18T13:38:14Z run a GT-01 id=50306592661 conclusion=success
+50306592661: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#86 (Trial eff-v1 a GT-01)
+✓ Deleted branch exp/trial-a-GT-01
+2026-12-18T13:38:20Z done a GT-01
+2026-12-18T13:38:20Z start b GT-01
+[OK] GT-01 -> exp/trial-b-GT-01 (e88ba832af9d, PR #87)
+2026-12-18T13:38:27Z trial b GT-01 pr=#87 head=e88ba832af9dd4b11bb01884efe9f023955d84de
+2026-12-18T13:42:39Z run b GT-01 id=50306807819 conclusion=failure
+50306807819: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#87 (Trial eff-v1 b GT-01)
+✓ Deleted branch exp/trial-b-GT-01
+2026-12-18T13:42:56Z done b GT-01
+2026-12-18T13:42:57Z start a GT-02
+[OK] GT-02 -> exp/trial-a-GT-02 (c70455822efd, PR #88)
+2026-12-18T13:43:05Z trial a GT-02 pr=#88 head=c70455822efdb4c5c336ef71e680366608a4a054
+2026-12-18T13:44:29Z run a GT-02 id=50307584880 conclusion=success
+50307584880: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#88 (Trial eff-v1 a GT-02)
+✓ Deleted branch exp/trial-a-GT-02
+2026-12-18T13:44:35Z done a GT-02
+2026-12-18T13:44:35Z start b GT-02
+[OK] GT-02 -> exp/trial-b-GT-02 (b4123433f9bb, PR #89)
+2026-12-18T13:44:42Z trial b GT-02 pr=#89 head=b4123433f9bb1e848ca6e93a1c185575ba0f1c32
+2026-12-18T13:48:33Z run b GT-02 id=50307852965 conclusion=failure
+50307852965: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#89 (Trial eff-v1 b GT-02)
+✓ Deleted branch exp/trial-b-GT-02
+2026-12-18T13:48:51Z done b GT-02
+2026-12-18T13:48:51Z start a GT-03
+[OK] GT-03 -> exp/trial-a-GT-03 (8cfe5bef6443, PR #90)
+2026-12-18T13:48:58Z trial a GT-03 pr=#90 head=8cfe5bef644399058e0305889d90134eaa928720
+2026-12-18T13:50:02Z run a GT-03 id=50308579488 conclusion=success
+50308579488: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#90 (Trial eff-v1 a GT-03)
+✓ Deleted branch exp/trial-a-GT-03
+2026-12-18T13:50:07Z done a GT-03
+2026-12-18T13:50:07Z start b GT-03
+[OK] GT-03 -> exp/trial-b-GT-03 (c5252035b8a7, PR #91)
+2026-12-18T13:50:16Z trial b GT-03 pr=#91 head=c5252035b8a796eeb2df0c53c951bb04aca4f16a
+2026-12-18T13:54:06Z run b GT-03 id=50308797875 conclusion=failure
+50308797875: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#91 (Trial eff-v1 b GT-03)
+✓ Deleted branch exp/trial-b-GT-03
+2026-12-18T13:54:26Z done b GT-03
+2026-12-18T13:54:26Z start a GT-04
+[OK] GT-04 -> exp/trial-a-GT-04 (3063e37d260e, PR #92)
+2026-12-18T13:54:33Z trial a GT-04 pr=#92 head=3063e37d260e97f99039eda3f8b48d9a7de38b69
+2026-12-18T13:55:58Z run a GT-04 id=50309530131 conclusion=success
+50309530131: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#92 (Trial eff-v1 a GT-04)
+✓ Deleted branch exp/trial-a-GT-04
+2026-12-18T13:56:03Z done a GT-04
+2026-12-18T13:56:03Z start b GT-04
+[OK] GT-04 -> exp/trial-b-GT-04 (fc3e3b9b78d9, PR #93)
+2026-12-18T13:56:10Z trial b GT-04 pr=#93 head=fc3e3b9b78d995b7975d77f6171b61f081316fed
+2026-12-18T14:00:00Z run b GT-04 id=50309806548 conclusion=failure
+50309806548: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#93 (Trial eff-v1 b GT-04)
+✓ Deleted branch exp/trial-b-GT-04
+2026-12-18T14:00:20Z done b GT-04
+2026-12-18T14:00:20Z start a GT-05
+[OK] GT-05 -> exp/trial-a-GT-05 (8a7a539bf229, PR #94)
+2026-12-18T14:00:27Z trial a GT-05 pr=#94 head=8a7a539bf229598b961ce20f15f62bff50ae027b
+2026-12-18T14:01:51Z run a GT-05 id=50310529894 conclusion=success
+50310529894: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#94 (Trial eff-v1 a GT-05)
+✓ Deleted branch exp/trial-a-GT-05
+2026-12-18T14:01:57Z done a GT-05
+2026-12-18T14:01:57Z start b GT-05
+[OK] GT-05 -> exp/trial-b-GT-05 (f41971dfa7de, PR #95)
+2026-12-18T14:02:04Z trial b GT-05 pr=#95 head=f41971dfa7dedf71dfbe09e28eeb56a0b3fe43d9
+2026-12-18T14:05:34Z run b GT-05 id=50310828751 conclusion=success
+50310828751: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#95 (Trial eff-v1 b GT-05)
+✓ Deleted branch exp/trial-b-GT-05
+2026-12-18T14:05:53Z done b GT-05
+2026-12-18T14:05:53Z start a GT-06
+[OK] GT-06 -> exp/trial-a-GT-06 (8bddb3382c83, PR #96)
+2026-12-18T14:06:00Z trial a GT-06 pr=#96 head=8bddb3382c833ca821c45cc0081a31e57f365635
+2026-12-18T14:07:25Z run a GT-06 id=50311543768 conclusion=success
+50311543768: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#96 (Trial eff-v1 a GT-06)
+✓ Deleted branch exp/trial-a-GT-06
+2026-12-18T14:07:30Z done a GT-06
+2026-12-18T14:07:30Z start b GT-06
+[OK] GT-06 -> exp/trial-b-GT-06 (e84d62961df9, PR #97)
+2026-12-18T14:07:37Z trial b GT-06 pr=#97 head=e84d62961df922aa31f5446502d5743af0af052f
+2026-12-18T14:11:28Z run b GT-06 id=50311829649 conclusion=failure
+50311829649: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#97 (Trial eff-v1 b GT-06)
+✓ Deleted branch exp/trial-b-GT-06
+2026-12-18T14:11:45Z done b GT-06
+2026-12-18T14:11:45Z start a GT-07
+[OK] GT-07 -> exp/trial-a-GT-07 (62297f8d68d7, PR #98)
+2026-12-18T14:11:53Z trial a GT-07 pr=#98 head=62297f8d68d7dc14e233a172d3b906a7e35ffc60
+2026-12-18T14:13:17Z run a GT-07 id=50312597602 conclusion=success
+50312597602: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#98 (Trial eff-v1 a GT-07)
+✓ Deleted branch exp/trial-a-GT-07
+2026-12-18T14:13:22Z done a GT-07
+2026-12-18T14:13:22Z start b GT-07
+[OK] GT-07 -> exp/trial-b-GT-07 (08a53fcbeb1e, PR #99)
+2026-12-18T14:13:30Z trial b GT-07 pr=#99 head=08a53fcbeb1e90756e9049a60bd09112d7837649
+2026-12-18T14:17:42Z run b GT-07 id=50312895404 conclusion=failure
+50312895404: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#99 (Trial eff-v1 b GT-07)
+✓ Deleted branch exp/trial-b-GT-07
+2026-12-18T14:18:01Z done b GT-07
+2026-12-18T14:18:01Z start a GT-08
+[OK] GT-08 -> exp/trial-a-GT-08 (e5abc7e2998a, PR #100)
+2026-12-18T14:18:08Z trial a GT-08 pr=#100 head=e5abc7e2998a419a4c3119668a4e4293efb43d39
+2026-12-18T14:19:33Z run a GT-08 id=50313733202 conclusion=success
+50313733202: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#100 (Trial eff-v1 a GT-08)
+✓ Deleted branch exp/trial-a-GT-08
+2026-12-18T14:19:38Z done a GT-08
+2026-12-18T14:19:38Z start b GT-08
+[OK] GT-08 -> exp/trial-b-GT-08 (23226569cf4f, PR #101)
+2026-12-18T14:19:46Z trial b GT-08 pr=#101 head=23226569cf4f0fa3a97be213a767c3e1c80555a1
+2026-12-18T14:23:16Z run b GT-08 id=50314021728 conclusion=failure
+50314021728: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#101 (Trial eff-v1 b GT-08)
+✓ Deleted branch exp/trial-b-GT-08
+2026-12-18T14:23:34Z done b GT-08
+2026-12-18T14:23:34Z start a GT-09
+[OK] GT-09 -> exp/trial-a-GT-09 (0f6b8ebbef5b, PR #102)
+2026-12-18T14:23:41Z trial a GT-09 pr=#102 head=0f6b8ebbef5b43c14caed5fcefcd0a54afdf8695
+2026-12-18T14:25:05Z run a GT-09 id=50314752884 conclusion=success
+50314752884: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#102 (Trial eff-v1 a GT-09)
+✓ Deleted branch exp/trial-a-GT-09
+2026-12-18T14:25:11Z done a GT-09
+2026-12-18T14:25:11Z start b GT-09
+[OK] GT-09 -> exp/trial-b-GT-09 (23a8fc010c3a, PR #103)
+2026-12-18T14:25:19Z trial b GT-09 pr=#103 head=23a8fc010c3a70fd4c2198c8eb1562e3fe7058ed
+2026-12-18T14:29:09Z run b GT-09 id=50315053644 conclusion=failure
+50315053644: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#103 (Trial eff-v1 b GT-09)
+✓ Deleted branch exp/trial-b-GT-09
+2026-12-18T14:29:27Z done b GT-09
+2026-12-18T14:29:28Z start a GT-10
+[OK] GT-10 -> exp/trial-a-GT-10 (641065fcba30, PR #104)
+2026-12-18T14:29:35Z trial a GT-10 pr=#104 head=641065fcba30946209bb77b5494e35e683714d3d
+2026-12-18T14:30:38Z run a GT-10 id=50315816646 conclusion=success
+50315816646: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#104 (Trial eff-v1 a GT-10)
+✓ Deleted branch exp/trial-a-GT-10
+2026-12-18T14:30:44Z done a GT-10
+2026-12-18T14:30:44Z start b GT-10
+[OK] GT-10 -> exp/trial-b-GT-10 (499d3cd4c3dd, PR #105)
+2026-12-18T14:30:52Z trial b GT-10 pr=#105 head=499d3cd4c3dde904a74564269d468ba3156197ce
+2026-12-18T14:35:24Z run b GT-10 id=50316060802 conclusion=failure
+50316060802: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#105 (Trial eff-v1 b GT-10)
+✓ Deleted branch exp/trial-b-GT-10
+2026-12-18T14:35:42Z done b GT-10
+2026-12-18T14:35:43Z start a GT-11
+[OK] GT-11 -> exp/trial-a-GT-11 (cd08c9e96356, PR #106)
+2026-12-18T14:35:50Z trial a GT-11 pr=#106 head=cd08c9e9635627ade60e4f91a9905d9750dcb264
+2026-12-18T14:37:14Z run a GT-11 id=50316992712 conclusion=success
+50316992712: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#106 (Trial eff-v1 a GT-11)
+✓ Deleted branch exp/trial-a-GT-11
+2026-12-18T14:37:19Z done a GT-11
+2026-12-18T14:37:19Z start b GT-11
+[OK] GT-11 -> exp/trial-b-GT-11 (ce76f2be7a28, PR #107)
+2026-12-18T14:37:27Z trial b GT-11 pr=#107 head=ce76f2be7a2852d4693971247d9fe9d93599921c
+2026-12-18T14:41:39Z run b GT-11 id=50317290368 conclusion=failure
+50317290368: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#107 (Trial eff-v1 b GT-11)
+✓ Deleted branch exp/trial-b-GT-11
+2026-12-18T14:41:57Z done b GT-11
+2026-12-18T14:41:57Z start a GT-12
+[OK] GT-12 -> exp/trial-a-GT-12 (86bcd78f33f2, PR #108)
+2026-12-18T14:42:07Z trial a GT-12 pr=#108 head=86bcd78f33f26cb0d1e35bc18cce5a4befa36d59
+2026-12-18T14:43:31Z run a GT-12 id=50318136325 conclusion=success
+50318136325: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#108 (Trial eff-v1 a GT-12)
+✓ Deleted branch exp/trial-a-GT-12
+2026-12-18T14:43:38Z done a GT-12
+2026-12-18T14:43:38Z start b GT-12
+[OK] GT-12 -> exp/trial-b-GT-12 (27baad3bd223, PR #109)
+2026-12-18T14:43:49Z trial b GT-12 pr=#109 head=27baad3bd2237a4eab26cd3cec76731602031031
+2026-12-18T14:48:24Z run b GT-12 id=50318448079 conclusion=failure
+50318448079: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#109 (Trial eff-v1 b GT-12)
+✓ Deleted branch exp/trial-b-GT-12
+2026-12-18T14:48:42Z done b GT-12
+2026-12-18T14:48:43Z start a GT-13
+[OK] GT-13 -> exp/trial-a-GT-13 (367fa259b9f4, PR #110)
+2026-12-18T14:48:53Z trial a GT-13 pr=#110 head=367fa259b9f472b631395e4b66609ac4ed57ec45
+2026-12-18T14:50:18Z run a GT-13 id=50319378537 conclusion=success
+50319378537: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#110 (Trial eff-v1 a GT-13)
+✓ Deleted branch exp/trial-a-GT-13
+2026-12-18T14:50:24Z done a GT-13
+2026-12-18T14:50:24Z start b GT-13
+[OK] GT-13 -> exp/trial-b-GT-13 (c7be3fc06b5c, PR #111)
+2026-12-18T14:50:34Z trial b GT-13 pr=#111 head=c7be3fc06b5c1dd62680c3e593d487b1335775a4
+2026-12-18T14:54:27Z run b GT-13 id=50319690117 conclusion=failure
+50319690117: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#111 (Trial eff-v1 b GT-13)
+✓ Deleted branch exp/trial-b-GT-13
+2026-12-18T14:54:45Z done b GT-13
+2026-12-18T14:54:45Z start a GT-14
+[OK] GT-14 -> exp/trial-a-GT-14 (08276990d829, PR #112)
+2026-12-18T14:54:56Z trial a GT-14 pr=#112 head=08276990d82995b7de360d617828864bc8299286
+2026-12-18T14:56:22Z run a GT-14 id=50320486238 conclusion=success
+50320486238: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#112 (Trial eff-v1 a GT-14)
+✓ Deleted branch exp/trial-a-GT-14
+2026-12-18T14:56:28Z done a GT-14
+2026-12-18T14:56:28Z start b GT-14
+[OK] GT-14 -> exp/trial-b-GT-14 (1537e05c1d23, PR #113)
+2026-12-18T14:56:40Z trial b GT-14 pr=#113 head=1537e05c1d238ed16c48727d867cde0f9103fc88
+2026-12-18T15:00:34Z run b GT-14 id=50320802976 conclusion=failure
+50320802976: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#113 (Trial eff-v1 b GT-14)
+✓ Deleted branch exp/trial-b-GT-14
+2026-12-18T15:00:56Z done b GT-14
+2026-12-18T15:00:56Z start a GT-15
+[OK] GT-15 -> exp/trial-a-GT-15 (eca6bff87bd8, PR #114)
+2026-12-18T15:01:10Z trial a GT-15 pr=#114 head=eca6bff87bd871d4694d04bc900adf0c92fd78ef
+2026-12-18T15:02:35Z run a GT-15 id=50321610361 conclusion=success
+50321610361: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#114 (Trial eff-v1 a GT-15)
+✓ Deleted branch exp/trial-a-GT-15
+2026-12-18T15:02:41Z done a GT-15
+2026-12-18T15:02:42Z start b GT-15
+[OK] GT-15 -> exp/trial-b-GT-15 (a7ab702cc66c, PR #115)
+2026-12-18T15:02:52Z trial b GT-15 pr=#115 head=a7ab702cc66c92384d919718309ecee456ffc2e1
+2026-12-18T15:06:45Z run b GT-15 id=50321939009 conclusion=failure
+50321939009: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#115 (Trial eff-v1 b GT-15)
+✓ Deleted branch exp/trial-b-GT-15
+2026-12-18T15:07:03Z done b GT-15
+2026-12-18T15:07:03Z start a GT-16
+[OK] GT-16 -> exp/trial-a-GT-16 (11484926393e, PR #116)
+2026-12-18T15:07:15Z trial a GT-16 pr=#116 head=11484926393e786c44801de7d973cab5cab43dcc
+2026-12-18T15:07:37Z run a GT-16 id=50322789879 conclusion=startup_failure
+50322789879: 0 artifact(s), 2 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#116 (Trial eff-v1 a GT-16)
+✓ Deleted branch exp/trial-a-GT-16
+2026-12-18T15:07:42Z done a GT-16
+2026-12-18T15:07:42Z start b GT-16
+[OK] GT-16 -> exp/trial-b-GT-16 (e0e17ed9cd20, PR #117)
+2026-12-18T15:07:52Z trial b GT-16 pr=#117 head=e0e17ed9cd200dc45ea24e1bf6f699424c67c930
+2026-12-18T15:08:14Z run b GT-16 id=50322907181 conclusion=startup_failure
+50322907181: 0 artifact(s), 2 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#117 (Trial eff-v1 b GT-16)
+✓ Deleted branch exp/trial-b-GT-16
+2026-12-18T15:08:19Z done b GT-16
+2026-12-18T15:08:19Z start a GT-17
+[OK] GT-17 -> exp/trial-a-GT-17 (942ff1d02e5f, PR #118)
+2026-12-18T15:08:30Z trial a GT-17 pr=#118 head=942ff1d02e5f73932421f53b3f315d5b83343eb3
+2026-12-18T15:09:34Z run a GT-17 id=50323024193 conclusion=success
+50323024193: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#118 (Trial eff-v1 a GT-17)
+✓ Deleted branch exp/trial-a-GT-17
+2026-12-18T15:09:40Z done a GT-17
+2026-12-18T15:09:40Z start b GT-17
+[OK] GT-17 -> exp/trial-b-GT-17 (d6bc59c3c09f, PR #119)
+2026-12-18T15:09:50Z trial b GT-17 pr=#119 head=d6bc59c3c09f3f1499e6b66740117b2e019c7563
+2026-12-18T15:13:43Z run b GT-17 id=50323280933 conclusion=failure
+50323280933: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#119 (Trial eff-v1 b GT-17)
+✓ Deleted branch exp/trial-b-GT-17
+2026-12-18T15:14:02Z done b GT-17
+2026-12-18T15:14:03Z start a GT-18
+[OK] GT-18 -> exp/trial-a-GT-18 (6d0b3427da94, PR #120)
+2026-12-18T15:14:14Z trial a GT-18 pr=#120 head=6d0b3427da948df4cb7c1e5d7df4f7d78227e753
+2026-12-18T15:15:39Z run a GT-18 id=50324122399 conclusion=success
+50324122399: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#120 (Trial eff-v1 a GT-18)
+✓ Deleted branch exp/trial-a-GT-18
+2026-12-18T15:15:46Z done a GT-18
+2026-12-18T15:15:46Z start b GT-18
+[OK] GT-18 -> exp/trial-b-GT-18 (b010d9e081f5, PR #121)
+2026-12-18T15:15:56Z trial b GT-18 pr=#121 head=b010d9e081f5ac12190a3dc4e7140d1ac1ca5c09
+2026-12-18T15:19:49Z run b GT-18 id=50324448447 conclusion=success
+50324448447: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#121 (Trial eff-v1 b GT-18)
+✓ Deleted branch exp/trial-b-GT-18
+2026-12-18T15:20:08Z done b GT-18
+2026-12-18T15:20:08Z start a GT-19
+[OK] GT-19 -> exp/trial-a-GT-19 (9d6bc2e7f6bd, PR #122)
+2026-12-18T15:20:19Z trial a GT-19 pr=#122 head=9d6bc2e7f6bdb9a5f95ef3436eb76ac887ab8952
+2026-12-18T15:21:44Z run a GT-19 id=50325287193 conclusion=success
+50325287193: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#122 (Trial eff-v1 a GT-19)
+✓ Deleted branch exp/trial-a-GT-19
+2026-12-18T15:21:50Z done a GT-19
+2026-12-18T15:21:50Z start b GT-19
+[OK] GT-19 -> exp/trial-b-GT-19 (295825214f61, PR #123)
+2026-12-18T15:22:00Z trial b GT-19 pr=#123 head=295825214f619e7d1d5f1b19497a25bba6b05d7b
+2026-12-18T15:25:53Z run b GT-19 id=50325616014 conclusion=success
+50325616014: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#123 (Trial eff-v1 b GT-19)
+✓ Deleted branch exp/trial-b-GT-19
+2026-12-18T15:26:11Z done b GT-19
+2026-12-18T15:26:11Z start a GT-20
+[OK] GT-20 -> exp/trial-a-GT-20 (93e761849c4f, PR #124)
+2026-12-18T15:26:18Z trial a GT-20 pr=#124 head=93e761849c4faaab87ea054c4a349e0d63d80004
+2026-12-18T15:27:22Z run a GT-20 id=50326435207 conclusion=success
+50326435207: 0 artifact(s), 3 file(s)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#124 (Trial eff-v1 a GT-20)
+✓ Deleted branch exp/trial-a-GT-20
+2026-12-18T15:27:27Z done a GT-20
+2026-12-18T15:27:27Z start b GT-20
+[OK] GT-20 -> exp/trial-b-GT-20 (0b375ffc919b, PR #125)
+2026-12-18T15:27:36Z trial b GT-20 pr=#125 head=0b375ffc919b660e7da4ed98970c8ba1d71364df
+2026-12-18T15:31:27Z run b GT-20 id=50326673297 conclusion=success
+50326673297: 9 artifact(s), 12 file(s); not archived: image-archive (skipped)
+✓ Closed pull request NikodemHeitzman/praca-magisterska-devsecops#125 (Trial eff-v1 b GT-20)
+✓ Deleted branch exp/trial-b-GT-20
+2026-12-18T15:31:45Z done b GT-20
+2026-12-18T15:31:45Z series complete

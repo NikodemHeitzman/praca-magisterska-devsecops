@@ -1,0 +1,118 @@
+{
+  "archived_at": "2026-12-18T13:48:49Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 50307852965,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50307852965",
+  "workflow_path": ".github/workflows/devsecops-ci.yml",
+  "event": "pull_request",
+  "head_branch": "exp/trial-b-GT-02",
+  "head_sha": "b4123433f9bb1e848ca6e93a1c185575ba0f1c32",
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "run_created_at": "2026-12-18T13:44:45Z",
+  "artifacts": [
+    {
+      "name": "dast-reports",
+      "id": 17232037911,
+      "size_in_bytes": 21646,
+      "created_at": "2026-12-18T13:48:04Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:f4ced7b2e597b2a4aaf48835ae5883461457a970f21281010187c98ef2fbca49",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "findings-report",
+      "id": 17231117248,
+      "size_in_bytes": 6243,
+      "created_at": "2026-12-18T13:48:24Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:605d23cbe01f2eca12e9b275ac312721dfe90177473e5c021e2f961dc971f621",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "iac-reports",
+      "id": 17231962281,
+      "size_in_bytes": 51053,
+      "created_at": "2026-12-18T13:45:32Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:655f6065fe90440d52384d3a1b3d265361c680b057b49659e432f0ec7de9b42a",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "image-archive",
+      "id": 17231412450,
+      "size_in_bytes": 85458320,
+      "created_at": "2026-12-18T13:46:07Z",
+      "expires_at": "2026-12-19T13:46:01Z",
+      "api_digest": "sha256:9b7e54913d76c1b74e850e54cdd23ecaf71217428522e080f465702b73f5575b",
+      "status": "skipped",
+      "zip_digest_matches": null
+    },
+    {
+      "name": "image-scan-reports",
+      "id": 17232242026,
+      "size_in_bytes": 205091,
+      "created_at": "2026-12-18T13:46:27Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:0a3c6daeb4228ff588f3c8926630fb7ea292fa1582528be9c5a8f0c3d9592e9e",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "sast-reports",
+      "id": 17231338665,
+      "size_in_bytes": 251121,
+      "created_at": "2026-12-18T13:45:31Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:5e6b97119b9c872c1aac175b365c5ac9795637e503aef1d3ed93cd915291871b",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "sbom",
+      "id": 17231012393,
+      "size_in_bytes": 589664,
+      "created_at": "2026-12-18T13:47:07Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:fbf6a5bb24037d3df999ba3a5ee3c080d6d1f1043225f4301edba12c080a8c02",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "sca-reports",
+      "id": 17232087335,
+      "size_in_bytes": 774,
+      "created_at": "2026-12-18T13:45:16Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:cb80d882503a65b600a0a0aa693c5da2699e91abc6e36f0b1511c7675ea8e9f3",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "secrets-reports",
+      "id": 17231531132,
+      "size_in_bytes": 8054,
+      "created_at": "2026-12-18T13:44:53Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:c75a1516adef713b5541e36b51d6cb38e9f8e77d3e6d8307927093c92943e6a6",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "workflow-lint-reports",
+      "id": 17232040714,
+      "size_in_bytes": 267,
+      "created_at": "2026-12-18T13:44:57Z",
+      "expires_at": "2027-03-18T13:44:45Z",
+      "api_digest": "sha256:1640f0c16b842c1b3f332c0198453f9aef2b93172811581448a1b2a4ceb7dea5",
+      "status": "archived",
+      "zip_digest_matches": true
+    }
+  ],
+  "logs": {
+    "status": "archived"
+  }
+}
