@@ -1,0 +1,18 @@
+{
+  "archived_at": "2026-12-18T15:07:39Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 50322789879,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50322789879",
+  "workflow_path": ".github/workflows/baseline-ci.yml",
+  "event": "pull_request",
+  "head_branch": "exp/trial-a-GT-16",
+  "head_sha": "11484926393e786c44801de7d973cab5cab43dcc",
+  "run_attempt": 1,
+  "conclusion": "startup_failure",
+  "run_created_at": "2026-12-18T15:07:17Z",
+  "artifacts": [],
+  "logs": {
+    "status": "unavailable",
+    "reason": "startup_failure: the API has no logs (HTTP 404)"
+  }
+}
