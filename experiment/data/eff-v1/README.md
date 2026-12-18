@@ -13,8 +13,13 @@ Seria właściwa według [`PROTOCOL.md`](../../PROTOCOL.md), sekcja 3: 20 pozycj
 | `series.log` | dziennik skryptu sterującego (czasy UTC) |
 | `compare_findings.py` | pomoc do klasyfikacji (agent): zgłoszenia z `findings.json` każdej próby B, których nie ma w przebiegu kontrolnym B |
 | `b-findings-vs-control.txt` | wynik `compare_findings.py` (najwyżej 14 rekordów na próbę; GT-08 w całości w archiwum) |
+| `build_aggregate.py` | składanie wersji zbiorczych z łatek |
+| `aggregate-runs/<run_id>/` | przebiegi wersji zbiorczych: PR A 50368176979, PR B 50368197674, main A 50382716813, main B 50403329277 |
+| `audit/<etap>/` | audyt w AWS (2026-12-18): `clean` (tło, czysta A), `agg-a`, `agg-b`; R1, raporty ZAP i Trivy, konfiguracja AWS |
 
 Odtworzenie porównania: `uv run --no-project python -I experiment/data/eff-v1/compare_findings.py experiment/data/eff-v1 48157746542 .`
+
+Wyniki dla wariantów: [`../../results/A/`](../../results/A/README.md) i [`../../results/B/`](../../results/B/README.md).
 
 ## Warunki
 
