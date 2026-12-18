@@ -1,0 +1,46 @@
+{
+  "instance_id": "i-060d221cf696e26aa",
+  "security_groups": [
+    "sg-0e89332038129cb48"
+  ],
+  "rules": [
+    {
+      "IsEgress": false,
+      "IpProtocol": "tcp",
+      "FromPort": 22,
+      "ToPort": 22,
+      "Description": "SSH for administration",
+      "CidrIpv4": "0.0.0.0/0"
+    },
+    {
+      "IsEgress": false,
+      "IpProtocol": "tcp",
+      "FromPort": 80,
+      "ToPort": 80,
+      "Description": "HTTP from the internet (no HTTPS, ADR-0024)",
+      "CidrIpv4": "author/32"
+    },
+    {
+      "IsEgress": true,
+      "IpProtocol": "tcp",
+      "FromPort": 80,
+      "ToPort": 80,
+      "Description": "Package mirrors (apt over HTTP)",
+      "CidrIpv4": "0.0.0.0/0"
+    },
+    {
+      "IsEgress": true,
+      "IpProtocol": "tcp",
+      "FromPort": 443,
+      "ToPort": 443,
+      "Description": "SSM, ghcr.io, S3 and package mirrors over HTTPS",
+      "CidrIpv4": "0.0.0.0/0"
+    }
+  ],
+  "root_volume": {
+    "VolumeId": "vol-0cb6fca13feb13d91",
+    "Encrypted": false,
+    "VolumeType": "gp3",
+    "Size": 20
+  }
+}

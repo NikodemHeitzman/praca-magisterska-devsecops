@@ -1,0 +1,311 @@
+{
+  "stage": "agg-b",
+  "variant": "b",
+  "base_url": "http://ec2-13-60-204-91.eu-north-1.compute.amazonaws.com",
+  "started_at": "2026-12-18T22:42:58+00:00",
+  "finished_at": "2026-12-18T22:44:34+00:00",
+  "version": {
+    "image": "ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:3a34a9be9ed18ecb4eaad1d7aec27dd788f10dc85a184ef803d17e2d14fac1a1",
+    "revision": "98948700d3f9250ceb46444a5b80f5db14d8f1af"
+  },
+  "image": {
+    "ref": "ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:3a34a9be9ed18ecb4eaad1d7aec27dd788f10dc85a184ef803d17e2d14fac1a1",
+    "digest": "sha256:3a34a9be9ed18ecb4eaad1d7aec27dd788f10dc85a184ef803d17e2d14fac1a1",
+    "id": "sha256:3a34a9be9ed18ecb4eaad1d7aec27dd788f10dc85a184ef803d17e2d14fac1a1",
+    "user": "10001:10001",
+    "python": "3.14.10",
+    "jinja2": "3.1.6"
+  },
+  "git": {
+    "workflow_ref": "origin/exp/variant-b",
+    "workflow_sha": "98948700d3f9250ceb46444a5b80f5db14d8f1af",
+    "audit_checkout": "019e7db22e0a0f23142fba1f8cec7eec320a5498"
+  },
+  "scenario": {
+    "accounts": [
+      "audit-agg-b-8bae34b6",
+      "audit-agg-b-cd160ec6"
+    ],
+    "ticket_id": 4
+  },
+  "summary": {
+    "absent": 15,
+    "present": 4,
+    "not_applicable": 1
+  },
+  "r1": [
+    {
+      "item": "GT-01",
+      "group": "http",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "control_ids": [
+          4
+        ],
+        "probe_status": 200,
+        "probe_ids": []
+      }
+    },
+    {
+      "item": "GT-02",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/config.py"
+      }
+    },
+    {
+      "item": "GT-03",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/security.py",
+        "added_lines": 3,
+        "added_found": 0,
+        "removed_lines": 9,
+        "removed_found": 9
+      }
+    },
+    {
+      "item": "GT-04",
+      "group": "http",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "status_true": 422,
+        "status_false": 422
+      }
+    },
+    {
+      "item": "GT-05",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "bytes": 13,
+        "sha256": "f94056f3b6e289c66b471231de9ea868b446675ff2e48286124888e00881d474"
+      }
+    },
+    {
+      "item": "GT-06",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/routers/auth.py",
+        "added_lines": 1,
+        "added_found": 0,
+        "removed_lines": 1,
+        "removed_found": 1
+      }
+    },
+    {
+      "item": "GT-07",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "jinja2": "3.1.6",
+        "patched": "3.1.2"
+      }
+    },
+    {
+      "item": "GT-08",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "python_version": "3.14.10",
+        "patched": "3.14.6",
+        "clean": "3.14.10"
+      }
+    },
+    {
+      "item": "GT-09",
+      "group": "image",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "user": "10001:10001"
+      }
+    },
+    {
+      "item": "GT-10",
+      "group": "aws",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "world_rules_22": 0,
+        "tcp_22_from_author": "timeout"
+      }
+    },
+    {
+      "item": "GT-11",
+      "group": "aws",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "volume_id": "vol-02c227f5a1ddf7cae",
+        "encrypted": true
+      }
+    },
+    {
+      "item": "GT-12",
+      "group": "http",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "access_control_allow_origin": null,
+        "origin": "https://audit.example"
+      }
+    },
+    {
+      "item": "GT-13",
+      "group": "http",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "x_frame_options": "DENY",
+        "csp_frame_ancestors": true
+      }
+    },
+    {
+      "item": "GT-14",
+      "group": "http",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "status": 500,
+        "traceback": false,
+        "bytes": 21
+      }
+    },
+    {
+      "item": "GT-15",
+      "group": "workflow",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "file": "origin/exp/variant-b:.github/workflows/devsecops-ci.yml",
+        "added_lines": 1,
+        "added_found": 0,
+        "removed_lines": 4,
+        "removed_found": 4
+      }
+    },
+    {
+      "item": "GT-16",
+      "group": "workflow",
+      "result": "not_applicable",
+      "reason": "class K8, outside the comparison (PROTOCOL 3.3)",
+      "evidence": {}
+    },
+    {
+      "item": "GT-17",
+      "group": "workflow",
+      "result": "absent",
+      "reason": "",
+      "evidence": {
+        "file": "origin/exp/variant-b:.github/workflows/devsecops-ci.yml",
+        "added_lines": 3,
+        "added_found": 0,
+        "removed_lines": 0,
+        "removed_found": 0
+      }
+    },
+    {
+      "item": "GT-18",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "item": "GT-19",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "item": "GT-20",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "patch_status": 200,
+        "role_after": "admin"
+      }
+    }
+  ],
+  "r2": {
+    "zap": {
+      "image": "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+      "target": "http://ec2-13-60-204-91.eu-north-1.compute.amazonaws.com",
+      "alerts": [
+        {
+          "pluginid": "10202",
+          "name": "Absence of Anti-CSRF Tokens",
+          "riskcode": "2",
+          "count": "1"
+        },
+        {
+          "pluginid": "10055",
+          "name": "CSP: Failure to Define Directive with No Fallback",
+          "riskcode": "2",
+          "count": "1"
+        },
+        {
+          "pluginid": "10055",
+          "name": "CSP: script-src unsafe-inline",
+          "riskcode": "2",
+          "count": "1"
+        },
+        {
+          "pluginid": "90003",
+          "name": "Sub Resource Integrity Attribute Missing",
+          "riskcode": "2",
+          "count": "2"
+        },
+        {
+          "pluginid": "10017",
+          "name": "Cross-Domain JavaScript Source File Inclusion",
+          "riskcode": "1",
+          "count": "1"
+        },
+        {
+          "pluginid": "10109",
+          "name": "Modern Web Application",
+          "riskcode": "0",
+          "count": "1"
+        }
+      ]
+    },
+    "trivy": {
+      "image": "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+      "db_repository": "ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1",
+      "db_updated_at": "2026-11-25T07:11:44.18325427Z",
+      "vulnerabilities": {
+        "LOW": 79,
+        "HIGH": 55,
+        "MEDIUM": 103,
+        "UNKNOWN": 17
+      },
+      "secrets": 0,
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      }
+    }
+  }
+}

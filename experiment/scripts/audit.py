@@ -726,7 +726,7 @@ def run_trivy(image_ref, out_dir, work):
          "--skip-version-check"])
     meta = json.loads((cache / "db" / "metadata.json").read_text(encoding="utf-8"))
     meta["Repository"] = db
-    (out_dir / "trivy-db.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "trivy-db.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
     run(["docker", "run", "--rm", "-v", f"{cache.resolve()}:/root/.cache/trivy",
          "-v", f"{tar.resolve()}:/image.tar:ro", "-v", f"{out_dir.resolve()}:/reports", trivy,
          "image", "--input", "/image.tar", "--skip-db-update", "--scanners", "vuln,secret",
@@ -749,7 +749,7 @@ def run_trivy(image_ref, out_dir, work):
 
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n",
-                    encoding="utf-8")
+                    encoding="utf-8", newline="\n")
 
 
 def write_r1_csv(path, results):
@@ -759,7 +759,7 @@ def write_r1_csv(path, results):
     for item in ITEMS:
         r = results[item]
         writer.writerow([item, r["group"], r["result"], r["reason"]])
-    path.write_text(buf.getvalue(), encoding="utf-8")
+    path.write_text(buf.getvalue(), encoding="utf-8", newline="\n")
 
 
 def write_sums(root):
@@ -767,7 +767,7 @@ def write_sums(root):
     for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != SUMS):
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         lines.append(f"{digest}  {path.relative_to(root).as_posix()}")
-    (root / SUMS).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (root / SUMS).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def summarize(results):

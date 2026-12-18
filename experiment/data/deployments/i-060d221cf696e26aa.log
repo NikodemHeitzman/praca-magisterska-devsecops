@@ -1,0 +1,1 @@
+2026-12-18T20:37:16Z tag=exp-variant-a image=ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:2a8729808d5e639ff2d1886922159aeeee31db2c9acd2f1b29be49cae0d76109 revision=0bde65c521150f83801b5a072806deb4f7ab4cf6 result=deployed docker=29.1.3 compose=2.40.3+ds1-0ubuntu1~24.04.1

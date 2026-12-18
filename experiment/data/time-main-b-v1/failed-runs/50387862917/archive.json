@@ -1,0 +1,108 @@
+{
+  "archived_at": "2026-12-18T21:08:24Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 50387862917,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50387862917",
+  "workflow_path": ".github/workflows/devsecops-ci.yml",
+  "event": "push",
+  "head_branch": "exp/variant-b",
+  "head_sha": "a2ded9736b015fd0f6879db91bc7d2d3e2b5d0c9",
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "run_created_at": "2026-12-18T21:03:20Z",
+  "artifacts": [
+    {
+      "name": "dast-reports",
+      "id": 17267916504,
+      "size_in_bytes": 21644,
+      "created_at": "2026-12-18T21:06:44Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:9e97c7aebf485139739ba2b5ef6d3ac0756b23edfb2399f7f649afa7dcc3cb16",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "findings-report",
+      "id": 17266926791,
+      "size_in_bytes": 5795,
+      "created_at": "2026-12-18T21:07:02Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:57b619f9e3163df51c479aba9001515bc7783e0ca6ca9613e3ce9d739d587ed3",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "iac-reports",
+      "id": 17265054733,
+      "size_in_bytes": 51586,
+      "created_at": "2026-12-18T21:04:03Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:73a87a8b6326371ce9e1d868cdf46481ac00d456b9efc997944f3fcfececa8cf",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "image-archive",
+      "id": 17267287703,
+      "size_in_bytes": 85457241,
+      "created_at": "2026-12-18T21:04:35Z",
+      "expires_at": "2026-12-19T21:04:29Z",
+      "api_digest": "sha256:d94f9450ac92bf1167a5343ba7e9d991a108298bedebe2fa5035a6d293e64eaf",
+      "status": "skipped",
+      "zip_digest_matches": null
+    },
+    {
+      "name": "image-scan-reports",
+      "id": 17268000792,
+      "size_in_bytes": 205080,
+      "created_at": "2026-12-18T21:04:50Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:d4051d31365db28fd8df21e74bd3eff20f0159da1a4cd026504c77e078453b49",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "sbom",
+      "id": 17265069979,
+      "size_in_bytes": 589644,
+      "created_at": "2026-12-18T21:05:31Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:931bdfa12c3c08d30e5fd701378bbc97e00c22e77df72e77846d2013f96b2c9a",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "sca-reports",
+      "id": 17268090025,
+      "size_in_bytes": 774,
+      "created_at": "2026-12-18T21:03:49Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:c0eb60a5882325f002d823eecab1000554b59be161476bbed96f31fb8562bd37",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "secrets-reports",
+      "id": 17267380592,
+      "size_in_bytes": 7186,
+      "created_at": "2026-12-18T21:03:30Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:cbee3a8a073fc6d782388304200c40f36661a9a75fa2944c85bf14975593f094",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "workflow-lint-reports",
+      "id": 17265284294,
+      "size_in_bytes": 267,
+      "created_at": "2026-12-18T21:03:30Z",
+      "expires_at": "2027-03-18T21:03:20Z",
+      "api_digest": "sha256:bc3b25d3bfd37dc8c0d566480bb955c45fb55747b4b3e41002ac4d4ea575f305",
+      "status": "archived",
+      "zip_digest_matches": true
+    }
+  ],
+  "logs": {
+    "status": "archived"
+  }
+}

@@ -58,3 +58,20 @@ Audyt uruchamiamy z `--expect-revision <sha> --aws-profile devsecops-terraform -
 - **Seria main się zatrzyma:** wyjaśnić przyczynę, dopiero potem `--retry` (PROTOCOL 2.3, zasada 5).
 - **Bramka B zablokuje wersję zbiorczą:** to rozbieżność z próbami. Zapisać ją i wyjaśnić, nie omijać bramki (PROTOCOL 4.1).
 - **Przerwanie okna:** `teardown.ps1` od razu, zwłaszcza gdy działa wersja zbiorcza A. Wdrożona jest wtedy aplikacja z `eval()`, SQL injection i path traversal.
+
+## Wykonanie (2026-12-18)
+
+Okno trwało od 19:27 do 22:46 UTC (3 h 19 min), zgodnie z planem. Wszystkie kontrole z tabeli wyżej są spełnione.
+
+| Krok | Czas UTC | Wynik |
+| :--- | :--- | :--- |
+| 1 | 19:27–19:29 | `apply` 32 zasobów, `/version` = `5b4586e` |
+| 2 | 19:29–20:27 | 21 × `success`; 2 przebiegi powtórzone, 1 wznowienie po błędzie zapytania ([opis](data/time-main-a-v1/README.md)) |
+| 3 | 20:29–20:32 | 19 pozycji nieobecnych, GT-16 poza porównaniem |
+| 4 | 20:33–20:34 | PR #132 scalony (`0bde65c`), drzewo zgodne, potok `success` |
+| 5 | 20:35–20:40 | `apply` GT-10 i GT-11 (wymiana instancji); 19 pozycji obecnych |
+| 6 | 20:41–22:33 | czysta B, port 22 zamknięty, wolumen szyfrowany; 21 × `success`, 1 przebieg powtórzony ([opis](data/time-main-b-v1/README.md)) |
+| 7 | 22:39–22:45 | PR #133 scalony (`9894870`), drzewo zgodne, potok `success`; obecne GT-05, 18, 19, 20 |
+| 8 | 22:45–22:46 | `teardown.ps1`: kod 0, `destroy` 32 zasobów w 36 s, nic nie zostało |
+
+Gałęzie `exp/variant-a` i `exp/variant-b` zawierają od tego dnia wersje zbiorcze (D3). Czyste bazy serii to `5b4586e` i `487bf6c`.
