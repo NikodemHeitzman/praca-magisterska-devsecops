@@ -1,0 +1,93 @@
+{
+  "155361201880": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "eastus"
+  },
+  "155361202209": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "AWS",
+    "runner_region": "us-east-1"
+  },
+  "155361202265": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "centralus"
+  },
+  "155361202285": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "centralus"
+  },
+  "155361202319": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "AWS",
+    "runner_region": "us-east-1"
+  },
+  "155361202402": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "centralus"
+  },
+  "155361202417": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "eastus"
+  },
+  "155361577842": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "centralus"
+  },
+  "155362271363": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "AWS",
+    "runner_region": "us-west-2"
+  },
+  "155362271405": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "eastus2"
+  },
+  "155363339090": {
+    "runner_version": "2.338.2",
+    "runner_image": "ubuntu-24.04",
+    "runner_image_version": "20261129.29.1",
+    "runner_cloud": "Azure",
+    "runner_region": "eastus"
+  },
+  "155363343098": {
+    "runner_version": "",
+    "runner_image": "",
+    "runner_image_version": "",
+    "runner_cloud": "",
+    "runner_region": ""
+  },
+  "155363343686": {
+    "runner_version": "",
+    "runner_image": "",
+    "runner_image_version": "",
+    "runner_cloud": "",
+    "runner_region": ""
+  }
+}
