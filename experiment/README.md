@@ -13,6 +13,7 @@ Katalog `experiment/` zawiera dane i skrypty eksperymentu porównawczego wariant
 | [`scripts/run_timing_series.py`](scripts/run_timing_series.py) | seria czasowa: puste commity, jeden przebieg naraz, przeplatanie A/B, `manifest.csv` dla `collect_timings.py` (PROTOCOL 2.2) | E09-01 |
 | [`scripts/audit.py`](scripts/audit.py) | audyt po wdrożeniu: R1 dla 20 pozycji, raporty ZAP i Trivy dla R2 (PROTOCOL 4) | E09-02 |
 | [`scripts/build_results.py`](scripts/build_results.py) | zestawienia wyników dla wariantów (`results/A/`, `results/B/`): próby, audyt R1 (M3) i R2 (M2) | E09-02, E09-03 |
+| [`scripts/build_timings.py`](scripts/build_timings.py) | jedna tabela czasów z trzech serii czasowych: [`results/timings.csv`](results/README.md) (M4, M5) | E09-04 |
 | `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów; [`data/control-runs/`](data/control-runs/): przebiegi kontrolne tagów `pipeline-*`; `data/deployments/`: rekordy wdrożeń z `teardown.ps1` | E09, E06-04, E08-03 |
 
 ## Czasy potoku
