@@ -5,6 +5,7 @@
 | [`A/`](A/README.md), [`B/`](B/README.md) | seria skuteczności i audyt po wdrożeniu, zestawienie dla wariantu | E09-02, E09-03 |
 | [`timings.csv`](timings.csv) | czasy wszystkich przebiegów serii czasowej (dane do M4 i M5) | E09-04 |
 | [`triage.csv`](triage.csv) | klasyfikacja zgłoszeń wariantu B (dane do M6 i M9) | E09-05 |
+| [`compliance.md`](compliance.md), [`compliance.csv`](compliance.csv) | zgodność wariantów A i B ze standardami: oceny, dowody i M7 | E09-06 |
 
 ## `timings.csv`
 

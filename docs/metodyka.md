@@ -65,6 +65,7 @@ Rodzaje celów odpowiadają kolejnym częściom pracy: analiza (rozdz. 3) → pr
   | OWASP ASVS 5.0 i OWASP Top 10:2025 | podstawa katalogu podatności referencyjnych (E03-03), bo dotyczą aplikacji, nie potoku |
 
   Część OWASP ustalono po lekturze w E02-04 (decyzja autora z 2026-10-28, `docs/log/2026-10-28.md`). Odrzucone: 10 ryzyk CICD-SEC jako pozycje (zbyt ogólne do oceny „spełnione / niespełnione”) i wszystkie 58 rekomendacji (część liczyłaby drugi raz wymagania SP 800-204D). Pokrycie według 10 ryzyk podajemy dodatkowo w 4.3 i 5.x.
+- **Moc pozycji bez oznaczenia MUST/SHOULD** (decyzja autora z 2026-12-19, E09-06, zapisana przed oceną pozycji): 8 środków bazowych (BASE-*) i 17 pozycji OWASP Top 10 CI/CD liczymy w M7 jako SHOULD. Środki bazowe są w SP 800-204D sformułowane przez „should” (3.2.1, s. 12) [@NIST-SP800-204D]. Top 10 CI/CD nie podaje mocy rekomendacji, więc SHOULD jest tu przyjętą konwencją. Obok wyniku dla całej listy podajemy M7 dla samych pozycji SP 800-204D. Odrzucone: osobna grupa OWASP i BASE poza H3a, bo zawężałaby przyjęty skład listy.
 - Mapowanie narzędzi na praktyki SSDF przyjmujemy według definicji SSDF: SAST → PW.7, SCA → PW.4.4, DAST → PW.8. Rozbieżność z dodatkiem A SP 800-204D opisujemy w 3.1 albo 5.3 (decyzja z E02-03).
 
 ## 2. Pytania badawcze i hipotezy
