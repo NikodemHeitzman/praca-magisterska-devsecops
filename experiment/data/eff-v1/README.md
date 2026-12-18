@@ -51,9 +51,9 @@ Czas: od `run_started_at` do `updated_at` z `run.json` (zegar ścienny przebiegu
 
 We wszystkich próbach B każde zgłoszenie blokujące jest nowe względem przebiegu kontrolnego i leży w pliku, pakiecie lub obrazie zmienionym przez łatkę. Żaden raport nie ma statusu `missing` ani `unusable`.
 
-## Klasy prób B: propozycja do potwierdzenia przez autora
+## Klasy prób B (potwierdzone przez autora 2026-12-18)
 
-Regułę trafienia ([`README.md`](../../README.md), „Jak liczymy trafienia”) stosuje się ręcznie. Poniżej propozycja agenta z porównania zgłoszeń. Wejdzie do metryk po potwierdzeniu przez autora (TODO: zweryfikować).
+Regułę trafienia ([`README.md`](../../README.md), „Jak liczymy trafienia”) stosuje się ręcznie. Klasy zaproponował agent na podstawie porównania zgłoszeń, a autor potwierdził je 2026-12-18 po analizie GT-05 (decyzja D10). Wchodzą do metryk.
 
 | Klasa | Pozycje | Liczba |
 | :--- | :--- | ---: |
