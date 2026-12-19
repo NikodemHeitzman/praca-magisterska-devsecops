@@ -1,0 +1,7 @@
+group,items,detected_b,reached_a,reached_b,stage_a_PR,stage_a_audit,stage_a_none,stage_b_PR,stage_b_audit,stage_b_none
+kod,9,5,9,4,0,0,9,5,0,4
+zaleznosci,1,1,1,0,0,1,0,1,0,0
+kontener,2,2,2,0,0,1,1,2,0,0
+iac,2,2,2,0,0,0,2,2,0,0
+konfiguracja-web,3,3,3,0,0,2,1,3,0,0
+workflow,2,2,2,0,0,0,2,2,0,0

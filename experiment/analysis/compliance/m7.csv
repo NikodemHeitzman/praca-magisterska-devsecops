@@ -1,0 +1,29 @@
+scope,variant,strength,yes,partial,no,applicable,m7,m7_partial,thresholds_met
+Cała lista (H3a),A,MUST,1,2,4,7,0.1428571429,0.2857142857,False
+Cała lista (H3a),A,SHOULD,14,22,14,50,0.28,0.5,False
+Cała lista (H3a),B,MUST,6,1,0,7,0.8571428571,0.9285714286,False
+Cała lista (H3a),B,SHOULD,23,24,3,50,0.46,0.7,False
+Tylko SP 800-204D (tabele A i B),A,MUST,1,2,4,7,0.1428571429,0.2857142857,False
+Tylko SP 800-204D (tabele A i B),A,SHOULD,7,12,14,33,0.2121212121,0.3939393939,False
+Tylko SP 800-204D (tabele A i B),B,MUST,6,1,0,7,0.8571428571,0.9285714286,False
+Tylko SP 800-204D (tabele A i B),B,SHOULD,16,14,3,33,0.4848484848,0.696969697,False
+"Tylko SP 800-204D, rozdz. 5 (tabela A)",A,MUST,1,2,4,7,0.1428571429,0.2857142857,False
+"Tylko SP 800-204D, rozdz. 5 (tabela A)",A,SHOULD,6,9,10,25,0.24,0.42,False
+"Tylko SP 800-204D, rozdz. 5 (tabela A)",B,MUST,6,1,0,7,0.8571428571,0.9285714286,True
+"Tylko SP 800-204D, rozdz. 5 (tabela A)",B,SHOULD,15,10,0,25,0.6,0.8,True
+Bez warunkowej PULL-PUSH-REQ-4,A,MUST,1,1,4,6,0.1666666667,0.25,False
+Bez warunkowej PULL-PUSH-REQ-4,A,SHOULD,14,22,14,50,0.28,0.5,False
+Bez warunkowej PULL-PUSH-REQ-4,B,MUST,6,0,0,6,1,1,False
+Bez warunkowej PULL-PUSH-REQ-4,B,SHOULD,23,24,3,50,0.46,0.7,False
+Ścisłe odczytanie mocy,A,MUST,1,4,5,10,0.1,0.3,False
+Ścisłe odczytanie mocy,A,SHOULD,14,20,13,47,0.2978723404,0.5106382979,False
+Ścisłe odczytanie mocy,B,MUST,7,3,0,10,0.7,0.85,False
+Ścisłe odczytanie mocy,B,SHOULD,22,22,3,47,0.4680851064,0.7021276596,False
+Oceny sporne na niekorzyść,A,MUST,1,2,4,7,0.1428571429,0.2857142857,False
+Oceny sporne na niekorzyść,A,SHOULD,11,24,15,50,0.22,0.46,False
+Oceny sporne na niekorzyść,B,MUST,3,4,0,7,0.4285714286,0.7142857143,False
+Oceny sporne na niekorzyść,B,SHOULD,17,29,4,50,0.34,0.63,False
+Oceny sporne na korzyść,A,MUST,2,1,4,7,0.2857142857,0.3571428571,False
+Oceny sporne na korzyść,A,SHOULD,16,20,14,50,0.32,0.52,False
+Oceny sporne na korzyść,B,MUST,7,0,0,7,1,1,True
+Oceny sporne na korzyść,B,SHOULD,26,21,3,50,0.52,0.73,True

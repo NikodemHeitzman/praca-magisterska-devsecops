@@ -1,0 +1,16 @@
+id,requirement,level,mandatory,state
+SLSA-0,najlepsze praktyki bezpieczeństwa,1,True,reserved
+SLSA-P1,platforma zdolna do docelowego poziomu,1,True,met
+SLSA-P2,spójny proces buildu,1,True,met
+SLSA-P3,dystrybucja provenance,1,True,met
+SLSA-B1,provenance istnieje i wskazuje artefakt digestem,1,True,met
+SLSA-B2,"provenance autentyczne (podpis, dane z platformy)",2,True,met
+SLSA-B3,provenance niepodrabialne,3,True,reserved
+SLSA-B4,platforma hostowana,2,True,met
+SLSA-B5a,build bez dostępu do sekretu podpisu,3,True,reserved
+SLSA-B5b,buildy równoległe nie wpływają na siebie,3,True,met
+SLSA-B5c,efemeryczne środowisko,3,True,met
+SLSA-B5d,brak zatrucia cache,3,True,met
+SLSA-B5e,brak zdalnego wpływu na build,3,True,met
+SLSA-K1,konsument sprawdza autentyczność,2,True,met
+SLSA-K2,konsument sprawdza oczekiwania,1,False,reserved

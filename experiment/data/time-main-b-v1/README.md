@@ -23,7 +23,7 @@ Pomiar powtórzono jako 50388795396 (PROTOCOL 2.3, zasada 5). Nieudany przebieg 
 
 ## Wyniki opisowe, A i B
 
-20 przebiegów pomiarowych na wariant, w sekundach. Przedział ufności mediany: (x₍₆₎, x₍₁₅₎), pokrycie 95,9% (`docs/metodyka.md`, p. 4.3). p90 z interpolacją liniową (typ 7), jak w `time-pr-v1` (TODO: zapisać wybór w analizie).
+20 przebiegów pomiarowych na wariant, w sekundach. Przedział ufności mediany: (x₍₆₎, x₍₁₅₎), pokrycie 95,9% (`docs/metodyka.md`, p. 4.3). p90 z interpolacją liniową (typ 7), jak w `time-pr-v1` (`docs/metodyka.md`, p. 4.2).
 
 | Miara | Wariant | Mediana | 95% CI mediany | p90 | Min | Max |
 | :--- | :--- | ---: | :--- | ---: | ---: | ---: |

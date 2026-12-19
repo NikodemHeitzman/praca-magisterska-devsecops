@@ -3,7 +3,7 @@
 Ocena metryki M8 (`docs/metodyka.md`): najwyższy poziom SLSA Build, którego wszystkie wymagania ścieżki Build są spełnione, i niespełnione wymagania poziomu wyższego. Lista wymagań pochodzi z tabeli w `docs/notes/slsa.md`, sekcja 2 [@SLSA-1.2]. Decyzje dotyczące potoku opisuje [ADR-0050](adr/0050-atestacje-i-weryfikacja-przed-wdrozeniem.md).
 
 - **Stan oceniany:** zamrożone wersje `pipeline-a-v1` i `pipeline-b-v2` (2026-12-19, E09-06). Wstępna ocena z E07-09 dotyczyła commita `71ec119` (2026-11-27). Od tego czasu `attest.yml`, `verify-attestation.sh` i `deploy-agent.sh` się nie zmieniły, a do `devsecops-ci.yml` doszły joby `workflow-lint`, `dast` i `report`.
-- **Ocena:** sporządzona przez agenta AI, zatwierdzona przez autora 2026-12-19. H3b rozstrzyga E09-07.
+- **Ocena:** sporządzona przez agenta AI, zatwierdzona przez autora 2026-12-19. Rozstrzygnięcie H3b (E09-07): potwierdzona, [`hypotheses.md`](../experiment/analysis/hypotheses.md).
 
 ## Wynik
 

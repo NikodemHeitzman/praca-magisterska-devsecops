@@ -1,0 +1,38 @@
+{
+  "archived_at": "2026-12-19T12:48:20Z",
+  "repository": "NikodemHeitzman/praca-magisterska-devsecops",
+  "run_id": 50489080930,
+  "run_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50489080930",
+  "workflow_path": ".github/workflows/codeql-comparison.yml",
+  "event": "workflow_dispatch",
+  "head_branch": "main",
+  "head_sha": "e092fe0e315a5b7160567967873acb16a7e54453",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "run_created_at": "2026-12-19T12:46:06Z",
+  "artifacts": [
+    {
+      "name": "codeql-actions",
+      "id": 17309483839,
+      "size_in_bytes": 19654,
+      "created_at": "2026-12-19T12:47:48Z",
+      "expires_at": "2027-03-19T12:46:07Z",
+      "api_digest": "sha256:3877ab78d08a38baff1d4a164711695440af6e7b25c9f2ea617e94724b401d4b",
+      "status": "archived",
+      "zip_digest_matches": true
+    },
+    {
+      "name": "codeql-python",
+      "id": 17309983178,
+      "size_in_bytes": 42988,
+      "created_at": "2026-12-19T12:47:53Z",
+      "expires_at": "2027-03-19T12:46:07Z",
+      "api_digest": "sha256:e0dba6be1abab479302cda61adae8e41174c4c5b2bdb7de1c5f4627b04cb8225",
+      "status": "archived",
+      "zip_digest_matches": true
+    }
+  ],
+  "logs": {
+    "status": "archived"
+  }
+}

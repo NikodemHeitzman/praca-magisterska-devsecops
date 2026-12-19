@@ -1,0 +1,23 @@
+item,strength,requirement,a,b,better
+PRE-4*,SHOULD,"Zautomatyzować cały potok narzędziami (SAST, DAST, SCA). Orkiestrator działa na wyższym poziomie zaufania niż kroki",partial,yes,B
+PRE-5*,SHOULD,"Zdefiniować czynności i wymagania bezpieczeństwa dla kodu aplikacji, IaC, policy as code i konfiguracji (YAML)",no,yes,B
+BUILD-2*,MUST,"Egzekwować politykę buildu (agent, silnik polityk)",partial,yes,B
+BUILD-3*,MUST,"Generować dowody do atestacji buildu równocześnie z buildem, w procesie o wyższym zaufaniu niż sam build",no,yes,B
+ATT-1*,SHOULD,"Cztery rodzaje atestacji: środowiska, procesu, materiałów, artefaktów (np. wynik SAST jako artefakt)",no,partial,B
+ATT-2*,MUST,Atestacje podpisane kryptograficznie bezpiecznym kluczem,no,yes,B
+ATT-3*,MUST,"Magazyn atestacji odporny na manipulację, z silną kontrolą dostępu",no,yes,B
+ATT-4*,SHOULD,"Podpisana polityka określa wymagania wobec artefaktu i sprawdza atestacje (klucze, komplet, metoda oceny)",no,partial,B
+PULL-PUSH-REQ-1,SHOULD,"Automatyczne kontrole wszystkich artefaktów w zmianie: testy jednostkowe, lintery, testy integralności, kontrole bezpieczeństwa",partial,yes,B
+UPD-1*,SHOULD,"Ramy dla systemów aktualizacji chronią przed znanymi atakami: generowanie metadanych, podpisywanie, zarządzanie kluczami, weryfikacja",no,partial,B
+UPD-2*,SHOULD,"Ograniczyć skutki kompromitacji kluczy: wiele kluczy, progi, brak kluczy online dla ról, którym ufają klienci, HSM dla kluczy online, podpis tylko po spełnieniu polityki z 5.1.1",no,partial,B
+TEST-1*,SHOULD,"SAST i DAST dla wszystkich języków, raporty pokrycia (*code coverage*) dla deweloperów i działu bezpieczeństwa",no,yes,B
+TEST-2*,MUST,"Zależności wyliczone, ocenione wobec polityki (SCA), łącznie z przechodnimi, bez limitu głębokości",no,yes,B
+DEPLOY-REQ-1,SHOULD,"Skan sekretów w kodzie gotowym do wdrożenia, a także w repozytorium przed dodaniem kodu",partial,yes,B
+DEPLOY-REQ-2,SHOULD,Przed scaleniem PR widoczne szczegóły podatnych wersji zależności (*dependency review*),no,yes,B
+DEPLOY-REQ-3,SHOULD,Wdrażać tylko artefakt (obraz) wytworzony przez zaufany proces budowania,no,yes,B
+DEPLOY-REQ-4,SHOULD,"Dowód, że obraz zeskanowano i atestowano wyniki. Liczy się aktualność skanu. Dopuszczanie i blokowanie wdrożeń według polityki",no,partial,B
+DEPLOY-REQ-5,SHOULD,"Okresowo sprawdzać skrypty buildu wydania pod kątem złośliwego kodu. Skanować obraz zaraz po zbudowaniu, przed wypchnięciem do rejestru. Narzędzia repozytoriów zintegrowane z CD",no,yes,B
+GitOps-REQ-2,SHOULD,"Zachować wszystkie dane wydania: wersje modułów, konfiguracje, metadane",partial,yes,B
+BASE-6*,SHOULD,Regularnie audytować procesy CI/CD i automatyzować,no,partial,B
+CICD6.7*,SHOULD,"Nie wypisywać sekretów do logów, sprawdzić istniejące logi",yes,partial,A
+CICD7.1*,SHOULD,"Inwentarz systemów i wersji z właścicielem, łatanie",partial,yes,B
