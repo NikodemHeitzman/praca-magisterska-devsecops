@@ -2,7 +2,7 @@
 
 Lista do zadania E11-03. Agent (Claude Code) 2026-12-19 porównał cytowania z pięcioma źródłami OWASP. Plików źródłowych nie zapisano w repozytorium.
 
-Stan listy: pierwszy szkic 3.3 (Claude Docs, 2026-12-19), przed redakcją autora.
+Stan listy: tekst 3.3 po skróceniu (Claude Docs, rewizja 663, 2026-12-19), przed redakcją autora.
 
 Znaczenie pola: `[ ]` agent porównał cytowanie ze źródłem, ale autor nie potwierdził lektury tego fragmentu. `[x]` ustawia się po potwierdzeniu autora.
 
@@ -18,7 +18,7 @@ Znaczenie pola: `[ ]` agent porównał cytowanie ze źródłem, ale autor nie po
 
 ## 3.3.1. OWASP DevSecOps Guideline
 
-- [ ] **[rozdz. 0-1]** `0-1-Intro.md`: organizacje każdej wielkości, trzy filary, siedem etapów i kontrole przypisane do etapów.
+- [ ] **[rozdz. 0-1]** `0-1-Intro.md`: organizacje każdej wielkości, trzy filary, siedem etapów.
 - [ ] **[rozdz. 0-3]** `0-3-Frameworks-and-Standards.md`: miejsce przewodnika między SSDF, SAMM, DSOMM, SLSA i Top 10 CI/CD. Tekst pomija DSOMM, bo nie ma go w rejestrze źródeł.
 - [ ] **[rozdz. 0-2]** „A recommended introduction order”: siedem pozycji, zacząć od 1–3.
 - [ ] **[rozdz. 2-3-5]** „Principles for effective gates”, „Defining thresholds and policy”: ryzyko zamiast liczby zgłoszeń, stan bazowy, wyjątki, próg krytyczne i wysokie jako „a common starting point”. Zasada „fail closed” jest w komentarzach przykładów bramek (brak pliku raportu).
@@ -37,8 +37,8 @@ Znaczenie pola: `[ ]` agent porównał cytowanie ze źródłem, ale autor nie po
 ## 3.3.3. OWASP Top 10:2025, ASVS i SAMM
 
 - [ ] **[Top 10:2025, „Introduction”]** osiem kategorii z danych, dwie z ankiety.
-- [ ] **[Top 10:2025, A03, „Description”]** zakres kategorii, potok słabiej zabezpieczony niż systemy, które buduje, brak rozdziału obowiązków.
-- [ ] **[ASVS, „What is the ASVS?”]** „Application” i „Verification”: standard nie określa sposobu budowania w potoku, wynik pozytywny albo negatywny.
+- [ ] **[Top 10:2025, A03, „Description”]** zakres kategorii, potok słabiej zabezpieczony niż systemy, które buduje.
+- [ ] **[ASVS, „What is the ASVS?”]** „Application”: standard nie określa sposobu budowania w potoku.
 - [ ] **[SAMM, I-SB-3-A i I-SD-3-A]** przerywanie budowania i wyjątki, weryfikacja podpisów przed wdrożeniem.
 - Liczby policzone ponownie: ASVS 345 wymagań w 17 rozdziałach (L1 70, L2 183, L3 92), SAMM 5 funkcji i 15 praktyk, katalog 18 z 20 pozycji z kategorią Top 10:2025 i 14 z 20 z wymaganiem ASVS.
 - Liczba 34 wymagań ASVS (20 L1, 14 L2) pochodzi z `docs/notes/owasp-asvs-samm.md`, nie była liczona ponownie.
@@ -46,7 +46,6 @@ Znaczenie pola: `[ ]` agent porównał cytowanie ze źródłem, ale autor nie po
 ## 3.3.4. Porównanie i ograniczenia
 
 - [ ] **[Top 10 CI/CD, s. 2 i 3]** PDF s. 3 i 4: autorzy z Cider Security, analiza setek środowisk.
-- [ ] **[ASVS, „Assessment and Certification”]** „The Role of Automated Security Testing Tools”: logika biznesowa i kontrola dostępu.
 - Porównanie z SP 800-204D policzone z kolumny `cicd_sec` w `compliance.csv`: 24 z 42 pozycji mają odpowiednik w OWASP, 18 nie ma. 30 z 58 zaleceń OWASP nie ma odpowiednika w SP 800-204D.
 - „OWASP wychodzi od ataku, SP 800-204D od przepływu pracy”: interpretacja agenta, do przeglądu autora.
 
@@ -54,4 +53,13 @@ Znaczenie pola: `[ ]` agent porównał cytowanie ze źródłem, ale autor nie po
 
 - 3.4: poziomy integralności i format dowodu pochodzenia w SLSA (E11-04).
 - 4.3: uzasadnienie progów bramek.
-- 5.2: wynik zgodności dla samych pozycji SP 800-204D. Liczby są w `experiment/results/compliance.md`, ale tekst 5.2 ich jeszcze nie podaje.
+
+## Usunięte przy skracaniu, materiał do innych podrozdziałów
+
+Agent porównał te fragmenty ze źródłami, autor nie potwierdził ich lektury.
+
+- **5.1 lub 5.3:** według ASVS („Assessment and Certification”, „The Role of Automated Security Testing Tools”) narzędzia automatyczne nie zweryfikują wielu wymagań dotyczących logiki biznesowej i kontroli dostępu. Uzasadnia to pozycje GT-18, GT-19 i GT-20.
+- **5.1:** CWE-250 (GT-09) i CWE-923 (GT-10) nie występują na listach Top 10:2025, dlatego te pozycje nie mają kategorii.
+- **5.2:** wynik zgodności dla samych pozycji SP 800-204D. Liczby są w `experiment/results/compliance.md`.
+- **5.3:** Top 10:2025, A03, „Description”: jedna osoba nie powinna móc doprowadzić kodu do produkcji bez nadzoru drugiej.
+- **Na obronę:** CICD-SEC-1, -5 i -9 nie mają własnych pozycji na liście, bo ich stosowalne zalecenia mają odpowiedniki w SP 800-204D albo powtarzają się przy innym ryzyku (CICD5.8\*).
