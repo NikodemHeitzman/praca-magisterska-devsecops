@@ -215,7 +215,7 @@ Sekcja ustala, jak z surowych danych eksperymentu (`experiment/data/`) wyprowadz
 | M8 | osiągnięty poziom i niespełnione wymagania wyższego poziomu | tabela wymagań SLSA Build | reguła H3b (4.3) |
 | M9 | N_blok, N_FP, N_FP / N_blok | tabela | brak |
 
-**p90** liczymy z interpolacją liniową między statystykami pozycyjnymi (typ 7, domyślny w numpy). Propozycja agenta z 2026-12-19, TODO: potwierdzenie autora. Wybór zapisano po zebraniu danych, ale tej samej metody używały już opisy serii z 2026-12-18, a żadna hipoteza nie zależy od p90.
+**p90** liczymy z interpolacją liniową między statystykami pozycyjnymi (typ 7, domyślny w numpy). Propozycja agenta, zatwierdzona przez autora 2026-12-19. Wybór zapisano po zebraniu danych, ale tej samej metody używały już opisy serii z 2026-12-18, a żadna hipoteza nie zależy od p90.
 
 Przy małych liczbach (np. \|Z\| < 10) podajemy odsetek razem z licznikiem i mianownikiem, np. „7/9 (78%)”, bo sam odsetek sugeruje większą dokładność, niż mają dane.
 
