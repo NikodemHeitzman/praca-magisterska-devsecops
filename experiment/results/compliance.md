@@ -1,6 +1,6 @@
 # Zgodność wariantów A i B ze standardami (M7)
 
-**Stan: oceny zatwierdzone przez autora 2026-12-19.** Zaproponował je agent. Autor rozstrzygał na podstawie zestawienia pozycji spornych, a pozostałe przyjął łącznie, bez omawiania każdej osobno. Formalne rozstrzygnięcie H3a i H3b należy do E09-07.
+**Stan: oceny zatwierdzone przez autora 2026-12-19.** Zaproponował je agent. Autor rozstrzygał na podstawie zestawienia pozycji spornych, a pozostałe przyjął łącznie, bez omawiania każdej osobno. Rozstrzygnięcie (E09-07): H3a odrzucona, H3b potwierdzona, [`hypotheses.md`](../analysis/hypotheses.md).
 
 - **Wynik B:** M7(MUST) = 6/7 = 85,7%, M7(SHOULD) = 23/50 = 46,0%. Próg MUST (80%) jest osiągnięty, a próg SHOULD (50%) nie: brakuje dwóch pozycji. **Przy tych ocenach H3a nie jest potwierdzona.**
 - **Wynik A:** M7(MUST) = 1/7 = 14,3%, M7(SHOULD) = 14/50 = 28,0%.
