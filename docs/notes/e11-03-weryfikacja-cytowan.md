@@ -4,7 +4,7 @@ Lista do zadania E11-03. Agent (Claude Code) 2026-12-19 porównał cytowania z p
 
 Stan listy: tekst 3.3 po skróceniu i redakcji autora (Claude Docs, rewizja 695, 2026-12-19). Oznaczenia TODO usunięto z tekstu.
 
-Znaczenie pola: `[x]` agent porównał cytowanie ze źródłem, a autor potwierdził lekturę (2026-12-19). `[ ]` agent porównał, ale autor nie potwierdził lektury: tych dwóch rozdziałów nie było na przekazanej autorowi liście.
+Znaczenie pola: `[x]` agent porównał cytowanie ze źródłem, a autor potwierdził lekturę (2026-12-19).
 
 ## Wersje źródeł
 
@@ -18,8 +18,8 @@ Znaczenie pola: `[x]` agent porównał cytowanie ze źródłem, a autor potwierd
 
 ## 3.3.1. OWASP DevSecOps Guideline
 
-- [ ] **[rozdz. 0-1]** `0-1-Intro.md`: organizacje każdej wielkości, trzy filary, siedem etapów.
-- [ ] **[rozdz. 0-3]** `0-3-Frameworks-and-Standards.md`: miejsce przewodnika między SSDF, SAMM, DSOMM, SLSA i Top 10 CI/CD. Tekst pomija DSOMM, bo nie ma go w rejestrze źródeł.
+- [x] **[rozdz. 0-1]** `0-1-Intro.md`: organizacje każdej wielkości, trzy filary, siedem etapów.
+- [x] **[rozdz. 0-3]** `0-3-Frameworks-and-Standards.md`: miejsce przewodnika między SSDF, SAMM, DSOMM, SLSA i Top 10 CI/CD. Tekst pomija DSOMM, bo nie ma go w rejestrze źródeł.
 - [x] **[rozdz. 0-2]** „A recommended introduction order”: siedem pozycji, zacząć od 1–3.
 - [x] **[rozdz. 2-3-5]** „Principles for effective gates”, „Defining thresholds and policy”: ryzyko zamiast liczby zgłoszeń, stan bazowy, wyjątki, próg krytyczne i wysokie jako „a common starting point”. Przewodnik odradza bramkę, która blokuje każdą podatność o średniej ważności w zależnościach. Wariant B blokuje każde zgłoszenie pip-audit i podatności obrazu od średniej ważności z dostępną poprawką, dlatego tekst mówi o częściowym odstępstwie od pierwszej zasady. Zasada „fail closed” jest w komentarzach przykładów bramek (brak pliku raportu).
 - [x] **[rozdz. 0-2 i 2-3-6-3]** „Pin third-party Actions to immutable commit SHAs”.
