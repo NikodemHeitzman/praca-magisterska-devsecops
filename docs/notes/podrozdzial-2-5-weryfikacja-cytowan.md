@@ -1,14 +1,15 @@
-# Podrozdział 2.5: lista cytowań do sprawdzenia w źródłach
+# Podrozdział 2.5: lista kontrolna cytowań
 
 Agent (Claude Code) 2026-12-19 porównał cytowania z tekstem PDF czterech prac. Wersje i numeracja stron: [`../literature-matrix.md`](../literature-matrix.md). Podstawą tekstu jest luka badawcza z macierzy (p. 3), zaakceptowana przez autora 2026-10-18. Na tablicy nie ma zadania na 2.5.
 
-## Do sprawdzenia przez autora
+## Sprawdzone na zrzutach stron od autora (2026-12-19)
 
-Trzy miejsca mają w tekście `TODO: autor sprawdza w źródle` (zasada 3 w `Zrodla/_Rdzen.md`):
+Szczegóły ze stroną lub liczbą (zasada 3 w `Zrodla/_Rdzen.md`). Uwagi `TODO` usunięto z tekstu 2.5.
 
-- [ ] **[@Janczewski2025, s. 83–84]** PDF s. 7–8: ankieta wśród ekspertów, deklaracja o mniejszej liczbie krytycznych podatności na produkcji. Liczby respondentów nie ma w całym artykule (wyszukiwanie w tekście).
-- [ ] **[@Cheenepalli2025, streszczenie i rozdz. VI]** PDF s. 1 i 5: 41%, 35%, 12% i zakres 1–5000 pracowników.
-- [ ] **[@Janczewski2025, s. 81 i 83]** PDF s. 5 i 7: SP 800-53 i ISO/IEC 27001 (s. 81), SBOM (s. 83).
+- [x] **[@Janczewski2025, s. 83–84]** S. 84: deklaracja respondentów o mniejszej liczbie krytycznych podatności wykrywanych na produkcji. Po porównaniu dopisano w tekście „wykrywanych”. Liczby respondentów nie ma w całym artykule (wyszukiwanie w tekście, agent).
+- [x] **[@Cheenepalli2025, rozdz. VI]** PDF s. 5: zakres 1–5000 pracowników.
+- [x] **[@Cheenepalli2025, streszczenie]** PDF s. 1: 41%, 35% i 12%.
+- [x] **[@Janczewski2025, s. 81 i 83]** SP 800-53 i ISO/IEC 27001 (s. 81), SBOM (s. 83).
 
 ## Sprawdzone przez agenta
 
