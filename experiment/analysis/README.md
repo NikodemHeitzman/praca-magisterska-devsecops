@@ -8,6 +8,7 @@ Tabele i wykresy do rozdziału 5, policzone z surowych danych według `docs/meto
 | [`effectiveness/`](effectiveness/effectiveness.md) | M1, M2, M3, M9, reguła H1 (także bez reguł własnych) | `analyze_effectiveness.py`, `plot_effectiveness.py` | policzone; M9 do potwierdzenia po ponownej klasyfikacji (TN4) |
 | [`precision/`](precision/precision.md) | M6, reguła H2b | `analyze_precision.py`, `plot_quality.py` | roboczo, do ponownej klasyfikacji (TN4) |
 | [`compliance/`](compliance/compliance.md) | M7, M8, reguły H3a i H3b | `analyze_compliance.py`, `plot_quality.py` | policzone |
+| [`codeql/`](codeql/codeql.md) | seria porównawcza CodeQL, poza M1 i hipotezami | `analyze_codeql.py` | policzone; ocena trafień zatwierdzona przez autora |
 | [`hypotheses.md`](hypotheses.md) | wszystkie hipotezy, granice Cloppera-Pearsona | `analyze_hypotheses.py` | H2b roboczo |
 
 Po ponownej klasyfikacji trzeba uruchomić skrypty jeszcze raz.
@@ -23,6 +24,7 @@ uv run --project experiment --locked python experiment/scripts/analyze_precision
 uv run --project experiment --locked python experiment/scripts/analyze_compliance.py
 uv run --project experiment --locked python experiment/scripts/plot_quality.py
 uv run --project experiment --locked python experiment/scripts/analyze_hypotheses.py
+uv run --project experiment --locked python experiment/scripts/analyze_codeql.py
 ```
 
 Wykresy są w PDF i SVG (wektorowo). Ponowne uruchomienie w tym samym środowisku daje identyczne pliki.
