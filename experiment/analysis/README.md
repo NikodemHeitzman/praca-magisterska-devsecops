@@ -5,14 +5,17 @@ Tabele i wykresy do rozdziału 5, policzone z surowych danych według `docs/meto
 | Katalog | Metryki | Skrypty | Stan |
 |---|---|---|---|
 | [`timings/`](timings/timings.md) | M4, M5, reguła H2a | `analyze_timings.py`, `plot_timings.py` | policzone |
+| [`effectiveness/`](effectiveness/effectiveness.md) | M1, M2, M3, M9, reguła H1 (także bez reguł własnych) | `analyze_effectiveness.py`, `plot_effectiveness.py` | policzone; M9 do potwierdzenia po ponownej klasyfikacji (TN4) |
 
-Pozostałe metryki (M1–M3, M6–M9) są w przygotowaniu.
+Pozostałe metryki (M6–M8) są w przygotowaniu.
 
 Odtworzenie (katalog główny repozytorium, Python 3.14 i uv):
 
 ```powershell
 uv run --project experiment --locked python experiment/scripts/analyze_timings.py
 uv run --project experiment --locked python experiment/scripts/plot_timings.py
+uv run --project experiment --locked python experiment/scripts/analyze_effectiveness.py
+uv run --project experiment --locked python experiment/scripts/plot_effectiveness.py
 ```
 
 Wykresy są w PDF i SVG (wektorowo). Ponowne uruchomienie w tym samym środowisku daje identyczne pliki.

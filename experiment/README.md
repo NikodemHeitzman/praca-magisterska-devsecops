@@ -50,7 +50,7 @@ Skrypt [`scripts/collect_timings.py`](scripts/collect_timings.py) pobiera z GitH
 
 4. Przeliczenie CSV z zapisanych plików, bez sieci: dodaj `--from-raw`. Logi jobów wygasają (domyślnie po 90 dniach według dokumentacji GitHub), więc dane zbieramy niedługo po serii.
 
-Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`. Testy analizy (`test_analyze_timings.py`) są wtedy pominięte, bo wymagają pandas i scipy. Komplet: `uv run --project experiment --locked python -m unittest discover -s experiment/scripts/tests`.
+Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`. Testy analizy (`test_analyze_*.py`) są wtedy pominięte, bo wymagają pandas i scipy. Komplet: `uv run --project experiment --locked python -m unittest discover -s experiment/scripts/tests`.
 
 Analiza wyników (E09-07) ma własne środowisko z przypiętymi wersjami (`pyproject.toml`, `uv.lock`). Opis i polecenia: [`analysis/README.md`](analysis/README.md).
 
@@ -199,9 +199,9 @@ Oczekiwany detektor i etap to **hipotezy zapisane przed eksperymentem**. Wynik e
 - **Trafienie** to zgłoszenie narzędzia, które wskazuje lokalizację pozycji (plik, zasób, pakiet albo obraz) i dotyczy tej samej słabości. Zgodność oceniamy ręcznie według opisu pozycji, a nie tylko po numerze CWE, bo narzędzia przypisują CWE różnie.
 - Dla GT-07 trafieniem jest zgłoszenie dowolnej podatności z listy `referencje` dla `jinja2`. Dla GT-08: zgłoszenie podatności w pakietach systemowych obrazu bazowego, której Trivy nie zgłasza w digeście wersji czystej.
 - Zgłoszenia, które nie są trafieniem żadnej pozycji, klasyfikujemy jako prawdziwy problem spoza katalogu albo fałszywy alarm (H2b, M6). Dotyczy to też nowych CVE, które pojawią się w zależnościach wersji czystej w trakcie eksperymentu.
-- **M1 (wykrywalność)** = liczba pozycji z co najmniej jednym trafieniem / 20, ogółem i w każdej grupie.
+- **M1 (wykrywalność)** = liczba pozycji z co najmniej jednym trafieniem / 19 (bez GT-16, klasa K8; decyzja D8 z 2026-12-08), ogółem i w każdej grupie.
 - **M2 (etap wykrycia)** = najwcześniejszy etap, na którym pojawiło się trafienie.
-- **M3 (dotarło na produkcję)** = pozycje, których żadna bramka blokująca nie zatrzymała przed wdrożeniem / 20, w każdym wariancie. Potwierdzamy je audytem środowiska po wdrożeniu ([`PROTOCOL.md`](PROTOCOL.md), sekcja 4). Klasy wyniku próby, w tym zasada, że blokada bez trafienia pozycji nie jest zatrzymaniem: [`PROTOCOL.md`](PROTOCOL.md), p. 3.3.
+- **M3 (dotarło na produkcję)** = pozycje, których żadna bramka blokująca nie zatrzymała przed wdrożeniem / 19 (jak w M1), w każdym wariancie. Potwierdzamy je audytem środowiska po wdrożeniu ([`PROTOCOL.md`](PROTOCOL.md), sekcja 4). Klasy wyniku próby, w tym zasada, że blokada bez trafienia pozycji nie jest zatrzymaniem: [`PROTOCOL.md`](PROTOCOL.md), p. 3.3.
 
 ### Pułap H1
 

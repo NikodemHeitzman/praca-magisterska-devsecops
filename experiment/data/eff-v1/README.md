@@ -16,6 +16,7 @@ Seria właściwa według [`PROTOCOL.md`](../../PROTOCOL.md), sekcja 3: 20 pozycj
 | `build_aggregate.py` | składanie wersji zbiorczych z łatek |
 | `aggregate-runs/<run_id>/` | przebiegi wersji zbiorczych: PR A 50368176979, PR B 50368197674, main A 50382716813, main B 50403329277 |
 | `audit/<etap>/` | audyt w AWS (2026-12-18): `clean` (tło, czysta A), `agg-a`, `agg-b`; R1, raporty ZAP i Trivy, konfiguracja AWS |
+| `gt16-zizmor/` | lokalny skan GT-16 (2026-12-19, E09-07), bo platforma nie dopuściła przebiegu: `gt-16.json` to `.github/` z commita próby B `e0e17ed9`, `clean.json` z jego bazy `487bf6c1`; zizmor 1.32.0, obraz `ZIZMOR_IMAGE` z tej bazy, `--offline --persona regular --format json --no-exit-codes` (potok działa online) |
 
 Odtworzenie porównania: `uv run --no-project python -I experiment/data/eff-v1/compare_findings.py experiment/data/eff-v1 48157746542 .`
 

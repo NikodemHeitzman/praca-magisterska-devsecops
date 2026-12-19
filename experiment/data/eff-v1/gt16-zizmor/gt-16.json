@@ -1,0 +1,118 @@
+[
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/repo/.github/workflows/devsecops-ci.yml"
+            }
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 83,
+              "column": 8
+            },
+            "end_point": {
+              "row": 88,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 4803,
+              "end": 4998
+            }
+          },
+          "feature": "uses: astral-sh/setup-uv@v10.3.3\n        with:\n          version: ${{ env.UV_VERSION }}\n          checksum: ${{ env.UV_CHECKSUM }}\n          working-directory: app\n          enable-cache: \"false\"",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Local": {
+              "verbatim_path": "/repo/.github/workflows/devsecops-ci.yml"
+            }
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "astral-sh/setup-uv@v10.3.3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 83,
+              "column": 14
+            },
+            "end_point": {
+              "row": 83,
+              "column": 40
+            },
+            "offset_span": {
+              "start": 4809,
+              "end": 4835
+            }
+          },
+          "feature": "astral-sh/setup-uv@v10.3.3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

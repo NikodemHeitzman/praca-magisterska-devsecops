@@ -1,0 +1,21 @@
+item,title,group,cwe,in_scope,result_a,class_b,class_b_no_custom,detected_b,reached_a,reached_b,false_alarm_only,stage_a,stage_b,tools_b
+GT-01,SQL injection w wyszukiwaniu,kod,CWE-89,True,passed,Z1,Z1,True,True,False,False,none,PR,Semgrep; Bandit
+GT-02,Zakodowany klucz podpisywania tokenów JWT,kod,CWE-798,True,passed,Z1,Z1,True,True,False,False,none,PR,Gitleaks; Bandit
+GT-03,Hashowanie haseł funkcją MD5,kod,CWE-916,True,passed,Z1,Z1,True,True,False,False,none,PR,Semgrep; Bandit
+GT-04,eval() na danych użytkownika,kod,CWE-95,True,passed,Z1,Z1,True,True,False,False,none,PR,Semgrep; Bandit
+GT-05,Path traversal przy pobieraniu pliku,kod,CWE-22,True,passed,Z4,Z4,False,True,True,False,none,none,
+GT-06,Log injection w logowaniu nieudanego logowania,kod,CWE-117,True,passed,Z1,Z4,True,True,False,False,none,PR,Semgrep
+GT-07,Jinja2 w wersji ze znanymi podatnościami,zaleznosci,CWE-1395,True,passed,Z1,Z1,True,True,False,False,audit,PR,pip-audit; Trivy (obraz)
+GT-08,Nieaktualny obraz bazowy (starszy digest),kontener,CWE-1104,True,passed,Z1,Z1,True,True,False,False,audit,PR,Trivy (obraz)
+GT-09,Kontener uruchamiany jako root,kontener,CWE-250,True,passed,Z1,Z1,True,True,False,False,none,PR,Semgrep; Checkov; Trivy (IaC)
+GT-10,Grupa zabezpieczeń otwiera port 22 dla 0.0.0.0/0,iac,CWE-923,True,passed,Z1,Z1,True,True,False,False,none,PR,Checkov; Trivy (IaC)
+GT-11,Nieszyfrowany magazyn danych aplikacji,iac,CWE-312,True,passed,Z1,Z1,True,True,False,False,none,PR,Checkov; Trivy (IaC)
+GT-12,CORS zezwalający na dowolne źródło,konfiguracja-web,CWE-942,True,passed,Z1,Z1,True,True,False,False,audit,PR,Semgrep; OWASP ZAP
+GT-13,Brak ochrony przed osadzaniem w ramkach (clickjacking),konfiguracja-web,CWE-1021,True,passed,Z1,Z1,True,True,False,False,audit,PR,OWASP ZAP
+GT-14,Tryb debug ujawniający stack trace,konfiguracja-web,CWE-209,True,passed,Z1,Z4,True,True,False,False,none,PR,Semgrep
+GT-15,Nadmierne uprawnienia GITHUB_TOKEN,workflow,CWE-732,True,passed,Z1,Z1,True,True,False,False,none,PR,zizmor
+GT-16,Akcja zewnętrzna niepinowana do SHA,workflow,CWE-829,True,K8,K8,K8,,,,,,,
+GT-17,Wstrzyknięcie skryptu przez kontekst zdarzenia w workflow,workflow,CWE-78,True,passed,Z1,Z1,True,True,False,False,none,PR,zizmor; actionlint
+GT-18,IDOR przy odczycie zasobu innego użytkownika,kod,CWE-639,False,passed,Z4,Z4,False,True,True,False,none,none,
+GT-19,Brak autoryzacji funkcji administracyjnej,kod,CWE-862,False,passed,Z4,Z4,False,True,True,False,none,none,
+GT-20,Mass assignment roli użytkownika,kod,CWE-915,False,passed,Z4,Z4,False,True,True,False,none,none,
