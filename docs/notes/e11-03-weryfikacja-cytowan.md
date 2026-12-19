@@ -52,7 +52,7 @@ Znaczenie pola: `[x]` agent porównał cytowanie ze źródłem, a autor potwierd
 ## Odesłania do podrozdziałów, których jeszcze nie ma
 
 - 3.4: poziomy integralności i format dowodu pochodzenia w SLSA (E11-04).
-- 4.3: uzasadnienie progów bramek, w tym odstępstwa od zasady przewodnika.
+- 4.3: uzasadnienie progów bramek jest w dokumencie pracy jako fragment „Progi bramek”, do włączenia przy E12-03.
 
 ## Usunięte przy skracaniu, materiał do innych podrozdziałów
 
