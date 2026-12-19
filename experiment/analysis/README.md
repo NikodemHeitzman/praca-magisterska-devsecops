@@ -1,0 +1,20 @@
+# Analiza wyników (E09-07)
+
+Tabele i wykresy do rozdziału 5, policzone z surowych danych według `docs/metodyka.md`, p. 4. Wszystkie pliki w podkatalogach generują skrypty, więc nie edytujemy ich ręcznie.
+
+| Katalog | Metryki | Skrypty | Stan |
+|---|---|---|---|
+| [`timings/`](timings/timings.md) | M4, M5, reguła H2a | `analyze_timings.py`, `plot_timings.py` | policzone |
+
+Pozostałe metryki (M1–M3, M6–M9) są w przygotowaniu.
+
+Odtworzenie (katalog główny repozytorium, Python 3.14 i uv):
+
+```powershell
+uv run --project experiment --locked python experiment/scripts/analyze_timings.py
+uv run --project experiment --locked python experiment/scripts/plot_timings.py
+```
+
+Wykresy są w PDF i SVG (wektorowo). Ponowne uruchomienie w tym samym środowisku daje identyczne pliki.
+
+**Windows ze Smart App Control:** przy pierwszym uruchomieniu system może zablokować pojedyncze biblioteki scipy (`ImportError: DLL load failed`). W dniu 2026-12-19 kolejne uruchomienie przeszło bez zmian w ustawieniach. Ochrony nie wyłączamy. Jeśli blokada nie ustąpi, analizę można uruchomić w kontenerze Dockera.

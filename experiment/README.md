@@ -50,7 +50,9 @@ Skrypt [`scripts/collect_timings.py`](scripts/collect_timings.py) pobiera z GitH
 
 4. Przeliczenie CSV z zapisanych plików, bez sieci: dodaj `--from-raw`. Logi jobów wygasają (domyślnie po 90 dniach według dokumentacji GitHub), więc dane zbieramy niedługo po serii.
 
-Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`.
+Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`. Testy analizy (`test_analyze_timings.py`) są wtedy pominięte, bo wymagają pandas i scipy. Komplet: `uv run --project experiment --locked python -m unittest discover -s experiment/scripts/tests`.
+
+Analiza wyników (E09-07) ma własne środowisko z przypiętymi wersjami (`pyproject.toml`, `uv.lock`). Opis i polecenia: [`analysis/README.md`](analysis/README.md).
 
 Tabela wersji `docs/wersje.md` powstaje z `versions/variant-a.yaml` i `versions/variant-b.yaml` ([ADR-0054](../docs/adr/0054-zamrozenie-wariantu-b.md), P1). Po każdej zmianie manifestu: `uv run --no-project --with pyyaml python experiment/scripts/versions_table.py`. Test sprawdza, że plik jest aktualny, a manifest B zgadza się z akcjami i obrazami w workflow.
 

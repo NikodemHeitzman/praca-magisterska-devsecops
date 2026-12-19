@@ -198,7 +198,7 @@ Sekcja ustala, jak z surowych danych eksperymentu (`experiment/data/`) wyprowadz
    - **Dane losowe:** czasy przebiegów (M4, M5). Czas zależy od kolejki, obciążenia runnerów i sieci, więc 20 przebiegów to próba z procesu losowego. Tu stosujemy przedziały ufności i testy.
 2. **Metody nieparametryczne.** Przy 20 pomiarach nie zakładamy rozkładu normalnego czasów. Rozkład czasów potoku bywa prawostronnie skośny przez pojedyncze przebiegi z długą kolejką.
 3. **Poziom istotności i przedziały.** α = 0,05, przedziały ufności 95%.
-4. **Odtwarzalność analizy.** Wszystkie wyniki liczą skrypty w `experiment/scripts/` wprost z surowych danych, bez ręcznych kroków pośrednich (wyjątek: klasyfikacja zgłoszeń, p. 3.3, zapisana w pliku). Wersje bibliotek analizy przypinamy jak wersje narzędzi potoku. Język i biblioteki: Python z pandas i scipy, wersje przypięte w `experiment/` (decyzja autora z 2026-11-16).
+4. **Odtwarzalność analizy.** Wszystkie wyniki liczą skrypty w `experiment/scripts/` wprost z surowych danych, bez ręcznych kroków pośrednich (wyjątek: klasyfikacja zgłoszeń, p. 3.3, zapisana w pliku). Wersje bibliotek analizy przypinamy jak wersje narzędzi potoku. Język i biblioteki: Python z pandas i scipy, wersje przypięte w `experiment/` (decyzja autora z 2026-11-16): `experiment/pyproject.toml` i `experiment/uv.lock`, wykresy w matplotlib (E09-07). Skrypty są w `experiment/scripts/`, a wygenerowane tabele i wykresy w `experiment/analysis/`.
 5. **Stany rozstrzygnięcia.** Hipoteza jest **potwierdzona**, **odrzucona** albo, tam gdzie reguła to przewiduje (H2a, H2b), **nierozstrzygnięta**. Stan „nierozstrzygnięta” raportujemy z wartością punktową i przyczyną.
 
 ### 4.2. Plan analizy metryk
@@ -214,6 +214,8 @@ Sekcja ustala, jak z surowych danych eksperymentu (`experiment/data/`) wyprowadz
 | M7 | M7(MUST), M7(SHOULD), obok M7' | tabela pokrycia z dowodem przy każdej pozycji | reguła H3a (4.3) |
 | M8 | osiągnięty poziom i niespełnione wymagania wyższego poziomu | tabela wymagań SLSA Build | reguła H3b (4.3) |
 | M9 | N_blok, N_FP, N_FP / N_blok | tabela | brak |
+
+**p90** liczymy z interpolacją liniową między statystykami pozycyjnymi (typ 7, domyślny w numpy). Propozycja agenta z 2026-12-19, TODO: potwierdzenie autora. Wybór zapisano po zebraniu danych, ale tej samej metody używały już opisy serii z 2026-12-18, a żadna hipoteza nie zależy od p90.
 
 Przy małych liczbach (np. \|Z\| < 10) podajemy odsetek razem z licznikiem i mianownikiem, np. „7/9 (78%)”, bo sam odsetek sugeruje większą dokładność, niż mają dane.
 

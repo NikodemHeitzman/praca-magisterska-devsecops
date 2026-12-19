@@ -31,7 +31,7 @@ uv run --no-project python -I experiment/scripts/collect_timings.py experiment/d
 
 ## Wyniki opisowe
 
-20 przebiegów pomiarowych na wariant, bez rozgrzewki, w sekundach. Przedział ufności mediany: (x₍₆₎, x₍₁₅₎), pokrycie 95,9% (`docs/metodyka.md`, p. 4.3). p90 z interpolacją liniową (typ 7); metodyka nie wskazuje wariantu kwantyla, więc wybór trzeba zapisać w analizie (TODO).
+20 przebiegów pomiarowych na wariant, bez rozgrzewki, w sekundach. Przedział ufności mediany: (x₍₆₎, x₍₁₅₎), pokrycie 95,9% (`docs/metodyka.md`, p. 4.3). p90 z interpolacją liniową (typ 7); wybór opisany w `docs/metodyka.md`, p. 4.2.
 
 | Miara | Wariant | Mediana | 95% CI mediany | p90 | Min | Max |
 | :--- | :--- | ---: | :--- | ---: | ---: | ---: |
