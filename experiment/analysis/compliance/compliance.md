@@ -5,7 +5,7 @@ Oceny zatwierdził autor 2026-12-19 (E09-06). Dowód przy każdej pozycji: `expe
 
 **H3a: odrzucona.** Wariant B spełnia 6/7 (85,7%) pozycji MUST (próg 80%) i 23/50 (46%) pozycji SHOULD (próg 50%). Do progu SHOULD brakuje pozycji: 2.
 
-**H3b: potwierdzona.** Wariant B osiąga SLSA Build L2, jeśli przyjąć wymaganie SLSA-0 z zastrzeżeniem Z5, jak zdecydował autor. Przy przyjęciu wszystkich zastrzeżeń (interpretacja GitHuba) jest to L3. Wariant A: L0, bo nie tworzy provenance.
+**H3b: potwierdzona.** Wariant B osiąga SLSA Build L2, jeśli przyjąć wymaganie SLSA-0 z zastrzeżeniem Z5, jak zdecydował autor. Przy przyjęciu wszystkich zastrzeżeń (własna ocena wymagań, `docs/ocena-slsa.md`) jest to L3. Wariant A: L0, bo nie tworzy provenance.
 
 ## Pokrycie listy kontrolnej (M7)
 
