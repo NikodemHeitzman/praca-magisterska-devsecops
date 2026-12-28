@@ -176,7 +176,7 @@ Oceny zatwierdził autor 2026-12-19 (E09-06). Dowód przy każdej pozycji: `expe
 
 **H3a: {r["h3a"]}.** Wariant B spełnia {value(main, "B", "MUST")} pozycji MUST (próg 80%) i {value(main, "B", "SHOULD")} pozycji SHOULD (próg 50%). Do progu SHOULD brakuje pozycji: {r["missing"]["SHOULD"]}.
 
-**H3b: {r["h3b"]}.** Wariant B osiąga SLSA Build L{levels["base"]}, jeśli przyjąć wymaganie SLSA-0 z zastrzeżeniem Z5, jak zdecydował autor. Przy przyjęciu wszystkich zastrzeżeń (interpretacja GitHuba) jest to L{levels["all"]}. Wariant A: L{levels["A"]}, bo nie tworzy provenance.
+**H3b: {r["h3b"]}.** Wariant B osiąga SLSA Build L{levels["base"]}, jeśli przyjąć wymaganie SLSA-0 z zastrzeżeniem Z5, jak zdecydował autor. Przy przyjęciu wszystkich zastrzeżeń (własna ocena wymagań, `docs/ocena-slsa.md`) jest to L{levels["all"]}. Wariant A: L{levels["A"]}, bo nie tworzy provenance.
 
 ## Pokrycie listy kontrolnej (M7)
 

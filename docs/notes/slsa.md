@@ -231,13 +231,13 @@ Oznaczenia: P = producent, PB = platforma budowania, K = konsument (weryfikator)
 
 ### 3.3. Build L3: co trzeba zmienić i gdzie jest problem
 
-- GitHub deklaruje L3 przy atestacji z **reusable workflow** i weryfikacji przez `--signer-workflow` albo `--signer-repo` (dokumentacja „Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3”). Uzasadnienie GitHuba: reusable workflow to „znane, sprawdzone instrukcje buildu” i zapewnia izolację od workflow wywołującego.
+- GitHub deklaruje L3, gdy **reusable workflow** buduje artefakt i wystawia atestację, przy weryfikacji przez `--signer-workflow` albo `--signer-repo` (dokumentacja „Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3”). Uzasadnienie GitHuba: reusable workflow to „znane, sprawdzone instrukcje buildu” i zapewnia izolację od workflow wywołującego.
 - **Problem w jednym jobie (analiza agenta, do weryfikacji):** uprawnienie `id-token: write` dotyczy całego joba. Każdy krok joba, także krok buildu albo akcja zewnętrzna, może pobrać token OIDC i podpisać przez Fulcio dowolne provenance z tą samą tożsamością workflow. Narusza to SLSA-B3 i -B5a: sekret uwierzytelniający provenance jest dostępny dla kroków użytkownika. Dlatego `slsa-github-generator` dzieli reusable workflow na osobne joby (osobne VM): build i generowanie provenance. Digest przekazuje między nimi przez wyjścia jobów, czyli zaufany kanał (SPECIFICATIONS.md generatora, „Trusted builder and provenance generator”).
 - **Problem zaufania w projekcie jednoosobowym (analiza agenta):**
   - L3 zakłada, że płaszczyzna sterowania jest poza kontrolą najemcy (`terminology#build-model`).
   - W `slsa-github-generator` rolę zaufanego buildera pełni reusable workflow utrzymywany przez osobny projekt.
   - Tutaj autor pisze i workflow wywołujący, i reusable workflow, więc rozdział „najemca – platforma” jest umowny. Argument GitHuba („współdzielony przez wiele repozytoriów organizacji, sprawdzony”) ma tu słabsze oparcie.
-  - Twierdzenie „L3” będzie więc twierdzeniem „L3 według interpretacji GitHuba, z zastrzeżeniem”. Oficjalnego stanowiska SLSA nie ma; maintainerzy w issues #986 i #1063 dopuszczają deklarację L3 przez producenta, jeśli spełnia wymagania, a GitHub Docs przypisują atestacjom L2, a reusable workflow L3 (sprawdzone 2026-11-16).
+  - Twierdzenie „L3” będzie więc wymagało zastrzeżenia. Projekt z kroków 1–7 niżej różni się też od układu GitHuba, bo w reusable workflow jest tylko atestacja, więc L3 opiera się na własnej ocenie wymagań, a nie na deklaracji GitHuba (poprawione 2026-12-20, E11-04). Oficjalnego stanowiska SLSA nie ma; maintainerzy w issues #986 i #1063 dopuszczają deklarację L3 przez producenta, jeśli spełnia wymagania, a GitHub Docs przypisują atestacjom L2, a reusable workflow L3 (sprawdzone 2026-11-16).
 - **`slsa-github-generator`:** według README (stan 2026-10-28) projekt „nie jest już aktywnie utrzymywany”. Ostatnie wydanie to v2.1.0 z lutego 2025. Projekt sam zaleca artifact attestations GitHuba. Generator odpada więc jako ścieżka do L3 (wymóg aktualności narzędzi, AGENTS.md).
 - **Minimalny projekt L3 (propozycja do E07-09):**
   1. Build obrazu w osobnym jobie **bez** `id-token: write`, wynik to digest (wyjście joba).
@@ -265,7 +265,7 @@ Oznaczenia: P = producent, PB = platforma budowania, K = konsument (weryfikator)
 
 ## 4. Wstępna ocena docelowego poziomu (kryterium 2)
 
-**Stan wiedzy:** L1 i L2 są osiągalne na runnerach hostowanych małym kosztem. L3 jest osiągalny w recepturze GitHuba, ale wymaga zmiany struktury potoku (sekcja 3.3, kroki 1–5). Zgodność z literą SLSA-B3 opiera się wtedy na interpretacji, którą trzeba opisać jako ograniczenie.
+**Stan wiedzy:** L1 i L2 są osiągalne na runnerach hostowanych małym kosztem. L3 wymaga zmiany struktury potoku (sekcja 3.3, kroki 1–5). Zgodność z literą SLSA-B3 opiera się wtedy na interpretacji, którą trzeba opisać jako ograniczenie.
 
 | Wariant | Próg H3b | Co robi E07-09 | Zalety | Wady |
 |---|---|---|---|---|
@@ -279,7 +279,7 @@ Oznaczenia: P = producent, PB = platforma budowania, K = konsument (weryfikator)
 - Sekcja 3.3 (osobny job atestacji) to mały koszt, który poprawia też BUILD-3*. Warto ją zaplanować w E07-09 jako cel rozszerzony.
 - Przy pomiarze M8 tabela z sekcji 2 służy jako lista wymagań. Dla każdego wymagania wpisuje się dowód i ocenę.
 
-**Ocena po E07-09 (2026-11-27):** wstępna ocena M8 dla wariantu B jest w [`docs/ocena-slsa.md`](../ocena-slsa.md): L2 spełniony (SLSA-0 do potwierdzenia w M7), L3 według interpretacji GitHuba z zastrzeżeniami Z1–Z3. Ocenę powtórzono dla `pipeline-b-v2` w E09-06 (2026-12-19) z tym samym wynikiem; wariant A ma L0.
+**Ocena po E07-09 (2026-11-27):** wstępna ocena M8 dla wariantu B jest w [`docs/ocena-slsa.md`](../ocena-slsa.md): L2 spełniony (SLSA-0 do potwierdzenia w M7), L3 według własnej oceny wymagań, z zastrzeżeniami Z1–Z3 i Z6 (Z6 dodane 2026-12-20). Ocenę powtórzono dla `pipeline-b-v2` w E09-06 (2026-12-19) z tym samym wynikiem; wariant A ma L0.
 
 **Wprowadzone zmiany (2026-10-28):**
 
