@@ -1,0 +1,15 @@
+item,title,semgrep,semgrep_registry,workflow_linters,codeql_default,codeql_extended
+GT-01,SQL injection w wyszukiwaniu,True,True,False,True,True
+GT-02,Zakodowany klucz podpisywania tokenów JWT,False,False,False,False,False
+GT-03,Hashowanie haseł funkcją MD5,True,True,False,True,True
+GT-04,eval() na danych użytkownika,True,True,False,True,True
+GT-05,Path traversal przy pobieraniu pliku,False,False,False,False,False
+GT-06,Log injection w logowaniu nieudanego logowania,True,False,False,False,False
+GT-12,CORS zezwalający na dowolne źródło,True,True,False,False,False
+GT-14,Tryb debug ujawniający stack trace,True,False,False,False,False
+GT-15,Nadmierne uprawnienia GITHUB_TOKEN,False,False,True,False,False
+GT-16,Akcja zewnętrzna niepinowana do SHA,False,False,True,False,True
+GT-17,Wstrzyknięcie skryptu przez kontekst zdarzenia w workflow,False,False,True,False,True
+GT-18,IDOR przy odczycie zasobu innego użytkownika,False,False,False,False,False
+GT-19,Brak autoryzacji funkcji administracyjnej,False,False,False,False,False
+GT-20,Mass assignment roli użytkownika,False,False,False,False,False

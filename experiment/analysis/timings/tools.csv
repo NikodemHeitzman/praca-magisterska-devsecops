@@ -1,0 +1,25 @@
+tool,job_name,trigger,n,duration_s,max_s
+Semgrep,sast,pr,20,12.5,19
+Semgrep,sast,main,20,12,18
+Bandit,sast,pr,20,0.5,1
+Bandit,sast,main,20,0,1
+pip-audit,sca,pr,20,7,14
+pip-audit,sca,main,20,7,14
+Gitleaks,secrets,pr,20,0.5,1
+Gitleaks,secrets,main,20,1,1
+Checkov,iac,pr,20,2.5,4
+Checkov,iac,main,20,3,4
+Trivy (IaC),iac,pr,20,2.5,4
+Trivy (IaC),iac,main,20,2,3
+hadolint,iac,pr,20,0,1
+hadolint,iac,main,20,0,2
+Trivy (obraz),build,pr,20,3,7
+Trivy (obraz),build,main,20,2,4
+Syft,sbom,pr,20,2,3
+Syft,sbom,main,20,2,3
+OWASP ZAP,dast,pr,20,19,20
+OWASP ZAP,dast,main,20,19,21
+actionlint,workflow-lint,pr,20,0.5,1
+actionlint,workflow-lint,main,20,0.5,1
+zizmor,workflow-lint,pr,20,2,2
+zizmor,workflow-lint,main,20,2,2

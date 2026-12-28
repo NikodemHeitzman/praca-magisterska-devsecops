@@ -1,0 +1,97 @@
+# CodeQL comparison series (E09-07; docs/metodyka.md, 4.3). Not a part of variant A or B and not a gate:
+# it runs by hand after the effectiveness series, so it changes neither H1 nor the times of variant B.
+#
+# One run scans one commit of the series experiment/data/eff-v1: a trial of variant B or the clean base.
+# The trial branches are deleted, but GitHub keeps their commits, so the commit is given by its SHA.
+# - security-extended for both languages; the queries of the default suite are told apart later by the
+#   precision and severity in the SARIF file,
+# - Python: the scope of the SAST gate (app/ without app/tests); Actions: every workflow file,
+# - the SARIF files are artifacts only (upload: never), because the trials contain planted
+#   vulnerabilities that must not become alerts of this repository.
+# Forecast and hit rule, written before the first run: experiment/data/codeql-v1/README.md.
+name: codeql-comparison
+run-name: codeql-comparison ${{ inputs.item }} ${{ inputs.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: Catalogue item of the trial, or clean
+        type: choice
+        options: [clean, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-12, GT-14, GT-15, GT-16, GT-17, GT-18, GT-19, GT-20]
+      sha:
+        description: Full SHA of the commit to scan
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: codeql-comparison
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            config: |
+              paths: [app]
+              paths-ignore: [app/tests]
+          - language: actions
+            config: ""
+    steps:
+      - name: Check the input
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          [[ $SHA =~ ^[0-9a-f]{40}$ ]] || { echo "::error::not a full commit SHA"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+
+      # `linked`: the CodeQL release shipped with the pinned action (2.27.4), not the one that GitHub
+      # currently recommends. No TRAP cache, so the scan times do not depend on earlier runs.
+      - name: Initialize CodeQL
+        id: init
+        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          tools: linked
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+          config: ${{ matrix.config }}
+          trap-caching: "false"
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          output: results
+          upload: never
+          upload-database: "false"
+
+      - name: Record what was scanned
+        env:
+          ITEM: ${{ inputs.item }}
+          LANGUAGE: ${{ matrix.language }}
+          CODEQL_VERSION: ${{ steps.init.outputs.codeql-version }}
+        run: |
+          jq -n --arg item "$ITEM" --arg language "$LANGUAGE" --arg sha "$(git rev-parse HEAD)" \
+            --arg codeql "$CODEQL_VERSION" '$ARGS.named' | tee results/scan.json
+
+      - name: Upload reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codeql-${{ matrix.language }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 90

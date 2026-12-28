@@ -1,0 +1,21 @@
+item,trial_run_id,trial_conclusion,class,audit_r1,audit_r2_hit,audit_r2_evidence
+GT-01,50306592661,success,,present,no,
+GT-02,50307584880,success,,present,no,
+GT-03,50308579488,success,,present,no,
+GT-04,50309530131,success,,present,no,
+GT-05,50310529894,success,,present,no,
+GT-06,50311543768,success,,present,no,
+GT-07,50312597602,success,,present,yes,Trivy: 5 CVE in jinja2
+GT-08,50313733202,success,,present,yes,"Trivy: 62 CVE in OS packages, absent from the clean image"
+GT-09,50314752884,success,,present,no,
+GT-10,50315816646,success,,present,no,
+GT-11,50316992712,success,,present,no,
+GT-12,50318136325,success,,present,yes,ZAP: 10098 Cross-Domain Misconfiguration
+GT-13,50319378537,success,,present,yes,ZAP: 10020 Missing Anti-clickjacking Header
+GT-14,50320486238,success,,present,no,
+GT-15,50321610361,success,,present,no,
+GT-16,50322789879,startup_failure,K8,not_applicable,no,
+GT-17,50323024193,success,,present,no,
+GT-18,50324122399,success,,present,no,
+GT-19,50325287193,success,,present,no,
+GT-20,50326435207,success,,present,no,

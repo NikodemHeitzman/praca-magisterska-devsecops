@@ -1,0 +1,6 @@
+hypothesis,question,result,threshold,state,status
+H1,RQ1,"zatrzymane 15/19 (78,9%)",≥ 16/19 (80%),odrzucona,końcowy
+H2a,RQ2,"mediana T_czek(B, PR) 223 s, 95% CI 216–229 s",górna granica CI ≤ 600 s,potwierdzona,końcowy
+H2b,RQ2,"M6 100%, pesymistycznie 100% (|Z| = 171)",oba ≥ 50%,potwierdzona,roboczy do ślepej klasyfikacji (TN4)
+H3a,RQ3,"MUST 6/7 (85,7%), SHOULD 23/50 (46%)",MUST ≥ 80% i SHOULD ≥ 50%,odrzucona,końcowy
+H3b,RQ3,"SLSA Build L2, z zastrzeżeniem do SLSA-0",≥ L2,potwierdzona,końcowy

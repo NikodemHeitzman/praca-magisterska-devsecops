@@ -1,0 +1,1381 @@
+{
+  "total_count": 13,
+  "jobs": [
+    {
+      "id": 155301262558,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK003g",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301262558",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301262558",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:55:00Z",
+      "name": "workflow-lint",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:44Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:44Z",
+          "completed_at": "2026-12-18T16:54:47Z"
+        },
+        {
+          "name": "Pull tool images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:47Z",
+          "completed_at": "2026-12-18T16:54:52Z"
+        },
+        {
+          "name": "actionlint report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:54:52Z",
+          "completed_at": "2026-12-18T16:54:52Z"
+        },
+        {
+          "name": "zizmor report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:54:52Z",
+          "completed_at": "2026-12-18T16:54:54Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:54:54Z",
+          "completed_at": "2026-12-18T16:54:56Z"
+        },
+        {
+          "name": "Gate - actionlint (any finding)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:54:56Z",
+          "completed_at": "2026-12-18T16:54:56Z"
+        },
+        {
+          "name": "Gate - zizmor (above informational)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:54:56Z",
+          "completed_at": "2026-12-18T16:54:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T16:54:57Z",
+          "completed_at": "2026-12-18T16:54:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T16:54:58Z",
+          "completed_at": "2026-12-18T16:54:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301262558",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002258,
+      "runner_name": "GitHub Actions 1000002258",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263043,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK02ww",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263043",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263043",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:55:12Z",
+      "name": "sca",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:41Z",
+          "completed_at": "2026-12-18T16:54:42Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:43Z"
+        },
+        {
+          "name": "Pull tool image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:43Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "Install tools (hash-checked)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:55Z"
+        },
+        {
+          "name": "Lockfile consistency (pyproject.toml, uv.lock, requirements.txt)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:54:55Z",
+          "completed_at": "2026-12-18T16:54:55Z"
+        },
+        {
+          "name": "pip-audit (JSON for M1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:54:55Z",
+          "completed_at": "2026-12-18T16:55:09Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:55:09Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        },
+        {
+          "name": "Gate - pip-audit (any known vulnerability)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:55:10Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T16:55:10Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T16:55:10Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263043",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002259,
+      "runner_name": "GitHub Actions 1000002259",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263077,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK025Q",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263077",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263077",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:54:48Z",
+      "name": "lint",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:42Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:44Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:44Z",
+          "completed_at": "2026-12-18T16:54:45Z"
+        },
+        {
+          "name": "Install dependencies from uv.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:54:45Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "ruff check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "ruff format",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T16:54:47Z",
+          "completed_at": "2026-12-18T16:54:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263077",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002260,
+      "runner_name": "GitHub Actions 1000002260",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263109,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK03BQ",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263109",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263109",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:55:40Z",
+      "name": "sast",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:41Z",
+          "completed_at": "2026-12-18T16:54:44Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:44Z",
+          "completed_at": "2026-12-18T16:54:48Z"
+        },
+        {
+          "name": "Install tools (hash-checked)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:48Z",
+          "completed_at": "2026-12-18T16:55:08Z"
+        },
+        {
+          "name": "Fetch Semgrep registry ruleset",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:55:08Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        },
+        {
+          "name": "Semgrep (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:55:10Z",
+          "completed_at": "2026-12-18T16:55:22Z"
+        },
+        {
+          "name": "Bandit (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:55:22Z",
+          "completed_at": "2026-12-18T16:55:23Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:55:23Z",
+          "completed_at": "2026-12-18T16:55:24Z"
+        },
+        {
+          "name": "Upload Semgrep SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:55:24Z",
+          "completed_at": "2026-12-18T16:55:31Z"
+        },
+        {
+          "name": "Upload Bandit SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T16:55:31Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        },
+        {
+          "name": "Gate - Semgrep all but INFO, Bandit confidence MEDIUM+",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T16:55:38Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        },
+        {
+          "name": "Post Upload Bandit SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-18T16:55:38Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        },
+        {
+          "name": "Post Upload Semgrep SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-18T16:55:38Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-18T16:55:38Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-18T16:55:38Z",
+          "completed_at": "2026-12-18T16:55:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263109",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002261,
+      "runner_name": "GitHub Actions 1000002261",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263137,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK03IQ",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263137",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263137",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:55:43Z",
+      "name": "iac",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:41Z",
+          "completed_at": "2026-12-18T16:54:44Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:44Z",
+          "completed_at": "2026-12-18T16:54:49Z"
+        },
+        {
+          "name": "Install tools (hash-checked)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:49Z",
+          "completed_at": "2026-12-18T16:55:10Z"
+        },
+        {
+          "name": "Pull tool images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:55:10Z",
+          "completed_at": "2026-12-18T16:55:14Z"
+        },
+        {
+          "name": "Checkov (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:55:14Z",
+          "completed_at": "2026-12-18T16:55:16Z"
+        },
+        {
+          "name": "Trivy config (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:55:16Z",
+          "completed_at": "2026-12-18T16:55:19Z"
+        },
+        {
+          "name": "hadolint (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:55:19Z",
+          "completed_at": "2026-12-18T16:55:20Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:55:20Z",
+          "completed_at": "2026-12-18T16:55:21Z"
+        },
+        {
+          "name": "Upload Checkov SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T16:55:21Z",
+          "completed_at": "2026-12-18T16:55:28Z"
+        },
+        {
+          "name": "Upload Trivy config SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T16:55:28Z",
+          "completed_at": "2026-12-18T16:55:34Z"
+        },
+        {
+          "name": "Upload hadolint SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T16:55:34Z",
+          "completed_at": "2026-12-18T16:55:41Z"
+        },
+        {
+          "name": "Gate - Checkov any, Trivy LOW+, hadolint error",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T16:55:41Z",
+          "completed_at": "2026-12-18T16:55:41Z"
+        },
+        {
+          "name": "Post Upload hadolint SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-18T16:55:41Z",
+          "completed_at": "2026-12-18T16:55:41Z"
+        },
+        {
+          "name": "Post Upload Trivy config SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-18T16:55:41Z",
+          "completed_at": "2026-12-18T16:55:41Z"
+        },
+        {
+          "name": "Post Upload Checkov SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-18T16:55:41Z",
+          "completed_at": "2026-12-18T16:55:41Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-18T16:55:41Z",
+          "completed_at": "2026-12-18T16:55:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-18T16:55:42Z",
+          "completed_at": "2026-12-18T16:55:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263137",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002264,
+      "runner_name": "GitHub Actions 1000002264",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263143,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK03Jw",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263143",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263143",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:55:25Z",
+      "name": "test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:45Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:45Z",
+          "completed_at": "2026-12-18T16:54:48Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:48Z",
+          "completed_at": "2026-12-18T16:54:49Z"
+        },
+        {
+          "name": "Generate app/.env with random secrets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:54:49Z",
+          "completed_at": "2026-12-18T16:54:49Z"
+        },
+        {
+          "name": "Start PostgreSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:54:49Z",
+          "completed_at": "2026-12-18T16:55:04Z"
+        },
+        {
+          "name": "Install dependencies from uv.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:55:04Z",
+          "completed_at": "2026-12-18T16:55:05Z"
+        },
+        {
+          "name": "pytest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:55:05Z",
+          "completed_at": "2026-12-18T16:55:21Z"
+        },
+        {
+          "name": "Stop PostgreSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:55:21Z",
+          "completed_at": "2026-12-18T16:55:22Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T16:55:22Z",
+          "completed_at": "2026-12-18T16:55:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T16:55:22Z",
+          "completed_at": "2026-12-18T16:55:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T16:55:22Z",
+          "completed_at": "2026-12-18T16:55:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263143",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002263,
+      "runner_name": "GitHub Actions 1000002263",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301263205,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKK03ZQ",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301263205",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301263205",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:54:39Z",
+      "started_at": "2026-12-18T16:54:41Z",
+      "completed_at": "2026-12-18T16:54:58Z",
+      "name": "secrets",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:54:42Z",
+          "completed_at": "2026-12-18T16:54:43Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:54:43Z",
+          "completed_at": "2026-12-18T16:54:45Z"
+        },
+        {
+          "name": "Commit range",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:54:45Z",
+          "completed_at": "2026-12-18T16:54:45Z"
+        },
+        {
+          "name": "Pull tool image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:54:45Z",
+          "completed_at": "2026-12-18T16:54:46Z"
+        },
+        {
+          "name": "Gitleaks reports (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:54:46Z",
+          "completed_at": "2026-12-18T16:54:47Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:54:47Z",
+          "completed_at": "2026-12-18T16:54:48Z"
+        },
+        {
+          "name": "Upload SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:54:48Z",
+          "completed_at": "2026-12-18T16:54:55Z"
+        },
+        {
+          "name": "Gate - Gitleaks (any finding)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:54:55Z",
+          "completed_at": "2026-12-18T16:54:55Z"
+        },
+        {
+          "name": "Post Upload SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T16:54:55Z",
+          "completed_at": "2026-12-18T16:54:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T16:54:56Z",
+          "completed_at": "2026-12-18T16:54:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T16:54:56Z",
+          "completed_at": "2026-12-18T16:54:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301263205",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002262,
+      "runner_name": "GitHub Actions 1000002262",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155301777598,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKLUQvg",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155301777598",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155301777598",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:55:25Z",
+      "started_at": "2026-12-18T16:55:28Z",
+      "completed_at": "2026-12-18T16:56:30Z",
+      "name": "build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:55:29Z",
+          "completed_at": "2026-12-18T16:55:30Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:55:30Z",
+          "completed_at": "2026-12-18T16:55:31Z"
+        },
+        {
+          "name": "Pull tool images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:55:31Z",
+          "completed_at": "2026-12-18T16:55:37Z"
+        },
+        {
+          "name": "Build image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:55:37Z",
+          "completed_at": "2026-12-18T16:55:50Z"
+        },
+        {
+          "name": "Upload image archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:55:50Z",
+          "completed_at": "2026-12-18T16:55:57Z"
+        },
+        {
+          "name": "Download vulnerability database (pinned)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:55:57Z",
+          "completed_at": "2026-12-18T16:56:10Z"
+        },
+        {
+          "name": "Trivy image (JSON for M1, SARIF for code scanning)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:56:10Z",
+          "completed_at": "2026-12-18T16:56:13Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:56:13Z",
+          "completed_at": "2026-12-18T16:56:15Z"
+        },
+        {
+          "name": "Upload Trivy image SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T16:56:15Z",
+          "completed_at": "2026-12-18T16:56:23Z"
+        },
+        {
+          "name": "Gate - Trivy image MEDIUM+ with a fix, any secret",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T16:56:23Z",
+          "completed_at": "2026-12-18T16:56:27Z"
+        },
+        {
+          "name": "Log in to GHCR",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-18T16:56:27Z",
+          "completed_at": "2026-12-18T16:56:27Z"
+        },
+        {
+          "name": "Push image",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-18T16:56:27Z",
+          "completed_at": "2026-12-18T16:56:27Z"
+        },
+        {
+          "name": "Log out of GHCR",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-18T16:56:27Z",
+          "completed_at": "2026-12-18T16:56:27Z"
+        },
+        {
+          "name": "Post Upload Trivy image SARIF to code scanning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-18T16:56:27Z",
+          "completed_at": "2026-12-18T16:56:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-18T16:56:27Z",
+          "completed_at": "2026-12-18T16:56:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-18T16:56:28Z",
+          "completed_at": "2026-12-18T16:56:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155301777598",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002265,
+      "runner_name": "GitHub Actions 1000002265",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155302490931,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKL_zMw",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155302490931",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155302490931",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:56:31Z",
+      "started_at": "2026-12-18T16:56:33Z",
+      "completed_at": "2026-12-18T16:57:01Z",
+      "name": "sbom",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:56:34Z",
+          "completed_at": "2026-12-18T16:56:36Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:56:36Z",
+          "completed_at": "2026-12-18T16:56:40Z"
+        },
+        {
+          "name": "Download image archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:56:40Z",
+          "completed_at": "2026-12-18T16:56:47Z"
+        },
+        {
+          "name": "Pull tool images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:56:47Z",
+          "completed_at": "2026-12-18T16:56:53Z"
+        },
+        {
+          "name": "Syft (SPDX JSON, CycloneDX JSON)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:56:53Z",
+          "completed_at": "2026-12-18T16:56:56Z"
+        },
+        {
+          "name": "Upload SBOM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:56:56Z",
+          "completed_at": "2026-12-18T16:56:58Z"
+        },
+        {
+          "name": "Check SBOM (files, schema, content, commit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:56:58Z",
+          "completed_at": "2026-12-18T16:56:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-18T16:56:58Z",
+          "completed_at": "2026-12-18T16:56:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T16:56:58Z",
+          "completed_at": "2026-12-18T16:56:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155302490931",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002266,
+      "runner_name": "GitHub Actions 1000002266",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155302491113,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKL_z6Q",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155302491113",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155302491113",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:56:31Z",
+      "started_at": "2026-12-18T16:56:33Z",
+      "completed_at": "2026-12-18T16:57:55Z",
+      "name": "dast",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:56:33Z",
+          "completed_at": "2026-12-18T16:56:36Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:56:36Z",
+          "completed_at": "2026-12-18T16:56:41Z"
+        },
+        {
+          "name": "Download image archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:56:41Z",
+          "completed_at": "2026-12-18T16:56:43Z"
+        },
+        {
+          "name": "Pull tool images",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:56:43Z",
+          "completed_at": "2026-12-18T16:57:00Z"
+        },
+        {
+          "name": "Start the application from the image archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:57:00Z",
+          "completed_at": "2026-12-18T16:57:30Z"
+        },
+        {
+          "name": "ZAP baseline (JSON for M1, HTML for review)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:57:30Z",
+          "completed_at": "2026-12-18T16:57:49Z"
+        },
+        {
+          "name": "Application logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T16:57:49Z",
+          "completed_at": "2026-12-18T16:57:49Z"
+        },
+        {
+          "name": "Upload reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T16:57:49Z",
+          "completed_at": "2026-12-18T16:57:50Z"
+        },
+        {
+          "name": "Gate - ZAP alerts Medium and High",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-18T16:57:50Z",
+          "completed_at": "2026-12-18T16:57:53Z"
+        },
+        {
+          "name": "Stop the application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-18T16:57:53Z",
+          "completed_at": "2026-12-18T16:57:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-18T16:57:54Z",
+          "completed_at": "2026-12-18T16:57:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-18T16:57:54Z",
+          "completed_at": "2026-12-18T16:57:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155302491113",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002267,
+      "runner_name": "GitHub Actions 1000002267",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155303388597,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKM2ltQ",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155303388597",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155303388597",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T16:57:55Z",
+      "started_at": "2026-12-18T16:57:57Z",
+      "completed_at": "2026-12-18T16:58:13Z",
+      "name": "report",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T16:57:58Z",
+          "completed_at": "2026-12-18T16:57:59Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T16:57:59Z",
+          "completed_at": "2026-12-18T16:58:01Z"
+        },
+        {
+          "name": "Download reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T16:58:01Z",
+          "completed_at": "2026-12-18T16:58:02Z"
+        },
+        {
+          "name": "Pull tool image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T16:58:02Z",
+          "completed_at": "2026-12-18T16:58:05Z"
+        },
+        {
+          "name": "Aggregate findings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T16:58:05Z",
+          "completed_at": "2026-12-18T16:58:09Z"
+        },
+        {
+          "name": "Upload findings.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T16:58:09Z",
+          "completed_at": "2026-12-18T16:58:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T16:58:10Z",
+          "completed_at": "2026-12-18T16:58:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T16:58:11Z",
+          "completed_at": "2026-12-18T16:58:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155303388597",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002268,
+      "runner_name": "GitHub Actions 1000002268",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155303392012,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKM2zDA",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155303392012",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155303392012",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-18T16:57:55Z",
+      "started_at": "2026-12-18T16:57:55Z",
+      "completed_at": "2026-12-18T16:57:55Z",
+      "name": "attest",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155303392012",
+      "labels": [],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    },
+    {
+      "id": 155303392088,
+      "run_id": 50343300193,
+      "workflow_name": "devsecops-ci",
+      "head_branch": "exp/timing-time-pr-v1-b",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKM2zWA",
+      "head_sha": "e5fe1fa8bb9d8816c13bf56022a2ed7e3c2e6009",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155303392088",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50343300193/job/155303392088",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-18T16:57:55Z",
+      "started_at": "2026-12-18T16:57:55Z",
+      "completed_at": "2026-12-18T16:57:55Z",
+      "name": "verify",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155303392088",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

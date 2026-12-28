@@ -17,6 +17,9 @@ import audit
 from audit import ABSENT, NOT_APPLICABLE, PRESENT, UNCONFIRMED
 
 
+CLEAN_BASE_A = "5b4586e43c3b4b3409c6746c1461feb5a051410b"
+
+
 def has_ref(ref):
     return subprocess.run(["git", "-C", str(audit.REPO_ROOT), "rev-parse", "--verify", "--quiet",
                            ref], capture_output=True, check=False).returncode == 0
@@ -98,9 +101,10 @@ class PatchLines(unittest.TestCase):
                                                             clean, path)["result"], PRESENT,
                                  (variant, item))
 
-    @unittest.skipUnless(has_ref("origin/exp/variant-a"), "needs origin/exp/variant-a")
+    # The clean base of the series: since 2026-12-18 the branch itself holds the aggregate version.
+    @unittest.skipUnless(has_ref(CLEAN_BASE_A), "needs the history of exp/variant-a")
     def test_base_branch_clean(self):
-        out = audit.run_workflow_checks("a", "origin/exp/variant-a")
+        out = audit.run_workflow_checks("a", CLEAN_BASE_A)
         self.assertEqual(out["GT-15"]["result"], ABSENT)
         self.assertEqual(out["GT-17"]["result"], ABSENT)
         self.assertEqual(out["GT-16"]["result"], NOT_APPLICABLE)

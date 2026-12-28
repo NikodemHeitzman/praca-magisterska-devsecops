@@ -12,6 +12,8 @@ Katalog `experiment/` zawiera dane i skrypty eksperymentu porównawczego wariant
 | [`scripts/archive_run.py`](scripts/archive_run.py) | archiwum artefaktów i logów jobów przebiegu w `data/` (retencja GitHuba: 90 dni) | E08-03 |
 | [`scripts/run_timing_series.py`](scripts/run_timing_series.py) | seria czasowa: puste commity, jeden przebieg naraz, przeplatanie A/B, `manifest.csv` dla `collect_timings.py` (PROTOCOL 2.2) | E09-01 |
 | [`scripts/audit.py`](scripts/audit.py) | audyt po wdrożeniu: R1 dla 20 pozycji, raporty ZAP i Trivy dla R2 (PROTOCOL 4) | E09-02 |
+| [`scripts/build_results.py`](scripts/build_results.py) | zestawienia wyników dla wariantów (`results/A/`, `results/B/`): próby, audyt R1 (M3) i R2 (M2) | E09-02, E09-03 |
+| [`scripts/build_timings.py`](scripts/build_timings.py) | jedna tabela czasów z trzech serii czasowych: [`results/timings.csv`](results/README.md) (M4, M5) | E09-04 |
 | `data/` | surowe wyniki przebiegów; [`data/pilot-e06-04/`](data/pilot-e06-04/): pilotaż skryptu czasów; [`data/control-runs/`](data/control-runs/): przebiegi kontrolne tagów `pipeline-*`; `data/deployments/`: rekordy wdrożeń z `teardown.ps1` | E09, E06-04, E08-03 |
 
 ## Czasy potoku
@@ -48,7 +50,9 @@ Skrypt [`scripts/collect_timings.py`](scripts/collect_timings.py) pobiera z GitH
 
 4. Przeliczenie CSV z zapisanych plików, bez sieci: dodaj `--from-raw`. Logi jobów wygasają (domyślnie po 90 dniach według dokumentacji GitHub), więc dane zbieramy niedługo po serii.
 
-Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`.
+Testy (bez sieci; PyYAML potrzebny do testów `aggregate_findings.py` i `versions_table.py`): `uv run --no-project --with pyyaml python -m unittest discover -s experiment/scripts/tests`. Testy analizy (`test_analyze_*.py`) są wtedy pominięte, bo wymagają pandas i scipy. Komplet: `uv run --project experiment --locked python -m unittest discover -s experiment/scripts/tests`.
+
+Analiza wyników (E09-07) ma własne środowisko z przypiętymi wersjami (`pyproject.toml`, `uv.lock`). Opis i polecenia: [`analysis/README.md`](analysis/README.md).
 
 Tabela wersji `docs/wersje.md` powstaje z `versions/variant-a.yaml` i `versions/variant-b.yaml` ([ADR-0054](../docs/adr/0054-zamrozenie-wariantu-b.md), P1). Po każdej zmianie manifestu: `uv run --no-project --with pyyaml python experiment/scripts/versions_table.py`. Test sprawdza, że plik jest aktualny, a manifest B zgadza się z akcjami i obrazami w workflow.
 
@@ -195,9 +199,9 @@ Oczekiwany detektor i etap to **hipotezy zapisane przed eksperymentem**. Wynik e
 - **Trafienie** to zgłoszenie narzędzia, które wskazuje lokalizację pozycji (plik, zasób, pakiet albo obraz) i dotyczy tej samej słabości. Zgodność oceniamy ręcznie według opisu pozycji, a nie tylko po numerze CWE, bo narzędzia przypisują CWE różnie.
 - Dla GT-07 trafieniem jest zgłoszenie dowolnej podatności z listy `referencje` dla `jinja2`. Dla GT-08: zgłoszenie podatności w pakietach systemowych obrazu bazowego, której Trivy nie zgłasza w digeście wersji czystej.
 - Zgłoszenia, które nie są trafieniem żadnej pozycji, klasyfikujemy jako prawdziwy problem spoza katalogu albo fałszywy alarm (H2b, M6). Dotyczy to też nowych CVE, które pojawią się w zależnościach wersji czystej w trakcie eksperymentu.
-- **M1 (wykrywalność)** = liczba pozycji z co najmniej jednym trafieniem / 20, ogółem i w każdej grupie.
+- **M1 (wykrywalność)** = liczba pozycji z co najmniej jednym trafieniem / 19 (bez GT-16, klasa K8; decyzja D8 z 2026-12-08), ogółem i w każdej grupie.
 - **M2 (etap wykrycia)** = najwcześniejszy etap, na którym pojawiło się trafienie.
-- **M3 (dotarło na produkcję)** = pozycje, których żadna bramka blokująca nie zatrzymała przed wdrożeniem / 20, w każdym wariancie. Potwierdzamy je audytem środowiska po wdrożeniu ([`PROTOCOL.md`](PROTOCOL.md), sekcja 4). Klasy wyniku próby, w tym zasada, że blokada bez trafienia pozycji nie jest zatrzymaniem: [`PROTOCOL.md`](PROTOCOL.md), p. 3.3.
+- **M3 (dotarło na produkcję)** = pozycje, których żadna bramka blokująca nie zatrzymała przed wdrożeniem / 19 (jak w M1), w każdym wariancie. Potwierdzamy je audytem środowiska po wdrożeniu ([`PROTOCOL.md`](PROTOCOL.md), sekcja 4). Klasy wyniku próby, w tym zasada, że blokada bez trafienia pozycji nie jest zatrzymaniem: [`PROTOCOL.md`](PROTOCOL.md), p. 3.3.
 
 ### Pułap H1
 

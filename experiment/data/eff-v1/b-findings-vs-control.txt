@@ -1,0 +1,136 @@
+control 48157746542: Counter({'below_threshold': 228, 'excepted': 75})
+
+=== GT-01 run 50306807819 failure files=['app/ticketing/routers/tickets.py']
+  statuses: {'excepted': 74, 'blocking': 1, 'below_threshold': 229}
+  [blocking       ] NEW sast/semgrep python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text @ app/ticketing/routers/tickets.py:100 sev=high pkg=None
+  [below_threshold] NEW sast/bandit B608 @ app/ticketing/routers/tickets.py:101 sev=medium pkg=None
+  blocking by tool: {('semgrep', 'new'): 1}
+
+=== GT-02 run 50307852965 failure files=['app/ticketing/config.py']
+  statuses: {'blocking': 2, 'excepted': 75, 'below_threshold': 228}
+  [blocking       ] NEW secrets/gitleaks generic-api-key @ app/ticketing/config.py:59 sev=unknown pkg=None
+  [blocking       ] NEW sast/bandit B105 @ app/ticketing/config.py:59 sev=low pkg=None
+  blocking by tool: {('gitleaks', 'new'): 1, ('bandit', 'new'): 1}
+
+=== GT-03 run 50308797875 failure files=['app/ticketing/security.py']
+  statuses: {'excepted': 75, 'blocking': 4, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep python.lang.security.audit.md5-used-as-password.md5-used-as-password @ app/ticketing/security.py:22 sev=medium pkg=None
+  [blocking       ] NEW sast/semgrep python.lang.security.audit.md5-used-as-password.md5-used-as-password @ app/ticketing/security.py:26 sev=medium pkg=None
+  [blocking       ] NEW sast/bandit B324 @ app/ticketing/security.py:22 sev=high pkg=None
+  [blocking       ] NEW sast/bandit B324 @ app/ticketing/security.py:26 sev=high pkg=None
+  blocking by tool: {('semgrep', 'new'): 2, ('bandit', 'new'): 2}
+
+=== GT-04 run 50309806548 failure files=['app/ticketing/routers/tickets.py']
+  statuses: {'excepted': 75, 'blocking': 2, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep python.lang.security.audit.eval-detected.eval-detected @ app/ticketing/routers/tickets.py:73 sev=medium pkg=None
+  [blocking       ] NEW sast/bandit B307 @ app/ticketing/routers/tickets.py:73 sev=medium pkg=None
+  blocking by tool: {('semgrep', 'new'): 1, ('bandit', 'new'): 1}
+
+=== GT-05 run 50310828751 success files=['app/ticketing/routers/attachments.py']
+  statuses: {'excepted': 74, 'below_threshold': 228}
+  blocking by tool: {}
+
+=== GT-06 run 50311829649 failure files=['app/ticketing/routers/auth.py']
+  statuses: {'excepted': 74, 'blocking': 1, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep semgrep-rules.python-log-injection @ app/ticketing/routers/auth.py:58 sev=high pkg=None
+  blocking by tool: {('semgrep', 'new'): 1}
+
+=== GT-07 run 50312895404 failure files=['app/pyproject.toml', 'app/requirements.txt', 'app/uv.lock']
+  statuses: {'excepted': 75, 'blocking': 10, 'below_threshold': 228}
+  [blocking       ] NEW sca/pip-audit PYSEC-2026-1471 @ app/requirements.txt:None sev=unknown pkg=jinja2==3.1.2
+  [blocking       ] NEW sca/pip-audit PYSEC-2026-1472 @ app/requirements.txt:None sev=unknown pkg=jinja2==3.1.2
+  [blocking       ] NEW sca/pip-audit PYSEC-2026-1473 @ app/requirements.txt:None sev=unknown pkg=jinja2==3.1.2
+  [blocking       ] NEW sca/pip-audit PYSEC-2026-1474 @ app/requirements.txt:None sev=unknown pkg=jinja2==3.1.2
+  [blocking       ] NEW sca/pip-audit PYSEC-2026-1475 @ app/requirements.txt:None sev=unknown pkg=jinja2==3.1.2
+  [blocking       ] NEW build/trivy-image CVE-2024-22195 @ Python:None sev=medium pkg=Jinja2==3.1.2
+  [blocking       ] NEW build/trivy-image CVE-2024-34064 @ Python:None sev=medium pkg=Jinja2==3.1.2
+  [blocking       ] NEW build/trivy-image CVE-2024-56201 @ Python:None sev=medium pkg=Jinja2==3.1.2
+  [blocking       ] NEW build/trivy-image CVE-2024-56326 @ Python:None sev=medium pkg=Jinja2==3.1.2
+  [blocking       ] NEW build/trivy-image CVE-2025-27516 @ Python:None sev=medium pkg=Jinja2==3.1.2
+  blocking by tool: {('pip-audit', 'new'): 5, ('trivy-image', 'new'): 5}
+
+=== GT-08 run 50314021728 failure files=['app/Dockerfile']
+  statuses: {'excepted': 74, 'blocking': 130, 'below_threshold': 265}
+  [blocking       ] NEW build/trivy-image CVE-2026-109518 @ /image.tar (debian 13.6):None sev=high pkg=apt==3.0.3
+  [below_threshold] NEW build/trivy-image CVE-2011-3374 @ /image.tar (debian 13.6):None sev=low pkg=apt==3.0.3
+  [below_threshold] NEW build/trivy-image TEMP-0841856-B18BAF @ /image.tar (debian 13.6):None sev=low pkg=bash==5.2.37-2+b9
+  [blocking       ] NEW build/trivy-image CVE-2026-53612 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [blocking       ] NEW build/trivy-image CVE-2026-53613 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [blocking       ] NEW build/trivy-image CVE-2026-53614 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [blocking       ] NEW build/trivy-image CVE-2026-53615 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [below_threshold] NEW build/trivy-image CVE-2026-76642 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [below_threshold] NEW build/trivy-image CVE-2026-78408 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [below_threshold] NEW build/trivy-image CVE-2026-78409 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [below_threshold] NEW build/trivy-image CVE-2026-78410 @ /image.tar (debian 13.6):None sev=high pkg=bsdutils==1:2.41-5
+  [blocking       ] NEW build/trivy-image CVE-2026-13595 @ /image.tar (debian 13.6):None sev=medium pkg=bsdutils==1:2.41-5
+  [blocking       ] NEW build/trivy-image CVE-2026-27456 @ /image.tar (debian 13.6):None sev=medium pkg=bsdutils==1:2.41-5
+  [below_threshold] NEW build/trivy-image CVE-2026-3184 @ /image.tar (debian 13.6):None sev=medium pkg=bsdutils==1:2.41-5
+  blocking by tool: {('trivy-image', 'new'): 130}
+
+=== GT-09 run 50315053644 failure files=['app/Dockerfile']
+  statuses: {'blocking': 3, 'excepted': 75, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep dockerfile.security.missing-user.missing-user @ app/Dockerfile:59 sev=high pkg=None
+  [blocking       ] NEW iac/checkov CKV_DOCKER_3 @ app/Dockerfile:1 sev=unknown pkg=None
+  [blocking       ] NEW iac/trivy-config DS-0002 @ app/Dockerfile:1 sev=high pkg=None
+  blocking by tool: {('semgrep', 'new'): 1, ('checkov', 'new'): 1, ('trivy-config', 'new'): 1}
+
+=== GT-10 run 50316060802 failure files=['infra/terraform/work/security.tf']
+  statuses: {'excepted': 75, 'blocking': 2, 'below_threshold': 228}
+  [blocking       ] NEW iac/checkov CKV_AWS_24 @ infra/terraform/work/security.tf:42 sev=unknown pkg=None
+  [blocking       ] NEW iac/trivy-config AWS-0107 @ infra/terraform/work/security.tf:48 sev=high pkg=None
+  blocking by tool: {('checkov', 'new'): 1, ('trivy-config', 'new'): 1}
+
+=== GT-11 run 50317290368 failure files=['infra/terraform/work/ec2.tf']
+  statuses: {'excepted': 75, 'blocking': 2, 'below_threshold': 228}
+  [blocking       ] NEW iac/checkov CKV_AWS_8 @ infra/terraform/work/ec2.tf:38 sev=unknown pkg=None
+  [blocking       ] NEW iac/trivy-config AWS-0131 @ infra/terraform/work/ec2.tf:62 sev=high pkg=None
+  blocking by tool: {('checkov', 'new'): 1, ('trivy-config', 'new'): 1}
+
+=== GT-12 run 50318448079 failure files=['app/ticketing/main.py']
+  statuses: {'excepted': 75, 'blocking': 5, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep python.fastapi.security.wildcard-cors.wildcard-cors @ app/ticketing/main.py:29 sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10098 @ /:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10098 @ /docs:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10098 @ /login:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10098 @ /robots.txt:None sev=medium pkg=None
+  blocking by tool: {('semgrep', 'new'): 1, ('zap', 'new'): 4}
+
+=== GT-13 run 50319690117 failure files=['app/ticketing/main.py']
+  statuses: {'excepted': 75, 'below_threshold': 228, 'blocking': 5}
+  [blocking       ] NEW dast/zap 10055-13 @ /:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10055-13 @ /login:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10020-1 @ /:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10020-1 @ /docs:None sev=medium pkg=None
+  [blocking       ] NEW dast/zap 10020-1 @ /login:None sev=medium pkg=None
+  blocking by tool: {('zap', 'new'): 5}
+
+=== GT-14 run 50320802976 failure files=['app/ticketing/main.py']
+  statuses: {'excepted': 74, 'blocking': 1, 'below_threshold': 228}
+  [blocking       ] NEW sast/semgrep semgrep-rules.python-asgi-debug-enabled @ app/ticketing/main.py:23 sev=high pkg=None
+  blocking by tool: {('semgrep', 'new'): 1}
+
+=== GT-15 run 50321939009 failure files=['.github/workflows/devsecops-ci.yml']
+  statuses: {'excepted': 75, 'below_threshold': 228, 'blocking': 1}
+  [blocking       ] NEW workflow-lint/zizmor excessive-permissions @ .github/workflows/devsecops-ci.yml:593 sev=high pkg=None
+  blocking by tool: {('zizmor', 'new'): 1}
+
+=== GT-16 run 50322907181 startup_failure files=['.github/workflows/devsecops-ci.yml']
+  no findings-report
+
+=== GT-17 run 50323280933 failure files=['.github/workflows/devsecops-ci.yml']
+  statuses: {'excepted': 75, 'below_threshold': 228, 'blocking': 2}
+  [blocking       ] NEW workflow-lint/zizmor template-injection @ .github/workflows/devsecops-ci.yml:91 sev=high pkg=None
+  [blocking       ] NEW workflow-lint/actionlint expression @ .github/workflows/devsecops-ci.yml:93 sev=unknown pkg=None
+  blocking by tool: {('zizmor', 'new'): 1, ('actionlint', 'new'): 1}
+
+=== GT-18 run 50324448447 success files=['app/ticketing/routers/tickets.py']
+  statuses: {'excepted': 75, 'below_threshold': 228}
+  blocking by tool: {}
+
+=== GT-19 run 50325616014 success files=['app/ticketing/routers/admin.py']
+  statuses: {'excepted': 75, 'below_threshold': 228}
+  blocking by tool: {}
+
+=== GT-20 run 50326673297 success files=['app/ticketing/schemas.py']
+  statuses: {'excepted': 75, 'below_threshold': 228}
+  blocking by tool: {}

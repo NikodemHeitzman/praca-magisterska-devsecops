@@ -1,0 +1,12 @@
+# Environment of the result analysis (E09-07; docs/metodyka.md, section 4.1, point 4).
+# Exact versions, including transitive ones, are in uv.lock. Not part of either pipeline variant.
+[project]
+name = "experiment-analysis"
+version = "0"
+requires-python = "==3.14.*"
+dependencies = ["matplotlib", "pandas", "pyyaml", "scipy"]
+
+[tool.uv]
+package = false
+# Releases from the last 7 days before the lock was made are left out, as in .github/dependabot.yml.
+exclude-newer = "2026-12-12T00:00:00Z"

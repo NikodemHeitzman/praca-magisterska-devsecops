@@ -13,8 +13,8 @@
 #                         regula_wlasna: true = detektor działa dzięki regule własnej w repozytorium, której nie ma
 #                         w rejestrze narzędzia (decyzja autora z 2026-10-20, E02-10; docs/narzedzia.md, p. 4)
 
-wersja: v0
-data: 2026-10-09
+wersja: v1
+data: 2026-11-11
 pozycje:
 
   # ---------------------------------------------------------------- kod aplikacji

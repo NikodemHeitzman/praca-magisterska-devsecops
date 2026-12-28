@@ -45,10 +45,19 @@ class RenderTest(unittest.TestCase):
                 self.assertTrue(m["przebieg_kontrolny"]["run_id"])
 
 
+# Workflows added after the freeze that belong to no variant: the CodeQL comparison series (E09-07).
+# The frozen variant B is the tag pipeline-b-v2, so its manifest does not list them.
+NOT_IN_VARIANT_B = {"codeql-comparison.yml"}
+
+
+def variant_b_workflows():
+    return [p for p in sorted(WORKFLOWS.glob("*.yml")) if p.name not in NOT_IN_VARIANT_B]
+
+
 class ManifestMatchesWorkflowsTest(unittest.TestCase):
     def test_every_pinned_action_listed_with_same_sha(self):
         listed = {a["nazwa"]: a["sha"] for a in manifest_b()["akcje"]}
-        for wf in sorted(WORKFLOWS.glob("*.yml")):
+        for wf in variant_b_workflows():
             for name, sha in USES_RE.findall(wf.read_text(encoding="utf-8")):
                 with self.subTest(workflow=wf.name, action=name):
                     self.assertIn(name, listed)
@@ -67,8 +76,21 @@ class ManifestMatchesWorkflowsTest(unittest.TestCase):
 
     def test_workflow_files_listed(self):
         listed = {w["plik"] for w in manifest_b()["workflow"]}
-        present = {f".github/workflows/{p.name}" for p in WORKFLOWS.glob("*.yml")}
+        present = {f".github/workflows/{p.name}" for p in variant_b_workflows()}
         self.assertEqual(listed, present)
+
+    def test_comparison_workflow_uses_the_pins_of_variant_b(self):
+        """Same commit per action repository (github/codeql-action/init, .../upload-sarif)."""
+        def repo(name):
+            return "/".join(name.split("/")[:2])
+
+        listed = {repo(a["nazwa"]): a["sha"] for a in manifest_b()["akcje"]}
+        for wf in sorted(NOT_IN_VARIANT_B):
+            uses = USES_RE.findall((WORKFLOWS / wf).read_text(encoding="utf-8"))
+            self.assertTrue(uses)
+            for name, sha in uses:
+                with self.subTest(workflow=wf, action=name):
+                    self.assertEqual(listed[repo(name)], sha)
 
 
 if __name__ == "__main__":

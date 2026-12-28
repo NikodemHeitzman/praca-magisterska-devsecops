@@ -279,7 +279,7 @@ Oznaczenia: P = producent, PB = platforma budowania, K = konsument (weryfikator)
 - Sekcja 3.3 (osobny job atestacji) to mały koszt, który poprawia też BUILD-3*. Warto ją zaplanować w E07-09 jako cel rozszerzony.
 - Przy pomiarze M8 tabela z sekcji 2 służy jako lista wymagań. Dla każdego wymagania wpisuje się dowód i ocenę.
 
-**Ocena po E07-09 (2026-11-27):** wstępna ocena M8 dla wariantu B jest w [`docs/ocena-slsa.md`](../ocena-slsa.md): L2 spełniony (SLSA-0 do potwierdzenia w M7), L3 według interpretacji GitHuba z zastrzeżeniami Z1–Z3.
+**Ocena po E07-09 (2026-11-27):** wstępna ocena M8 dla wariantu B jest w [`docs/ocena-slsa.md`](../ocena-slsa.md): L2 spełniony (SLSA-0 do potwierdzenia w M7), L3 według interpretacji GitHuba z zastrzeżeniami Z1–Z3. Ocenę powtórzono dla `pipeline-b-v2` w E09-06 (2026-12-19) z tym samym wynikiem; wariant A ma L0.
 
 **Wprowadzone zmiany (2026-10-28):**
 

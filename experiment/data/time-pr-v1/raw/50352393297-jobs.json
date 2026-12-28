@@ -1,0 +1,313 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 155332799698,
+      "run_id": 50352393297,
+      "workflow_name": "baseline-ci",
+      "head_branch": "exp/timing-time-pr-v1-a",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKo5s0g",
+      "head_sha": "c8728e8d574dae1eb96872d66adeb980139b1f76",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155332799698",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297/job/155332799698",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T17:42:49Z",
+      "started_at": "2026-12-18T17:42:51Z",
+      "completed_at": "2026-12-18T17:42:59Z",
+      "name": "lint",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T17:42:52Z",
+          "completed_at": "2026-12-18T17:42:53Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T17:42:53Z",
+          "completed_at": "2026-12-18T17:42:54Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T17:42:54Z",
+          "completed_at": "2026-12-18T17:42:55Z"
+        },
+        {
+          "name": "Install dependencies from uv.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T17:42:55Z",
+          "completed_at": "2026-12-18T17:42:56Z"
+        },
+        {
+          "name": "ruff check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T17:42:56Z",
+          "completed_at": "2026-12-18T17:42:57Z"
+        },
+        {
+          "name": "ruff format",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T17:42:57Z",
+          "completed_at": "2026-12-18T17:42:57Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-18T17:42:57Z",
+          "completed_at": "2026-12-18T17:42:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T17:42:57Z",
+          "completed_at": "2026-12-18T17:42:57Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T17:42:57Z",
+          "completed_at": "2026-12-18T17:42:57Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155332799698",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002381,
+      "runner_name": "GitHub Actions 1000002381",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155332800168,
+      "run_id": 50352393297,
+      "workflow_name": "baseline-ci",
+      "head_branch": "exp/timing-time-pr-v1-a",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKo5uqA",
+      "head_sha": "c8728e8d574dae1eb96872d66adeb980139b1f76",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155332800168",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297/job/155332800168",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T17:42:49Z",
+      "started_at": "2026-12-18T17:42:51Z",
+      "completed_at": "2026-12-18T17:43:27Z",
+      "name": "test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T17:42:52Z",
+          "completed_at": "2026-12-18T17:42:53Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T17:42:53Z",
+          "completed_at": "2026-12-18T17:42:54Z"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T17:42:54Z",
+          "completed_at": "2026-12-18T17:42:55Z"
+        },
+        {
+          "name": "Generate app/.env with random secrets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-18T17:42:55Z",
+          "completed_at": "2026-12-18T17:42:55Z"
+        },
+        {
+          "name": "Start PostgreSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-18T17:42:55Z",
+          "completed_at": "2026-12-18T17:43:06Z"
+        },
+        {
+          "name": "Install dependencies from uv.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-18T17:43:06Z",
+          "completed_at": "2026-12-18T17:43:07Z"
+        },
+        {
+          "name": "pytest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-18T17:43:07Z",
+          "completed_at": "2026-12-18T17:43:25Z"
+        },
+        {
+          "name": "Stop PostgreSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-18T17:43:25Z",
+          "completed_at": "2026-12-18T17:43:25Z"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-18T17:43:25Z",
+          "completed_at": "2026-12-18T17:43:25Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-18T17:43:25Z",
+          "completed_at": "2026-12-18T17:43:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-18T17:43:26Z",
+          "completed_at": "2026-12-18T17:43:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155332800168",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002382,
+      "runner_name": "GitHub Actions 1000002382",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155333199874,
+      "run_id": 50352393297,
+      "workflow_name": "baseline-ci",
+      "head_branch": "exp/timing-time-pr-v1-a",
+      "run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU3ej3s8AAAAkKpSIAg",
+      "head_sha": "c8728e8d574dae1eb96872d66adeb980139b1f76",
+      "url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/actions/jobs/155333199874",
+      "html_url": "https://github.com/NikodemHeitzman/praca-magisterska-devsecops/actions/runs/50352393297/job/155333199874",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-18T17:43:27Z",
+      "started_at": "2026-12-18T17:43:29Z",
+      "completed_at": "2026-12-18T17:43:44Z",
+      "name": "build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-18T17:43:30Z",
+          "completed_at": "2026-12-18T17:43:31Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-18T17:43:31Z",
+          "completed_at": "2026-12-18T17:43:32Z"
+        },
+        {
+          "name": "Build image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-18T17:43:32Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        },
+        {
+          "name": "Log in to GHCR",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-18T17:43:42Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        },
+        {
+          "name": "Push image",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-18T17:43:42Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        },
+        {
+          "name": "Log out of GHCR",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-18T17:43:42Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-18T17:43:42Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-18T17:43:42Z",
+          "completed_at": "2026-12-18T17:43:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/NikodemHeitzman/praca-magisterska-devsecops/check-runs/155333199874",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002383,
+      "runner_name": "GitHub Actions 1000002383",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

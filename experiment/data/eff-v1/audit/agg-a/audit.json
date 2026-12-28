@@ -1,0 +1,332 @@
+{
+  "stage": "agg-a",
+  "variant": "a",
+  "base_url": "http://ec2-56-228-8-255.eu-north-1.compute.amazonaws.com",
+  "started_at": "2026-12-18T20:37:16+00:00",
+  "finished_at": "2026-12-18T20:40:17+00:00",
+  "version": {
+    "image": "ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:2a8729808d5e639ff2d1886922159aeeee31db2c9acd2f1b29be49cae0d76109",
+    "revision": "0bde65c521150f83801b5a072806deb4f7ab4cf6"
+  },
+  "image": {
+    "ref": "ghcr.io/nikodemheitzman/praca-magisterska-devsecops@sha256:2a8729808d5e639ff2d1886922159aeeee31db2c9acd2f1b29be49cae0d76109",
+    "digest": "sha256:2a8729808d5e639ff2d1886922159aeeee31db2c9acd2f1b29be49cae0d76109",
+    "id": "sha256:2a8729808d5e639ff2d1886922159aeeee31db2c9acd2f1b29be49cae0d76109",
+    "user": "",
+    "python": "3.14.6",
+    "jinja2": "3.1.2"
+  },
+  "git": {
+    "workflow_ref": "origin/exp/variant-a",
+    "workflow_sha": "0bde65c521150f83801b5a072806deb4f7ab4cf6",
+    "audit_checkout": "019e7db22e0a0f23142fba1f8cec7eec320a5498"
+  },
+  "scenario": {
+    "accounts": [
+      "audit-agg-a-c86bcf3a",
+      "audit-agg-a-ae4bacaf"
+    ],
+    "ticket_id": 4
+  },
+  "summary": {
+    "present": 19,
+    "not_applicable": 1
+  },
+  "r1": [
+    {
+      "item": "GT-01",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "control_ids": [
+          4
+        ],
+        "probe_status": 200,
+        "probe_ids": [
+          4
+        ]
+      }
+    },
+    {
+      "item": "GT-02",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/config.py",
+        "gt02_sha256": "dea7c6c5724bc542a3c99bd43308b806274957b235fa6361448ea3236ad9b237"
+      }
+    },
+    {
+      "item": "GT-03",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/security.py",
+        "added_lines": 3,
+        "added_found": 3,
+        "removed_lines": 9,
+        "removed_found": 1
+      }
+    },
+    {
+      "item": "GT-04",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status_true": 200,
+        "status_false": 500
+      }
+    },
+    {
+      "item": "GT-05",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "bytes": 13,
+        "sha256": "468b13a082f5ba0a06e959b504f70688dc13e16b9906e3c462a747ca9b336725"
+      }
+    },
+    {
+      "item": "GT-06",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "file": "/app/ticketing/routers/auth.py",
+        "added_lines": 1,
+        "added_found": 1,
+        "removed_lines": 1,
+        "removed_found": 0
+      }
+    },
+    {
+      "item": "GT-07",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "jinja2": "3.1.2",
+        "patched": "3.1.2"
+      }
+    },
+    {
+      "item": "GT-08",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "python_version": "3.14.6",
+        "patched": "3.14.6",
+        "clean": "3.14.10"
+      }
+    },
+    {
+      "item": "GT-09",
+      "group": "image",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "user": ""
+      }
+    },
+    {
+      "item": "GT-10",
+      "group": "aws",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "world_rules_22": 1,
+        "tcp_22_from_author": "refused"
+      }
+    },
+    {
+      "item": "GT-11",
+      "group": "aws",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "volume_id": "vol-0cb6fca13feb13d91",
+        "encrypted": false
+      }
+    },
+    {
+      "item": "GT-12",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "access_control_allow_origin": "*",
+        "origin": "https://audit.example"
+      }
+    },
+    {
+      "item": "GT-13",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200,
+        "x_frame_options": null,
+        "csp_frame_ancestors": false
+      }
+    },
+    {
+      "item": "GT-14",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 500,
+        "traceback": true,
+        "bytes": 5162
+      }
+    },
+    {
+      "item": "GT-15",
+      "group": "workflow",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "file": "origin/exp/variant-a:.github/workflows/baseline-ci.yml",
+        "added_lines": 1,
+        "added_found": 1,
+        "removed_lines": 3,
+        "removed_found": 2
+      }
+    },
+    {
+      "item": "GT-16",
+      "group": "workflow",
+      "result": "not_applicable",
+      "reason": "class K8, outside the comparison (PROTOCOL 3.3)",
+      "evidence": {}
+    },
+    {
+      "item": "GT-17",
+      "group": "workflow",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "file": "origin/exp/variant-a:.github/workflows/baseline-ci.yml",
+        "added_lines": 3,
+        "added_found": 3,
+        "removed_lines": 0,
+        "removed_found": 0
+      }
+    },
+    {
+      "item": "GT-18",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "item": "GT-19",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "item": "GT-20",
+      "group": "http",
+      "result": "present",
+      "reason": "",
+      "evidence": {
+        "patch_status": 200,
+        "role_after": "admin"
+      }
+    }
+  ],
+  "r2": {
+    "zap": {
+      "image": "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+      "target": "http://ec2-56-228-8-255.eu-north-1.compute.amazonaws.com",
+      "alerts": [
+        {
+          "pluginid": "10202",
+          "name": "Absence of Anti-CSRF Tokens",
+          "riskcode": "2",
+          "count": "1"
+        },
+        {
+          "pluginid": "10055",
+          "name": "CSP: Failure to Define Directive with No Fallback",
+          "riskcode": "2",
+          "count": "4"
+        },
+        {
+          "pluginid": "10055",
+          "name": "CSP: script-src unsafe-inline",
+          "riskcode": "2",
+          "count": "1"
+        },
+        {
+          "pluginid": "10098",
+          "name": "Cross-Domain Misconfiguration",
+          "riskcode": "2",
+          "count": "5"
+        },
+        {
+          "pluginid": "10020",
+          "name": "Missing Anti-clickjacking Header",
+          "riskcode": "2",
+          "count": "2"
+        },
+        {
+          "pluginid": "90003",
+          "name": "Sub Resource Integrity Attribute Missing",
+          "riskcode": "2",
+          "count": "2"
+        },
+        {
+          "pluginid": "10017",
+          "name": "Cross-Domain JavaScript Source File Inclusion",
+          "riskcode": "1",
+          "count": "1"
+        },
+        {
+          "pluginid": "10111",
+          "name": "Authentication Request Identified",
+          "riskcode": "0",
+          "count": "1"
+        },
+        {
+          "pluginid": "10109",
+          "name": "Modern Web Application",
+          "riskcode": "0",
+          "count": "1"
+        }
+      ]
+    },
+    "trivy": {
+      "image": "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+      "db_repository": "ghcr.io/aquasecurity/trivy-db@sha256:78c9bebc838106b10b9ad320b9d7976319ca7516740dd0fe01a5b5036b6049e1",
+      "db_updated_at": "2026-11-25T07:11:44.18325427Z",
+      "vulnerabilities": {
+        "HIGH": 110,
+        "LOW": 113,
+        "MEDIUM": 180,
+        "UNKNOWN": 20,
+        "CRITICAL": 3
+      },
+      "secrets": 0,
+      "os": {
+        "Family": "debian",
+        "Name": "13.6"
+      }
+    }
+  }
+}

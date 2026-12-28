@@ -405,7 +405,7 @@ Zabezpieczenia to plan wariantu B. W wariancie A ich nie ma, z wyjątkiem ustawi
   - `Cz`: dotyczy częściowo,
   - `N`: nie dotyczy, z uzasadnieniem.
 
-  Ocena wstępna agenta.
+  Ocena wstępna agenta. Stosowalność 17 pozycji listy kontrolnej autor zatwierdził 2026-12-19 (E09-06). Realizacje przez OIDC (CICD2.4*, CICD6.1*, CICD6.3*, CICD6.4*) są nieaktualne po ADR-0032: oceniamy istniejące tożsamości (`GITHUB_TOKEN`, rola instancji, użytkownik `terraform`).
 - **SP 800-204D:**
   - `=`: ta sama treść w tabeli A lub B (pozycja nie powinna liczyć się drugi raz),
   - `≈`: częściowe pokrycie,
