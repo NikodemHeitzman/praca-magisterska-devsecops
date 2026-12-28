@@ -9,7 +9,7 @@ Repozytorium jest publiczne. Ten plik nie zawiera ID konta, adresów e-mail, naz
 | Pozycja | Stan |
 |---|---|
 | Konto | nowe konto autora, dane właściciela potwierdzone przez autora 2026-11-10 |
-| Plan | darmowy (Free account plan), 100 USD kredytów |
+| Plan | darmowy (Free account plan), 100 USD kredytów na start i 40 USD przyznane później za uruchomienie EC2 i S3 (informacja autora, 2026-12-28) |
 | Wygaśnięcie planu | 2027-05-10 albo wcześniej, po wyczerpaniu kredytów (konsola Billing, 2026-11-10); plan B: przejście na plan płatny |
 | Przegląd konta (2026-11-10) | Cost Explorer bez danych (nowe konto), Resource Explorer: brak zasobów w `eu-north-1` (wyszukiwanie we wszystkich regionach jeszcze niewłączone), IAM: 0 użytkowników |
 | Stare konto autora | do zamknięcia (decyzja autora) |

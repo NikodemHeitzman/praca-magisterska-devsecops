@@ -45,10 +45,14 @@ Koszt przed odjęciem kredytów, bez VAT, w USD.
 | Miesiąc | Koszt (Usage) | Kredyty wykorzystane | Kredyty pozostałe | Godziny instancji | Data odczytu | Uwagi |
 |---|---|---|---|---|---|---|
 | 2026-11 (wstępnie, 1–13 XI) | 0,0059 | 0,0059 | TODO | 0,18 (niepełne) | 2026-11-13 | odczyt wstępny, dane szacunkowe (`Estimated: True`) i opóźnione; powtórzyć po zamknięciu miesiąca |
+| 2026-11 (cały miesiąc) | około 0,05 | TODO | TODO | TODO | 2026-12-28 | widget „Cost and usage” w konsoli, zrzut autora; suma wyliczona ze wzrostu podanego przez widget (0,19 USD to +280%), pozycje usług sumują się do 0,04 przez zaokrąglenia |
+| 2026-12 (niepełny, do 28 XII) | 0,19 | TODO | 139,77 | TODO | 2026-12-28 | ten sam widget; prognoza na koniec miesiąca: 0,22 |
 
 „Godziny instancji” pochodzą z Cost Explorer (Usage type `BoxUsage:t3.small`, jednostka Hrs) albo z sumy czasów sesji w dzienniku badawczym.
 
 **Odczyt z 2026-11-13 jest niepełny.** Cost Explorer pokazał 0,18 h `t3.small` (około 11 minut), a tego samego dnia instancje działały łącznie ponad 50 minut (test ADR-0034, przy czym wcześniejsze sesje E05-04, E05-05 i E05-07 też trwały dłużej). Dane w Cost Explorer dochodzą z opóźnieniem i są oznaczone jako szacunkowe, więc ostateczne wartości za listopad trzeba odczytać po zamknięciu miesiąca (TODO: początek grudnia 2026).
+
+**Odczyt z 2026-12-28** pochodzi z widgetu, a nie z Cost Explorer z filtrem Usage, więc ma dokładność 0,01 USD i nie podaje godzin instancji. Pozostałe kredyty (139,77 USD) przekraczają początkowe 100 USD z ADR-0020, bo AWS przyznał dodatkowe 40 USD za uruchomienie EC2 i S3 (informacja autora).
 
 ### Pozycje według usług
 
@@ -64,6 +68,14 @@ Wypełniać dla każdego miesiąca z tabeli wyżej.
 | 2026-11 (wstępnie) | AWS CloudShell | 0,0000010 | |
 | 2026-11 (wstępnie) | AWS Glue, AWS KMS, Amazon SNS, Amazon SQS | 0 | w darmowym limicie |
 | 2026-11 (wstępnie) | **razem** | **0,0058718** | równe wykorzystanym kredytom |
+| 2026-11 | EC2 – Compute | 0,03 | widget, zaokrąglone do 0,01 |
+| 2026-11 | Virtual Private Cloud | 0,01 | widget, zaokrąglone do 0,01 |
+| 2026-11 | S3, EC2 – Other, Secrets Manager, CloudShell | 0,00 | widget, zaokrąglone do 0,01 |
+| 2026-12 (do 28 XII) | EC2 – Compute | 0,09 | widget, zaokrąglone do 0,01 |
+| 2026-12 (do 28 XII) | S3 | 0,07 | widget, zaokrąglone do 0,01 |
+| 2026-12 (do 28 XII) | Virtual Private Cloud | 0,02 | widget, zaokrąglone do 0,01 |
+| 2026-12 (do 28 XII) | EC2 – Other | 0,01 | widget, zaokrąglone do 0,01 |
+| 2026-12 (do 28 XII) | Secrets Manager | 0,00 | widget, zaokrąglone do 0,01 |
 
 ### Surowe dane: typy użycia
 
